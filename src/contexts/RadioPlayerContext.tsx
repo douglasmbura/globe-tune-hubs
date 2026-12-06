@@ -5,6 +5,7 @@ import type { EQPreset } from '@/components/Equalizer';
 import { useFavorites } from '@/hooks/useFavorites';
 import { RadioStation } from '@/data/radioStations';
 import { fetchCountryStations, fetchInitialStations, fetchRemainingStations, stationHasGeo } from '@/services/radioBrowserApi';
+import { mergeStations } from '@/services/stationCatalog';
 
 interface RadioPlayerContextType {
   currentStation: RadioStation | null;
@@ -49,14 +50,6 @@ declare global {
 const readSeed = (): RadioStation[] =>
   typeof window !== 'undefined' && Array.isArray(window.__CARTOFM_SEED__) ? window.__CARTOFM_SEED__ : [];
 
-/** Append stations whose id is not already present. */
-const mergeById = (stations: RadioStation[], extra: RadioStation[]): RadioStation[] => {
-  if (extra.length === 0) return stations;
-  const ids = new Set(stations.map((s) => s.id));
-  const fresh = extra.filter((s) => !ids.has(s.id));
-  return fresh.length ? [...stations, ...fresh] : stations;
-};
-
 interface RadioPlayerProviderProps {
   children: ReactNode;
   /** Stations to show before the API responds (prerendering passes these on the server). */
@@ -70,11 +63,14 @@ export const RadioPlayerProvider = ({ children, seedStations }: RadioPlayerProvi
 
   // Shared station state - loaded once, used everywhere
   const [seed] = useState<RadioStation[]>(() => seedStations ?? readSeed());
-  const [stations, setStations] = useState<RadioStation[]>(seed);
+  const [stations, setStations] = useState<RadioStation[]>(() => mergeStations([], seed));
   // True until the worldwide list arrives; only the globe page waits on it.
   const [isLoadingStations, setIsLoadingStations] = useState(true);
   const [isBackgroundLoading, setIsBackgroundLoading] = useState(false);
 
+  // mergeStations drops duplicates (keeping the most listened copy), keeps the list most listened
+  // first and estimates a position for stations without coordinates, so nearly every station is
+  // on the globe. Only stations with no known country are left out here.
   const geoStations = useMemo(() => stations.filter(stationHasGeo), [stations]);
 
   // The worldwide list is large (tens of thousands of stations), so it only loads
@@ -90,12 +86,11 @@ export const RadioPlayerProvider = ({ children, seedStations }: RadioPlayerProvi
     fetchInitialStations()
       .then((initial) => {
         if (unmounted.current) return;
-        // API results first so the globe order stays "most listened first".
-        setStations((prev) => mergeById(initial, prev));
+        setStations((prev) => mergeStations(prev, initial));
         setIsLoadingStations(false);
         setIsBackgroundLoading(true);
         fetchRemainingStations(
-          (batch) => { if (!unmounted.current) setStations((prev) => mergeById(prev, batch)); },
+          (batch) => { if (!unmounted.current) setStations((prev) => mergeStations(prev, batch)); },
           () => { if (!unmounted.current) setIsBackgroundLoading(false); },
         );
       })
@@ -106,7 +101,7 @@ export const RadioPlayerProvider = ({ children, seedStations }: RadioPlayerProvi
   }, []);
 
   const addStations = useCallback((list: RadioStation[]) => {
-    setStations((prev) => mergeById(prev, list));
+    setStations((prev) => mergeStations(prev, list));
   }, []);
 
   const countryRequests = useRef(new Map<string, Promise<void>>());
@@ -115,7 +110,7 @@ export const RadioPlayerProvider = ({ children, seedStations }: RadioPlayerProvi
     let pending = countryRequests.current.get(code);
     if (!pending) {
       pending = fetchCountryStations(code)
-        .then((list) => { if (!unmounted.current) setStations((prev) => mergeById(prev, list)); })
+        .then((list) => { if (!unmounted.current) setStations((prev) => mergeStations(prev, list)); })
         .catch((err) => {
           console.error(`Failed to load stations for ${code}:`, err);
           countryRequests.current.delete(code); // allow a retry on next visit

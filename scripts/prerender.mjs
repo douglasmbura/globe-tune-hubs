@@ -20,7 +20,9 @@ const STATIONS_PER_LIST = Number(process.env.STATIONS_PER_LIST ?? 40);
 /** Station pages per country and per genre. Keeps the build to a few thousand pages. */
 const STATION_PAGES_PER_COUNTRY = Number(process.env.STATION_PAGES_PER_COUNTRY ?? 20);
 const STATION_PAGES_PER_GENRE = Number(process.env.STATION_PAGES_PER_GENRE ?? 30);
-const API_SERVERS = process.env.RADIO_BROWSER_API ? [process.env.RADIO_BROWSER_API] : ['https://de1.api.radio-browser.info', 'https://nl1.api.radio-browser.info', 'https://at1.api.radio-browser.info'];
+const API_SERVERS = process.env.RADIO_BROWSER_API
+  ? [process.env.RADIO_BROWSER_API]
+  : ['https://de1.api.radio-browser.info', 'https://nl1.api.radio-browser.info', 'https://at1.api.radio-browser.info', 'https://de2.api.radio-browser.info', 'https://fi1.api.radio-browser.info'];
 const STATIC_ROUTES = ['/', '/countries', '/genres', '/who-we-are', '/terms', '/privacy'];
 
 const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -36,8 +38,8 @@ const mapStation = (s) => ({
   city: s.state || s.country,
   genre: s.tags ? s.tags.split(',')[0].trim() : 'Radio',
   streamUrl: s.url_resolved || s.url,
-  latitude: s.geo_lat ?? 0,
-  longitude: s.geo_long ?? 0,
+  latitude: Number(s.geo_lat) || 0,
+  longitude: Number(s.geo_long) || 0,
   language: s.language,
   favicon: /^https:\/\//.test(s.favicon || '') ? s.favicon : '',
   clickcount: s.clickcount,
@@ -64,16 +66,25 @@ const apiGet = async (pathAndQuery) => {
   return [];
 };
 
-const validStations = (list) => list.filter((s) => String(s.name || '').trim()).map(mapStation);
-const listQuery = `hidebroken=true&order=clickcount&reverse=true&limit=${STATIONS_PER_LIST}`;
+const validStations = (list) =>
+  list.filter((s) => s.stationuuid && String(s.name || '').trim() && /^https?:\/\//i.test(s.url_resolved || s.url || '')).map(mapStation);
+// Fetch extra so the lists stay full after duplicates are removed.
+const listQuery = `hidebroken=true&order=clickcount&reverse=true&limit=${Math.ceil(STATIONS_PER_LIST * 1.5)}`;
 
+/** Raw lists, most listened first, with duplicates still in. */
 const fetchCountry = async (code) => validStations(await apiGet(`/json/stations/bycountrycodeexact/${code}?${listQuery}`));
 const fetchGenre = async (tags) => {
   const lists = await Promise.all(tags.map((t) => apiGet(`/json/stations/bytagexact/${encodeURIComponent(t)}?${listQuery}`)));
   const seen = new Set();
   return validStations(
     lists.flat().filter((s) => !seen.has(s.stationuuid) && seen.add(s.stationuuid)).sort((a, b) => b.clickcount - a.clickcount),
-  ).slice(0, STATIONS_PER_LIST);
+  );
+};
+
+/** Instant redirect page for a station URL that moved (merged duplicate). */
+const redirectHtml = (target) => {
+  const url = escapeHtml(SITE_URL + target);
+  return `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8" />\n<title>Moved – CartoFM</title>\n<link rel="canonical" href="${url}" />\n<meta http-equiv="refresh" content="0; url=${escapeHtml(target)}" />\n<script>location.replace(${safeJson(target)})</script>\n</head>\n<body><a href="${escapeHtml(target)}">${url}</a></body>\n</html>\n`;
 };
 
 const setTag = (html, pattern, replacement) => (pattern.test(html) ? html.replace(pattern, replacement) : html);
@@ -131,7 +142,9 @@ const pool = async (items, size, fn) => {
 
 const main = async () => {
   const template = readFileSync(path.join(DIST, 'index.html'), 'utf8');
-  const { render, COUNTRY_CODES, GENRES, stationPath, LANGS, HREFLANG, localizePath } = await import(pathToFileURL(SSR_ENTRY).href);
+  const { render, COUNTRY_CODES, GENRES, stationPath, LANGS, HREFLANG, localizePath, dedupeStations, canonicalStationId } = await import(
+    pathToFileURL(SSR_ENTRY).href
+  );
 
   // Probe the API once so an offline build does not wait on hundreds of timeouts.
   if (!apiDown && (await fetchCountry('US')).length === 0) {
@@ -151,11 +164,17 @@ const main = async () => {
     writeFileSync(file, html);
   };
 
-  // 1. Gather station lists.
+  // 1. Gather station lists, without duplicates. Duplicates that used to get a station page
+  //    (they were in the raw top lists) get a redirect to the copy that was kept.
   const byCountry = new Map();
   const byGenre = new Map();
-  await pool(COUNTRY_CODES, 6, async (code) => byCountry.set(code, await fetchCountry(code)));
-  await pool(GENRES, 4, async (g) => byGenre.set(g.slug, await fetchGenre(g.tags)));
+  const formerPages = new Map();
+  const collect = (raw, pagesPerList) => {
+    for (const s of raw.slice(0, pagesPerList)) formerPages.set(s.id, s);
+    return dedupeStations(raw).slice(0, STATIONS_PER_LIST);
+  };
+  await pool(COUNTRY_CODES, 6, async (code) => byCountry.set(code, collect(await fetchCountry(code), STATION_PAGES_PER_COUNTRY)));
+  await pool(GENRES, 4, async (g) => byGenre.set(g.slug, collect(await fetchGenre(g.tags), STATION_PAGES_PER_GENRE)));
 
   // 2. Static, country and genre pages, in every language (/fr/countries/KE ...).
   const basePaths = [...STATIC_ROUTES];
@@ -189,6 +208,23 @@ const main = async () => {
     const related = (byCountry.get(station.countryCode?.toUpperCase()) ?? []).filter((s) => s.id !== station.id).slice(0, 12);
     await renderPage(p, [station, ...related]);
   });
+
+  // 3b. Redirects for merged duplicates whose page existed before.
+  const known = new Map();
+  for (const list of [...byCountry.values(), ...byGenre.values()]) for (const s of list) known.set(s.id.toLowerCase(), s);
+  const written = new Set(stationPaths);
+  let redirects = 0;
+  for (const old of formerPages.values()) {
+    const target = known.get(canonicalStationId(old.id));
+    if (!target || target.id.toLowerCase() === old.id.toLowerCase()) continue;
+    const from = stationPath(old);
+    const to = stationPath(target);
+    if (!from || !to || from === to || written.has(from)) continue;
+    const file = outFile(from);
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(file, redirectHtml(to));
+    redirects++;
+  }
 
   // 4. 404 page for hosts that serve dist/404.html on unknown paths.
   const notFound = await render('/__not_found__');
@@ -230,7 +266,7 @@ const main = async () => {
   const seededCountries = [...byCountry.values()].filter((l) => l.length).length;
   const emptyGenres = GENRES.filter((g) => !(byGenre.get(g.slug) ?? []).length).map((g) => g.slug);
   console.log(
-    `prerender: ${pagePaths.length} pages x ${LANGS.length} languages, ${stationPaths.length} station pages, 404.html` +
+    `prerender: ${pagePaths.length} pages x ${LANGS.length} languages, ${stationPaths.length} station pages, ${redirects} duplicate redirects, 404.html` +
       ` (${seededCountries}/${COUNTRY_CODES.length} countries with stations` +
       `${emptyGenres.length && !apiDown ? `; genres with no stations: ${emptyGenres.join(', ')}` : ''})`,
   );

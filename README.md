@@ -34,6 +34,13 @@ Deploy `dist/` to any static host that serves `dist/<path>/index.html` for `/<pa
 
 `npm run build:spa` produces the plain single-page build without prerendering.
 
+## Station data
+
+[Radio Browser](https://www.radio-browser.info/) is the only station source. It is open, community-maintained and public domain, gives every station a stable UUID (used in station page URLs), and checks streams regularly; the app asks only for stations whose last check passed (`hidebroken=true`).
+
+- **Duplicates.** Radio Browser lists some stations more than once. `dedupeStations` treats two entries as one station when their stream URLs match (ignoring scheme, `www`, query and trailing `/` or `;`), or when their names match within the same country and region (ignoring case, accents and format words like "128k" or "AAC"). The most listened copy is kept. The prerenderer writes an instant redirect page for any duplicate that used to have a station page, and the station page itself moves outdated links (merged duplicate or renamed station) to the current URL.
+- **Globe placement.** About half of Radio Browser's stations have no coordinates. `placeStations` puts each one near a real station from the same region, else from the same country, else around the country's centre, and marks it `approxLocation: true`. When a station has no country, the country is guessed from its website's domain (vanity domains such as `.fm` are ignored). A placed station keeps its position for the session.
+
 ## Languages
 
 Every page except station pages exists in 11 languages. English lives at the root (`/countries/KE`); other languages use a prefix (`/fr/countries/KE`, `/ar/genres/news`). The URL decides the language, each page lists all its translations with `hreflang`, and the sitemap repeats them. Interface strings live in `src/i18n/translations.ts`; search-facing titles, descriptions and intros live in `src/i18n/seoContent.ts`. Non-English copy was machine-assisted, so have native speakers review it.
@@ -50,7 +57,9 @@ Every page except station pages exists in 11 languages. English lives at the roo
 | `src/data/countryRadioContent.ts` | Written country intros used on country pages |
 | `src/data/genres.ts` | Genre pages: slug, Radio Browser tags and intro text |
 | `src/lib/stationUrl.ts` | Station page URLs |
-| `src/services/radioBrowserApi.ts` | Station loading (worldwide list, per-country, counts) |
+| `src/services/radioBrowserApi.ts` | Station loading from Radio Browser (worldwide list, per-country, counts, mirror fallback) |
+| `src/services/stationCatalog.ts` | Duplicate removal and globe placement for stations without coordinates |
+| `src/data/countryGeo.ts` | Country centre points used as the last-resort placement |
 | `scripts/` | Sitemap and prerender scripts |
 
 ## Adding a page

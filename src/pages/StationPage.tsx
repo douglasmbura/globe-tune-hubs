@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { LocalizedLink as Link } from '@/components/LocalizedLink';
 import { ExternalLink, Loader2, Pause, Play, Radio } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +13,7 @@ import { getCountryName, isKnownCountry } from '@/data/countries';
 import { genresForTags } from '@/data/genres';
 import type { RadioStation } from '@/data/radioStations';
 import { fetchStationById } from '@/services/radioBrowserApi';
+import { canonicalStationId } from '@/services/stationCatalog';
 import { parseStationId, stationPath } from '@/lib/stationUrl';
 import { absoluteUrl } from '@/config/site';
 import { breadcrumbLd, graph, webPageLd } from '@/lib/structuredData';
@@ -191,8 +192,23 @@ const StationPage = () => {
   const { t } = useTranslation();
   const { stationSlug } = useParams<{ stationSlug: string }>();
   const id = parseStationId(stationSlug);
+  const navigate = useNavigate();
   const { stations, addStations } = useGlobalPlayer();
-  const known = useMemo(() => (id ? stations.find((s) => s.id.toLowerCase() === id) : undefined), [stations, id]);
+  // A duplicate's id resolves to the copy that was kept, so old links still find the station.
+  const known = useMemo(() => {
+    if (!id) return undefined;
+    const target = canonicalStationId(id);
+    return stations.find((s) => s.id.toLowerCase() === target) ?? stations.find((s) => s.id.toLowerCase() === id);
+  }, [stations, id]);
+
+  // Send outdated links (renamed station, merged duplicate) to the station's current URL.
+  useEffect(() => {
+    if (!known) return;
+    const current = stationPath(known);
+    if (current && stationSlug && `/stations/${stationSlug}` !== current && decodeURIComponent(`/stations/${stationSlug}`) !== current) {
+      navigate(current, { replace: true });
+    }
+  }, [known, stationSlug, navigate]);
   const [status, setStatus] = useState<'loading' | 'missing' | 'ready'>(known ? 'ready' : 'loading');
 
   useEffect(() => {
