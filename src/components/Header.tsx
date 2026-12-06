@@ -58,7 +58,7 @@ export const Header = ({
             <Menu className="w-5 h-5" />
           </Button>
           <Link to="/" className="flex items-center gap-2" aria-label="CartoFM home">
-            <img src="/favicon.png" alt="" width={32} height={32} className="w-7 h-7 md:w-8 md:h-8 rounded-md" />
+            <img src="/logo-128.png" alt="" width={32} height={32} className="w-7 h-7 md:w-8 md:h-8 rounded-md" />
             <span className="text-base md:text-lg font-bold tracking-tight hidden sm:block">
               <span className="text-gradient-primary">Carto</span>
               <span className="text-gradient-accent">FM</span>

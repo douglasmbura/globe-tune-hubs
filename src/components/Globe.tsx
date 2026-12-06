@@ -119,7 +119,7 @@ const GlobeScene = forwardRef<any, GlobeSceneProps>(({ stations, focusedStation,
   const { camera } = useThree();
   const raycaster = useMemo(() => new THREE.Raycaster(), []);
 
-  const earthTexture = useLoader(THREE.TextureLoader, '/textures/earth-hires.jpg');
+  const earthTexture = useLoader(THREE.TextureLoader, '/textures/earth.webp');
   earthTexture.colorSpace = THREE.SRGBColorSpace;
   earthTexture.anisotropy = 16;
 
