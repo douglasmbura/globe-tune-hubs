@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Radio, Play, Search, MapPin, Music, Globe, Loader2 } from 'lucide-react';
+import { Radio, Search, Globe, Loader2 } from 'lucide-react';
 import { BackLink } from '@/components/BackLink';
 import { SiteFooter } from '@/components/SiteFooter';
 import NotFound from '@/pages/NotFound';
@@ -10,6 +10,7 @@ import { absoluteUrl } from '@/config/site';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { PlayerControls } from '@/components/PlayerControls';
+import { StationRow } from '@/components/StationRow';
 import { SEOHead } from '@/components/SEOHead';
 import { searchStations } from '@/data/radioStations';
 import { fetchCountryCounts } from '@/services/radioBrowserApi';
@@ -282,62 +283,17 @@ const CountryDetailPage = () => {
           </div>
         ) : (
           <ScrollArea className="h-[calc(100dvh-380px)] md:h-[calc(100dvh-420px)]">
-            <div className="space-y-1">
-              {countryStations.map((station) => {
-                const isActive = currentStation?.id === station.id;
-                return (
-                  <button
-                    key={station.id}
-                    onClick={() => play(station)}
-                    className={`w-full flex items-center gap-3 p-3 rounded-lg text-left transition-all ${
-                      isActive
-                        ? 'bg-accent/10 border border-accent/30'
-                        : 'hover:bg-muted/50'
-                    }`}
-                  >
-                    <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                      isActive ? 'bg-accent/20' : 'bg-muted/50'
-                    }`}>
-                      {station.favicon ? (
-                        <img
-                          src={station.favicon}
-                          alt=""
-                          className="w-7 h-7 rounded-md object-cover"
-                          onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-                        />
-                      ) : (
-                        <Radio className={`w-4 h-4 ${isActive ? 'text-accent' : 'text-muted-foreground'}`} />
-                      )}
-                    </div>
-
-                    <div className="flex-1 min-w-0">
-                      <p className={`text-sm font-medium truncate ${isActive ? 'text-accent' : 'text-foreground'}`}>
-                        {station.name}
-                      </p>
-                      <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
-                        <span className="flex items-center gap-0.5 truncate">
-                          <MapPin className="w-2.5 h-2.5" />
-                          {station.city}
-                        </span>
-                        <span className="flex items-center gap-0.5 truncate capitalize">
-                          <Music className="w-2.5 h-2.5" />
-                          {station.genre}
-                        </span>
-                      </div>
-                    </div>
-
-                    {isActive && isPlaying ? (
-                      <div className="flex items-center gap-1 flex-shrink-0">
-                        <div className="w-1.5 h-1.5 bg-accent rounded-full animate-pulse" />
-                        <span className="text-[10px] font-mono text-accent">LIVE</span>
-                      </div>
-                    ) : (
-                      <Play className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+            <ul className="space-y-1">
+              {countryStations.map((station) => (
+                <StationRow
+                  key={station.id}
+                  station={station}
+                  isActive={currentStation?.id === station.id}
+                  isPlaying={isPlaying}
+                  onPlay={play}
+                />
+              ))}
+            </ul>
           </ScrollArea>
         )}
       </div>

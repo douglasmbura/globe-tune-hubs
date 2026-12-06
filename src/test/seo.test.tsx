@@ -82,3 +82,15 @@ describe('country list page', () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe('station URLs', () => {
+  it('slugifies names and round-trips the UUID', async () => {
+    const { stationPath, parseStationId, slugify } = await import('@/lib/stationUrl');
+    const id = '96062A7B-0601-11E8-AE97-52543BE04C81';
+    expect(slugify('Rádio Nacional — FM 92,5!')).toBe('radio-nacional-fm-92-5');
+    const p = stationPath({ id, name: 'Rádio Nacional' })!;
+    expect(p).toBe('/stations/radio-nacional-96062a7b-0601-11e8-ae97-52543be04c81');
+    expect(parseStationId(p.split('/').pop())).toBe(id.toLowerCase());
+    expect(stationPath({ id: 'm3u-123', name: 'X' })).toBeNull();
+  });
+});
