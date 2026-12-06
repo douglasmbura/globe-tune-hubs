@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Shield } from 'lucide-react';
 import { BackLink } from '@/components/BackLink';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -43,7 +43,7 @@ const PrivacyPolicy = () => {
       </div>
 
       <div className="max-w-3xl mx-auto px-3 md:px-4 py-5 md:py-8">
-        <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="glass rounded-xl p-4 md:p-6 space-y-5 md:space-y-6 text-sm text-muted-foreground leading-relaxed">
+        <m.div initial={false} animate={{ opacity: 1, y: 0 }} className="glass rounded-xl p-4 md:p-6 space-y-5 md:space-y-6 text-sm text-muted-foreground leading-relaxed">
           {sections.map((section, i) => (
             <div key={i}>
               <h2 className="text-base font-semibold text-foreground mb-2">{section.title}</h2>
@@ -51,7 +51,7 @@ const PrivacyPolicy = () => {
             </div>
           ))}
           <p className="text-xs text-muted-foreground/60 pt-4 border-t border-border/30">{t('privacy.lastUpdated')}</p>
-        </motion.div>
+        </m.div>
       </div>
       <SiteFooter />
     </div>

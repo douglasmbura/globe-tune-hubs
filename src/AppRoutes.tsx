@@ -1,15 +1,8 @@
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import i18n from '@/i18n';
 import { DEFAULT_LANG, LANGS, LANG_STORAGE_KEY, isLang, type Lang } from '@/i18n/locales';
-import Index from './pages/Index';
-import CountryPage from './pages/CountryPage';
-import GenrePage from './pages/GenrePage';
-import StationPage from './pages/StationPage';
-import WhoWeAre from './pages/WhoWeAre';
-import TermsOfService from './pages/TermsOfService';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import NotFound from './pages/NotFound';
+import { Index, CountryPage, GenrePage, StationPage, WhoWeAre, TermsOfService, PrivacyPolicy, NotFound } from './lazyPages';
 import { LanguageSuggestion } from '@/components/LanguageSuggestion';
 
 /**
@@ -63,11 +56,13 @@ const StationRoute = () => {
 
 /** Route table shared by the browser app and the build-time prerenderer. */
 export const AppRoutes = () => (
-  <Routes>
-    <Route path="/stations/:stationSlug" element={<StationRoute />} />
-    {LANGS.filter((l) => l !== DEFAULT_LANG).map((l) => (
-      <Route key={l} path={`/${l}/*`} element={<LanguageRoutes lang={l} />} />
-    ))}
-    <Route path="/*" element={<LanguageRoutes lang={DEFAULT_LANG} />} />
-  </Routes>
+  <Suspense fallback={<div className="min-h-screen" />}>
+    <Routes>
+      <Route path="/stations/:stationSlug" element={<StationRoute />} />
+      {LANGS.filter((l) => l !== DEFAULT_LANG).map((l) => (
+        <Route key={l} path={`/${l}/*`} element={<LanguageRoutes lang={l} />} />
+      ))}
+      <Route path="/*" element={<LanguageRoutes lang={DEFAULT_LANG} />} />
+    </Routes>
+  </Suspense>
 );
