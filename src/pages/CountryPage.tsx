@@ -1,6 +1,5 @@
 import { useState, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Radio, Play, Search, MapPin, Music, Globe, Loader2 } from 'lucide-react';
 import { BackLink } from '@/components/BackLink';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -216,18 +215,16 @@ const CountryDetailPage = () => {
           <CountryFlag code={code} size="w-8 h-6" />
           <div>
             <h1 className="text-base font-bold text-foreground">{content.headline}</h1>
-            <p className="text-xs text-muted-foreground">{t('country.stations', { count: countryStations.length })}</p>
+            {countryStations.length > 0 && (
+              <p className="text-xs text-muted-foreground">{t('country.stations', { count: countryStations.length })}</p>
+            )}
           </div>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-3 md:px-4 py-3 md:py-4">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="mb-4 md:mb-6 glass rounded-xl p-3.5 md:p-5 border border-border/20"
-        >
+        {/* Not animated: this is the page's main content and LCP element, and must be visible in prerendered HTML. */}
+        <section className="mb-4 md:mb-6 glass rounded-xl p-3.5 md:p-5 border border-border/20">
           <p className="text-sm text-muted-foreground leading-relaxed mb-3">
             {content.intro}
           </p>
@@ -246,7 +243,7 @@ const CountryDetailPage = () => {
               </p>
             </div>
           )}
-        </motion.div>
+        </section>
 
         <div className="relative mb-4">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -258,7 +255,7 @@ const CountryDetailPage = () => {
           />
         </div>
 
-        {isLoadingStations ? (
+        {isLoadingStations && countryStations.length === 0 ? (
           <div className="flex items-center justify-center py-20">
             <Loader2 className="w-8 h-8 animate-spin text-primary" />
           </div>

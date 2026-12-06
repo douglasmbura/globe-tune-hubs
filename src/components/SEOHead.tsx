@@ -10,6 +10,7 @@ import {
   TWITTER_HANDLE,
   absoluteUrl,
 } from '@/config/site';
+import { useHeadCollector } from '@/lib/headContext';
 
 type JsonLd = Record<string, unknown>;
 
@@ -70,12 +71,20 @@ export const SEOHead = ({
   const canonicalUrl = absoluteUrl(canonicalPath ?? location.pathname);
   const lang = (i18n.resolvedLanguage || 'en').split('-')[0];
   const jsonLdText = jsonLd ? JSON.stringify(jsonLd) : '';
+  const robots = noindex ? NOT_INDEXABLE : INDEXABLE;
+  const ogLocale = OG_LOCALES[lang] ?? 'en_US';
+
+  // During prerendering, effects never run: hand the tags to the server renderer instead.
+  const collector = useHeadCollector();
+  if (collector) {
+    collector.data = { title, description, canonicalUrl, robots, ogType, ogImage, ogLocale, jsonLd: jsonLdText };
+  }
 
   useEffect(() => {
     document.title = title;
 
     setMeta('name', 'description', description);
-    setMeta('name', 'robots', noindex ? NOT_INDEXABLE : INDEXABLE);
+    setMeta('name', 'robots', robots);
 
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', description);
@@ -85,7 +94,7 @@ export const SEOHead = ({
     setMeta('property', 'og:image:width', '1200');
     setMeta('property', 'og:image:height', '630');
     setMeta('property', 'og:site_name', SITE_NAME);
-    setMeta('property', 'og:locale', OG_LOCALES[lang] ?? 'en_US');
+    setMeta('property', 'og:locale', ogLocale);
 
     setMeta('name', 'twitter:card', 'summary_large_image');
     setMeta('name', 'twitter:title', title);
@@ -109,7 +118,7 @@ export const SEOHead = ({
       setMeta('name', 'description', DEFAULT_DESCRIPTION);
       document.getElementById('page-jsonld')?.remove();
     };
-  }, [title, description, canonicalUrl, jsonLdText, ogType, ogImage, noindex, lang]);
+  }, [title, description, canonicalUrl, jsonLdText, ogType, ogImage, robots, ogLocale]);
 
   return null;
 };

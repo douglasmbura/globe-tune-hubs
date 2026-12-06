@@ -32,13 +32,37 @@ interface RadioPlayerContextType {
 
 const RadioPlayerContext = createContext<RadioPlayerContextType | null>(null);
 
-export const RadioPlayerProvider = ({ children }: { children: ReactNode }) => {
+declare global {
+  interface Window {
+    /** Stations embedded in prerendered pages so lists show before the API answers. */
+    __CARTOFM_SEED__?: RadioStation[];
+  }
+}
+
+const readSeed = (): RadioStation[] =>
+  typeof window !== 'undefined' && Array.isArray(window.__CARTOFM_SEED__) ? window.__CARTOFM_SEED__ : [];
+
+/** Append seed stations that the API response does not already contain. */
+const mergeSeed = (stations: RadioStation[], seed: RadioStation[]): RadioStation[] => {
+  if (seed.length === 0) return stations;
+  const ids = new Set(stations.map((s) => s.id));
+  return [...stations, ...seed.filter((s) => !ids.has(s.id))];
+};
+
+interface RadioPlayerProviderProps {
+  children: ReactNode;
+  /** Stations to show before the API responds (prerendering passes these on the server). */
+  seedStations?: RadioStation[];
+}
+
+export const RadioPlayerProvider = ({ children, seedStations }: RadioPlayerProviderProps) => {
   const player = useRadioPlayer();
   const { bands, activePreset, updateBands, applyPreset, initEQ } = useEqualizer();
   const { toggleFavorite, isFavorite, favoriteIds } = useFavorites();
 
   // Shared station state - loaded once, used everywhere
-  const [stations, setStations] = useState<RadioStation[]>([]);
+  const [seed] = useState<RadioStation[]>(() => seedStations ?? readSeed());
+  const [stations, setStations] = useState<RadioStation[]>(seed);
   const [isLoadingStations, setIsLoadingStations] = useState(true);
   const [isBackgroundLoading, setIsBackgroundLoading] = useState(false);
 
@@ -49,7 +73,7 @@ export const RadioPlayerProvider = ({ children }: { children: ReactNode }) => {
     fetchInitialStations()
       .then((initial) => {
         if (cancelled) return;
-        setStations(initial);
+        setStations(mergeSeed(initial, seed));
         setIsLoadingStations(false);
         setIsBackgroundLoading(true);
         fetchRemainingStations(
@@ -65,7 +89,7 @@ export const RadioPlayerProvider = ({ children }: { children: ReactNode }) => {
         if (!cancelled) setIsLoadingStations(false);
       });
     return () => { cancelled = true; };
-  }, []);
+  }, [seed]);
 
   useEffect(() => {
     if (player.audioElement) {
