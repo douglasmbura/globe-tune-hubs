@@ -55,3 +55,19 @@ export const stationMatchesGenre = (tags: string[] | undefined, genre: Genre): b
 /** Genres whose tags appear on a station, for linking from station pages. */
 export const genresForTags = (tags: string[] | undefined): Genre[] =>
   tags ? GENRES.filter((g) => stationMatchesGenre(tags, g)) : [];
+
+/** Genre names that differ outside English. Missing entries fall back to the English name. */
+const GENRE_NAMES: Record<string, Partial<Record<string, string>>> = {
+  news: { fr: 'Info', es: 'Noticias', de: 'Nachrichten', sw: 'Habari', zh: '新闻', ru: 'Новости', hi: 'समाचार', ar: 'أخبار', pt: 'Notícias', id: 'Berita' },
+  talk: { fr: 'Débats', es: 'Tertulia', de: 'Talk', sw: 'Mazungumzo', zh: '谈话', ru: 'Ток-шоу', hi: 'टॉक', ar: 'برامج حوارية', pt: 'Entrevistas', id: 'Bincang' },
+  sports: { fr: 'Sport', es: 'Deportes', de: 'Sport', sw: 'Michezo', zh: '体育', ru: 'Спорт', hi: 'खेल', ar: 'رياضة', pt: 'Esportes', id: 'Olahraga' },
+  classical: { fr: 'Classique', es: 'Clásica', de: 'Klassik', sw: 'Classical', zh: '古典', ru: 'Классика', hi: 'शास्त्रीय', ar: 'كلاسيكي', pt: 'Clássica', id: 'Klasik' },
+  oldies: { fr: 'Rétro', es: 'Clásicos', de: 'Oldies', sw: 'Nyimbo za zamani', zh: '怀旧', ru: 'Ретро', hi: 'पुराने गाने', ar: 'أغاني قديمة', pt: 'Antigas', id: 'Lagu lawas' },
+  world: { fr: 'Musiques du monde', es: 'Música del mundo', de: 'Weltmusik', sw: 'Muziki wa dunia', zh: '世界音乐', ru: 'Музыка мира', hi: 'विश्व संगीत', ar: 'موسيقى العالم', pt: 'World music', id: 'Musik dunia' },
+  folk: { fr: 'Folk et traditionnel', es: 'Folk y tradicional', de: 'Folk & Volksmusik', sw: 'Muziki wa asili', zh: '民谣与传统', ru: 'Фолк', hi: 'लोक संगीत', ar: 'فولك وتراثي', pt: 'Folk e tradicional', id: 'Folk & tradisional' },
+  religious: { fr: 'Religieux', es: 'Religiosa', de: 'Religiös', sw: 'Dini', zh: '宗教', ru: 'Религиозное', hi: 'धार्मिक', ar: 'ديني', pt: 'Religiosa', id: 'Religi' },
+  gospel: { fr: 'Gospel et chrétien', es: 'Góspel y cristiana', de: 'Gospel & christlich', sw: 'Injili', zh: '福音', ru: 'Госпел', hi: 'गॉस्पेल', ar: 'إنجيلي ومسيحي', pt: 'Gospel e cristã', id: 'Gospel & rohani' },
+  chillout: { fr: 'Chill et lounge', es: 'Chill y lounge', de: 'Chillout & Lounge', zh: '放松与沙发音乐', ru: 'Чилаут', ar: 'استرخاء', pt: 'Chill e lounge' },
+};
+
+export const genreName = (genre: Genre, lang: string): string => GENRE_NAMES[genre.slug]?.[lang] ?? genre.name;

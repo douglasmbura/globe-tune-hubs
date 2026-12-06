@@ -66,3 +66,29 @@ describe('genre and station pages', () => {
     expect(head?.robots).toBe('noindex, follow');
   });
 });
+
+describe('localized pages', () => {
+  it('renders French country pages in French with French canonical and hreflang', async () => {
+    const { html, head } = await render('/fr/countries/DE', []);
+    expect(head?.lang).toBe('fr');
+    expect(head?.title).toBe('Radios Allemagne – Écouter en direct | CartoFM');
+    expect(head?.canonicalUrl).toBe('https://cartofm.com/fr/countries/DE');
+    expect(head?.alternates).toHaveLength(12);
+    expect(html).toContain('Stations de radio : Allemagne');
+    expect(html).toContain('href="/fr/countries"');
+  });
+
+  it('keeps station links unprefixed and renders Arabic genre pages', async () => {
+    const { html, head } = await render('/ar/genres/news', [{ ...station, id: '96062a7b-0601-11e8-ae97-52543be04c81', tags: ['news'] }]);
+    expect(head?.lang).toBe('ar');
+    expect(head?.title).toContain('أخبار');
+    expect(html).toContain('href="/stations/capital-fm-nairobi-96062a7b-0601-11e8-ae97-52543be04c81"');
+  });
+
+  it('switches back to English for unprefixed URLs', async () => {
+    await render('/fr/countries');
+    const { head } = await render('/countries');
+    expect(head?.lang).toBe('en');
+    expect(head?.title).toMatch(/^Listen to Radio by Country/);
+  });
+});

@@ -5,18 +5,23 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { breadcrumbLd, graph, webPageLd } from '@/lib/structuredData';
 import { SEOHead } from '@/components/SEOHead';
 import { useTranslation } from 'react-i18next';
+import { useUrlLang } from '@/components/LocalizedLink';
+import { seoCopy } from '@/i18n/seoContent';
+import { localizePath } from '@/i18n/locales';
 
 const WhoWeAre = () => {
   const { t } = useTranslation();
+  const lang = useUrlLang();
+  const copy = seoCopy(lang);
 
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Who We Are – CartoFM"
-        description="Learn about CartoFM — the interactive world radio platform connecting listeners to thousands of live stations from every corner of the globe."
+        title={copy.whoTitle}
+        description={copy.whoDescription}
         jsonLd={graph(
-          webPageLd('AboutPage', { name: 'About CartoFM', description: 'Learn about CartoFM — the interactive world radio platform connecting listeners to thousands of live stations from every corner of the globe.', path: '/who-we-are' }),
-          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Who We Are', path: '/who-we-are' }]),
+          webPageLd('AboutPage', { name: copy.whoTitle, description: copy.whoDescription, path: localizePath('/who-we-are', lang) }),
+          breadcrumbLd([{ name: t('nav.home'), path: localizePath('/', lang) }, { name: t('menu.whoWeAre'), path: localizePath('/who-we-are', lang) }]),
         )}
       />
 

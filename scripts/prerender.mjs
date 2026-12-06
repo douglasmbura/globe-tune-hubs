@@ -16,7 +16,7 @@ const SITE_URL = 'https://cartofm.com';
 const DIST = path.join(root, 'dist');
 const SSR_ENTRY = path.join(root, 'dist-ssr', 'entry-server.js');
 const FETCH = process.env.PRERENDER_FETCH !== '0';
-const STATIONS_PER_LIST = 60;
+const STATIONS_PER_LIST = Number(process.env.STATIONS_PER_LIST ?? 40);
 /** Station pages per country and per genre. Keeps the build to a few thousand pages. */
 const STATION_PAGES_PER_COUNTRY = Number(process.env.STATION_PAGES_PER_COUNTRY ?? 20);
 const STATION_PAGES_PER_GENRE = Number(process.env.STATION_PAGES_PER_GENRE ?? 30);
@@ -96,6 +96,14 @@ const applyHead = (template, head) => {
   html = setTag(html, /<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${d}" />`);
   html = setTag(html, /<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${head.ogImage}" />`);
   html = setTag(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${head.canonicalUrl}" />`);
+  if (head.alternates?.length) {
+    const links = head.alternates.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`).join('\n    ');
+    html = html.replace(/(<link rel="canonical" href="[^"]*" \/>)/, `$1\n    ${links}`);
+  }
+  if (head.lang) {
+    const htmlLang = head.lang === 'zh' ? 'zh-Hans' : head.lang;
+    html = html.replace(/<html lang="[^"]*">/, `<html lang="${htmlLang}"${head.lang === 'ar' ? ' dir="rtl"' : ''}>`);
+  }
   if (head.jsonLd) {
     // Same id SEOHead uses, so the client replaces it instead of duplicating it.
     html = html.replace('</head>', `    <script type="application/ld+json" id="page-jsonld">${head.jsonLd.replace(/</g, '\\u003c')}</script>\n  </head>`);
@@ -123,7 +131,7 @@ const pool = async (items, size, fn) => {
 
 const main = async () => {
   const template = readFileSync(path.join(DIST, 'index.html'), 'utf8');
-  const { render, COUNTRY_CODES, GENRES, stationPath } = await import(pathToFileURL(SSR_ENTRY).href);
+  const { render, COUNTRY_CODES, GENRES, stationPath, LANGS, HREFLANG, localizePath } = await import(pathToFileURL(SSR_ENTRY).href);
 
   // Probe the API once so an offline build does not wait on hundreds of timeouts.
   if (!apiDown && (await fetchCountry('US')).length === 0) {
@@ -149,19 +157,25 @@ const main = async () => {
   await pool(COUNTRY_CODES, 6, async (code) => byCountry.set(code, await fetchCountry(code)));
   await pool(GENRES, 4, async (g) => byGenre.set(g.slug, await fetchGenre(g.tags)));
 
-  // 2. Static, country and genre pages.
-  const pagePaths = [...STATIC_ROUTES];
-  await pool(STATIC_ROUTES, 6, (p) => renderPage(p));
-  await pool(COUNTRY_CODES, 6, async (code) => {
-    pagePaths.push(`/countries/${code}`);
-    await renderPage(`/countries/${code}`, byCountry.get(code) ?? []);
-  });
-  await pool(GENRES, 6, async (g) => {
+  // 2. Static, country and genre pages, in every language (/fr/countries/KE ...).
+  const basePaths = [...STATIC_ROUTES];
+  const seeds = new Map();
+  for (const code of COUNTRY_CODES) {
+    basePaths.push(`/countries/${code}`);
+    seeds.set(`/countries/${code}`, byCountry.get(code) ?? []);
+  }
+  for (const g of GENRES) {
     const seed = byGenre.get(g.slug) ?? [];
+    seeds.set(`/genres/${g.slug}`, seed);
     // Genres with no stations still render, but stay out of the sitemap until they have some.
-    if (seed.length || apiDown) pagePaths.push(`/genres/${g.slug}`);
-    await renderPage(`/genres/${g.slug}`, seed);
-  });
+    if (seed.length || apiDown) basePaths.push(`/genres/${g.slug}`);
+  }
+  const jobs = [];
+  for (const base of new Set([...basePaths, ...seeds.keys()])) {
+    for (const lang of LANGS) jobs.push([localizePath(base, lang), seeds.get(base) ?? []]);
+  }
+  await pool(jobs, 8, ([p, seed]) => renderPage(p, seed));
+  const pagePaths = basePaths;
 
   // 3. Station pages for the most-listened stations of each country and genre.
   const stationPages = new Map();
@@ -186,7 +200,20 @@ const main = async () => {
   // 5. Sitemaps: an index pointing at one file per page type.
   const lastmod = new Date().toISOString().slice(0, 10);
   const encodePath = (p) => p.split('/').map(encodeURIComponent).join('/');
-  writeSitemap('sitemap-pages.xml', pagePaths.sort(), lastmod);
+  // Every language version is listed with reciprocal hreflang alternates.
+  const pageEntries = [];
+  for (const base of pagePaths.sort()) {
+    const alternates = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${HREFLANG[l]}" href="${escapeXml(SITE_URL + localizePath(base, l))}"/>`)
+      .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(SITE_URL + base)}"/>`)
+      .join('\n');
+    for (const l of LANGS) {
+      pageEntries.push(`  <url>\n    <loc>${escapeXml(SITE_URL + localizePath(base, l))}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alternates}\n  </url>`);
+    }
+  }
+  writeFileSync(
+    path.join(DIST, 'sitemap-pages.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pageEntries.join('\n')}\n</urlset>\n`,
+  );
   const sitemapFiles = ['sitemap-pages.xml'];
   if (stationPaths.length) {
     writeSitemap('sitemap-stations.xml', stationPaths.sort().map(encodePath), lastmod);
@@ -203,7 +230,7 @@ const main = async () => {
   const seededCountries = [...byCountry.values()].filter((l) => l.length).length;
   const emptyGenres = GENRES.filter((g) => !(byGenre.get(g.slug) ?? []).length).map((g) => g.slug);
   console.log(
-    `prerender: ${pagePaths.length} pages, ${stationPaths.length} station pages, 404.html` +
+    `prerender: ${pagePaths.length} pages x ${LANGS.length} languages, ${stationPaths.length} station pages, 404.html` +
       ` (${seededCountries}/${COUNTRY_CODES.length} countries with stations` +
       `${emptyGenres.length && !apiDown ? `; genres with no stations: ${emptyGenres.join(', ')}` : ''})`,
   );

@@ -10,6 +10,10 @@ export interface HeadData {
   ogImage: string;
   ogLocale: string;
   jsonLd: string;
+  /** Page language (html lang). */
+  lang: string;
+  /** hreflang alternates, including x-default. Empty when the page has no translations. */
+  alternates: { hreflang: string; href: string }[];
 }
 
 export interface HeadCollector {

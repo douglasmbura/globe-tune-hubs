@@ -8,6 +8,7 @@ import { renderToPipeableStream } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import { QueryClient } from '@tanstack/react-query';
 import i18n from '@/i18n';
+import { isLocalizable, splitLang } from '@/i18n/locales';
 import { AppProviders } from './AppProviders';
 import { AppRoutes } from './AppRoutes';
 import { HeadContext, type HeadCollector, type HeadData } from '@/lib/headContext';
@@ -19,8 +20,8 @@ export interface RenderResult {
 }
 
 export const render = async (url: string, seedStations: RadioStation[] = []): Promise<RenderResult> => {
-  // Prerendered pages are English; the browser switches language after load.
-  await i18n.changeLanguage('en');
+  // The URL decides the language (/fr/... is French); station pages are English.
+  await i18n.changeLanguage(isLocalizable(url) ? splitLang(url).lang : 'en');
   const collector: HeadCollector = {};
   const app = (
     <HeadContext.Provider value={collector}>
@@ -51,3 +52,4 @@ export const render = async (url: string, seedStations: RadioStation[] = []): Pr
 export { COUNTRY_CODES } from '@/data/countries';
 export { GENRES } from '@/data/genres';
 export { stationPath } from '@/lib/stationUrl';
+export { LANGS, HREFLANG, localizePath } from '@/i18n/locales';

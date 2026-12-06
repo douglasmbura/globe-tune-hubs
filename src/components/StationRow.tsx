@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
-import { MapPin, Music, Play, Radio } from 'lucide-react';
+import { LocalizedLink as Link } from '@/components/LocalizedLink';
+import { Play, Radio } from 'lucide-react';
 import type { RadioStation } from '@/data/radioStations';
 import { stationPath } from '@/lib/stationUrl';
 
@@ -48,20 +48,9 @@ export const StationRow = ({ station, isActive, isPlaying, onPlay }: StationRowP
         ) : (
           <span className={nameClass}>{station.name}</span>
         )}
-        <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
-          {station.city && (
-            <span className="flex items-center gap-0.5 truncate">
-              <MapPin className="w-2.5 h-2.5" aria-hidden="true" />
-              {station.city}
-            </span>
-          )}
-          {station.genre && (
-            <span className="flex items-center gap-0.5 truncate capitalize">
-              <Music className="w-2.5 h-2.5" aria-hidden="true" />
-              {station.genre}
-            </span>
-          )}
-        </div>
+        <p className="text-[10px] text-muted-foreground truncate">
+          {[station.city, station.genre].filter(Boolean).join(' · ')}
+        </p>
       </div>
 
       {isActive && isPlaying ? (

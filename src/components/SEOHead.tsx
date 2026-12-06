@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
@@ -11,6 +10,7 @@ import {
   absoluteUrl,
 } from '@/config/site';
 import { useHeadCollector } from '@/lib/headContext';
+import { HREFLANG, LANGS, isLocalizable, localizePath, splitLang } from '@/i18n/locales';
 
 type JsonLd = Record<string, unknown>;
 
@@ -21,7 +21,7 @@ interface SEOHeadProps {
   jsonLd?: JsonLd | JsonLd[];
   ogType?: string;
   ogImage?: string;
-  /** Overrides the canonical path (defaults to the current pathname). */
+  /** Overrides the canonical path, without language prefix (defaults to the current path). */
   canonicalPath?: string;
   /** Mark the page as not indexable (soft 404s, empty results). */
   noindex?: boolean;
@@ -53,9 +53,8 @@ const setLink = (rel: string, href: string) => {
 /**
  * Keeps document head tags in sync with the current route.
  *
- * hreflang is intentionally not emitted: every language currently shares the
- * same URL, and pointing several hreflang values at one URL is invalid.
- * Add it back once localized URLs (/fr/…, /es/…) exist.
+ * Pages that exist in every language get reciprocal hreflang links for all 11
+ * languages plus x-default (English). Station pages are English-only.
  */
 export const SEOHead = ({
   title,
@@ -67,9 +66,19 @@ export const SEOHead = ({
   noindex = false,
 }: SEOHeadProps) => {
   const location = useLocation();
-  const { i18n } = useTranslation();
-  const canonicalUrl = absoluteUrl(canonicalPath ?? location.pathname);
-  const lang = (i18n.resolvedLanguage || 'en').split('-')[0];
+  const urlParts = splitLang(location.pathname);
+  const basePath = canonicalPath ?? urlParts.path;
+  const localized = isLocalizable(basePath);
+  // Localized pages take their language from the URL; station pages are English documents.
+  const lang = localized ? urlParts.lang : 'en';
+  const canonicalUrl = absoluteUrl(localizePath(basePath, lang));
+  const alternates = localized && !noindex
+    ? [
+        ...LANGS.map((l) => ({ hreflang: HREFLANG[l], href: absoluteUrl(localizePath(basePath, l)) })),
+        { hreflang: 'x-default', href: absoluteUrl(basePath) },
+      ]
+    : [];
+  const alternatesKey = alternates.map((a) => a.href).join('|');
   const jsonLdText = jsonLd ? JSON.stringify(jsonLd) : '';
   const robots = noindex ? NOT_INDEXABLE : INDEXABLE;
   const ogLocale = OG_LOCALES[lang] ?? 'en_US';
@@ -77,7 +86,7 @@ export const SEOHead = ({
   // During prerendering, effects never run: hand the tags to the server renderer instead.
   const collector = useHeadCollector();
   if (collector) {
-    collector.data = { title, description, canonicalUrl, robots, ogType, ogImage, ogLocale, jsonLd: jsonLdText };
+    collector.data = { title, description, canonicalUrl, robots, ogType, ogImage, ogLocale, jsonLd: jsonLdText, lang, alternates };
   }
 
   useEffect(() => {
@@ -104,6 +113,15 @@ export const SEOHead = ({
 
     setLink('canonical', canonicalUrl);
 
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+    for (const a of alternates) {
+      const link = document.createElement('link');
+      link.rel = 'alternate';
+      link.hreflang = a.hreflang;
+      link.href = a.href;
+      document.head.appendChild(link);
+    }
+
     document.getElementById('page-jsonld')?.remove();
     if (jsonLdText) {
       const script = document.createElement('script');
@@ -118,7 +136,8 @@ export const SEOHead = ({
       setMeta('name', 'description', DEFAULT_DESCRIPTION);
       document.getElementById('page-jsonld')?.remove();
     };
-  }, [title, description, canonicalUrl, jsonLdText, ogType, ogImage, robots, ogLocale]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- alternates is derived from alternatesKey
+  }, [title, description, canonicalUrl, jsonLdText, ogType, ogImage, robots, ogLocale, alternatesKey]);
 
   return null;
 };
