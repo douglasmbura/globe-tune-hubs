@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Radio, Menu, Info, Loader2, Signal, MapPin, Music, Heart, Languages, X } from 'lucide-react';
+import { Radio, Menu, Info, Globe2, Loader2, Signal, MapPin, Music, Heart, Languages, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { RadioStation } from '@/data/radioStations';
 import { AudioVisualizer } from './AudioVisualizer';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { languageNames } from '@/i18n/translations';
 
@@ -27,7 +27,6 @@ export const Header = ({
   currentStation, isPlaying, favoriteCount = 0,
   favoriteStations = [], onStationSelect, isFavorite, onToggleFavorite,
 }: HeaderProps) => {
-  const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const [showLangDropdown, setShowLangDropdown] = useState(false);
   const [showFavDropdown, setShowFavDropdown] = useState(false);
@@ -55,16 +54,21 @@ export const Header = ({
       <div className="max-w-7xl mx-auto px-3 py-2 md:px-4 md:py-3 flex items-center justify-between">
         {/* Left: Menu + Branding */}
         <div className="flex items-center gap-2 flex-shrink-0">
-          <Button variant="ghost" size="icon" onClick={onMenuClick}>
+          <Button variant="ghost" size="icon" onClick={onMenuClick} aria-label={t('menu.pages')}>
             <Menu className="w-5 h-5" />
           </Button>
-          <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
-            <img src="/favicon.png" alt="CartoFM" className="w-7 h-7 md:w-8 md:h-8 rounded-md" />
-            <h1 className="text-base md:text-lg font-bold tracking-tight hidden sm:block">
+          <Link to="/" className="flex items-center gap-2" aria-label="CartoFM home">
+            <img src="/favicon.png" alt="" width={32} height={32} className="w-7 h-7 md:w-8 md:h-8 rounded-md" />
+            <span className="text-base md:text-lg font-bold tracking-tight hidden sm:block">
               <span className="text-gradient-primary">Carto</span>
               <span className="text-gradient-accent">FM</span>
-            </h1>
-          </div>
+            </span>
+          </Link>
+          <Button variant="ghost" size="icon" asChild>
+            <Link to="/countries" aria-label={t('menu.countries')} title={t('menu.countries')}>
+              <Globe2 className="w-5 h-5" aria-hidden="true" />
+            </Link>
+          </Button>
         </div>
 
         {/* Center: Now Playing */}
