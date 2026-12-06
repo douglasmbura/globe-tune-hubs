@@ -33,6 +33,16 @@ describe('prerender', () => {
   });
 });
 
+describe('concurrent prerendering', () => {
+  it('keeps each page in its own language when renders overlap', async () => {
+    const [en, fr, de] = await Promise.all([render('/'), render('/fr/'), render('/de/countries/KE')]);
+    expect(en.html).toContain('Preparing the globe');
+    expect(fr.html).toContain('Préparation du globe');
+    expect(de.html).toContain('Beliebte Länder');
+    expect(en.html).not.toContain('Préparation du globe');
+  });
+});
+
 describe('genre and station pages', () => {
   const kenyan: RadioStation = {
     ...station,

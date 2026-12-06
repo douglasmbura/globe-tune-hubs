@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { X, Globe2, Radio, Headphones, MousePointer, Volume2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -12,7 +12,7 @@ export const InfoModal = ({ isOpen, onClose }: InfoModalProps) => {
     <AnimatePresence>
       {isOpen && (
         <>
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -20,11 +20,15 @@ export const InfoModal = ({ isOpen, onClose }: InfoModalProps) => {
             className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
           />
           
-          <motion.div
+          {/* The wrapper centres the dialog; framer-motion owns the transform of the m.div. */}
+          <div key="dialog" className="fixed inset-3 md:inset-0 z-50 flex items-center justify-center pointer-events-none">
+          <m.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
-             className="fixed inset-3 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:max-w-lg md:w-full glass-strong rounded-2xl z-50 overflow-auto max-h-[calc(100dvh-24px)]"
+            role="dialog"
+            aria-modal="true"
+            className="pointer-events-auto w-full h-full md:h-auto md:max-w-lg glass-strong rounded-2xl overflow-auto max-h-[calc(100dvh-24px)]"
           >
             <div className="p-4 md:p-6">
               <div className="flex items-center justify-between mb-6">
@@ -91,7 +95,8 @@ export const InfoModal = ({ isOpen, onClose }: InfoModalProps) => {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </m.div>
+          </div>
         </>
       )}
     </AnimatePresence>

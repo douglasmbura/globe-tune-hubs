@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 interface AudioVisualizerProps {
   isPlaying: boolean;
@@ -36,7 +36,7 @@ export const AudioVisualizer = ({ isPlaying, className = '', variant = 'mini' }:
         const midH3 = minH + (maxH - minH) * (0.3 + Math.random() * 0.2);
 
         return (
-          <motion.div
+          <m.div
             key={i}
             className="rounded-full"
             style={{

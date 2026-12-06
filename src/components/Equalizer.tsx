@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { SlidersHorizontal, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
@@ -57,11 +57,13 @@ export const Equalizer = ({ bands, onBandsChange, activePreset, onPresetChange }
 
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          // The wrapper positions the panel; framer-motion owns the transform of the m.div.
+          <div key="eq" className="fixed bottom-16 left-2 right-2 md:absolute md:bottom-full md:left-1/2 md:right-auto md:-translate-x-1/2 mb-3 z-[60] md:w-[500px]">
+          <m.div
             initial={{ opacity: 0, y: 10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            className="fixed bottom-16 left-2 right-2 md:absolute md:bottom-full md:left-1/2 md:right-auto md:-translate-x-1/2 mb-3 glass-strong rounded-2xl p-3 md:p-4 z-[60] md:w-[500px]"
+            className="glass-strong rounded-2xl p-3 md:p-4"
           >
             <div className="flex items-center justify-between mb-3">
               <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
@@ -112,7 +114,8 @@ export const Equalizer = ({ bands, onBandsChange, activePreset, onPresetChange }
                 </div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
+          </div>
         )}
       </AnimatePresence>
     </>

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Radio, Menu, Info, Globe2, Loader2, Signal, MapPin, Music, Heart, Languages, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { RadioStation } from '@/data/radioStations';
@@ -50,7 +50,7 @@ export const Header = ({
   const currentLang = i18n.language?.split('-')[0] || 'en';
 
   return (
-    <motion.header
+    <m.header
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       className="fixed top-0 left-0 right-0 z-40 glass border-b border-border/30"
@@ -78,7 +78,7 @@ export const Header = ({
         {/* Center: Now Playing */}
         <AnimatePresence mode="wait">
           {currentStation ? (
-            <motion.div
+            <m.div
               key="playing"
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -117,30 +117,30 @@ export const Header = ({
                   </span>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ) : (
-            <motion.div key="status" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            <m.div key="status" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               className="flex items-center justify-center flex-1 mx-2">
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 <AnimatePresence mode="wait">
                   {isBackgroundLoading ? (
-                    <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-2">
+                    <m.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-2">
                       <Loader2 className="w-3 h-3 animate-spin text-accent" />
                       <span>
-                        <motion.span key={stationCount} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="inline-block text-accent font-medium">
+                        <m.span key={stationCount} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="inline-block text-accent font-medium">
                           {stationCount.toLocaleString()}
-                        </motion.span>{' '}{t('header.loadingMore')}
+                        </m.span>{' '}{t('header.loadingMore')}
                       </span>
-                    </motion.div>
+                    </m.div>
                   ) : (
-                    <motion.div key="done" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-2">
+                    <m.div key="done" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-2">
                       <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
                       <span>{t('header.liveStations', { count: stationCount })}</span>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
@@ -170,7 +170,7 @@ export const Header = ({
             </Button>
             <AnimatePresence>
               {showLangDropdown && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: -8, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -8, scale: 0.95 }}
@@ -194,7 +194,7 @@ export const Header = ({
                       </RouterLink>
                     ))}
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>
@@ -206,6 +206,8 @@ export const Header = ({
               size="sm"
               onClick={() => { setShowFavDropdown(!showFavDropdown); setShowLangDropdown(false); }}
               className="text-xs text-muted-foreground hover:text-foreground gap-1 relative"
+              aria-label={t('menu.favourites')}
+              aria-expanded={showFavDropdown}
             >
               <Heart className="w-4 h-4" />
               {favoriteCount > 0 && (
@@ -216,7 +218,7 @@ export const Header = ({
             </Button>
             <AnimatePresence>
               {showFavDropdown && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: -8, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -8, scale: 0.95 }}
@@ -267,12 +269,12 @@ export const Header = ({
                       </div>
                     )}
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>
 
-          <Button variant="ghost" size="icon" onClick={onInfoClick} className="text-muted-foreground hover:text-foreground">
+          <Button variant="ghost" size="icon" onClick={onInfoClick} className="text-muted-foreground hover:text-foreground" aria-label="About CartoFM">
             <Info className="w-5 h-5" />
           </Button>
         </div>
@@ -281,16 +283,16 @@ export const Header = ({
       {/* Progress bar */}
       <AnimatePresence>
         {isBackgroundLoading && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute bottom-0 left-0 right-0 h-[2px] overflow-hidden">
-            <motion.div
+          <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute bottom-0 left-0 right-0 h-[2px] overflow-hidden">
+            <m.div
               className="h-full bg-gradient-to-r from-transparent via-accent to-transparent"
               animate={{ x: ['-100%', '100%'] }}
               transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
               style={{ width: '50%' }}
             />
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </m.header>
   );
 };

@@ -96,12 +96,33 @@ export default {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-10px)" },
         },
+        "reticle-ping": {
+          "0%": { transform: "scale(1)", opacity: "0.6" },
+          "100%": { transform: "scale(1.6)", opacity: "0" },
+        },
+        "orbit": {
+          from: { transform: "rotate(0deg)" },
+          to: { transform: "rotate(360deg)" },
+        },
+        "meridian": {
+          "0%": { transform: "translateX(-50%)" },
+          "100%": { transform: "translateX(0%)" },
+        },
+        "progress-sheen": {
+          "0%": { transform: "translateX(-100%)" },
+          "100%": { transform: "translateX(250%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "spin-slow": "spin-slow 20s linear infinite",
         "float": "float 3s ease-in-out infinite",
+        "reticle-ping": "reticle-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite",
+        "orbit": "orbit 2.4s linear infinite",
+        "orbit-slow": "orbit 9s linear infinite",
+        "meridian": "meridian 6s linear infinite",
+        "progress-sheen": "progress-sheen 1.6s ease-in-out infinite",
       },
     },
   },
