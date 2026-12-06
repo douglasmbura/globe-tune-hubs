@@ -53,3 +53,4 @@ export { COUNTRY_CODES } from '@/data/countries';
 export { GENRES } from '@/data/genres';
 export { stationPath } from '@/lib/stationUrl';
 export { LANGS, HREFLANG, localizePath } from '@/i18n/locales';
+export { dedupeStations, canonicalStationId } from '@/services/stationCatalog';

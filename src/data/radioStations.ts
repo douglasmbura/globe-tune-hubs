@@ -16,6 +16,8 @@ export interface RadioStation {
   homepage?: string;
   bitrate?: number;
   codec?: string;
+  /** True when Radio Browser had no coordinates and the position was estimated from the station's region or country. */
+  approxLocation?: boolean;
 }
 
 export const getCountries = (stations: RadioStation[]): string[] => {
