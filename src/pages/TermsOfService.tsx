@@ -39,7 +39,7 @@ const TermsOfService = () => {
       </div>
 
       <div className="max-w-3xl mx-auto px-3 md:px-4 py-5 md:py-8">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass rounded-xl p-4 md:p-6 space-y-5 md:space-y-6 text-sm text-muted-foreground leading-relaxed">
+        <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="glass rounded-xl p-4 md:p-6 space-y-5 md:space-y-6 text-sm text-muted-foreground leading-relaxed">
           {sections.map((section, i) => (
             <div key={i}>
               <h2 className="text-base font-semibold text-foreground mb-2">{i + 1}. {section.title}</h2>
