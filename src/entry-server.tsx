@@ -46,3 +46,8 @@ export const render = async (url: string, seedStations: RadioStation[] = []): Pr
 
   return { html, head: collector.data };
 };
+
+// Data the prerender script needs to enumerate routes.
+export { COUNTRY_CODES } from '@/data/countries';
+export { GENRES } from '@/data/genres';
+export { stationPath } from '@/lib/stationUrl';

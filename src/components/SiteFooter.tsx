@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { POPULAR_COUNTRIES, getCountryName } from '@/data/countries';
+import { GENRES } from '@/data/genres';
+
+const FOOTER_GENRES = ['pop', 'rock', 'jazz', 'classical', 'hip-hop', 'afrobeats', 'latin', 'news', 'sports', 'k-pop'];
 
 export const SiteFooter = () => {
   const { t, i18n } = useTranslation();
@@ -8,7 +11,7 @@ export const SiteFooter = () => {
 
   return (
     <footer className="border-t border-border/30 mt-10">
-      <div className="max-w-4xl mx-auto px-4 py-8 grid gap-8 sm:grid-cols-[2fr_1fr] text-sm">
+      <div className="max-w-4xl mx-auto px-4 py-8 grid gap-8 sm:grid-cols-[2fr_1fr_1fr] text-sm">
         <nav aria-labelledby="footer-popular">
           <h2 id="footer-popular" className="text-xs uppercase tracking-wider text-muted-foreground mb-3">
             {t('footer.popular')}
@@ -23,6 +26,18 @@ export const SiteFooter = () => {
             ))}
           </ul>
         </nav>
+        <nav aria-labelledby="footer-genres">
+          <h2 id="footer-genres" className="text-xs uppercase tracking-wider text-muted-foreground mb-3">
+            {t('menu.genres')}
+          </h2>
+          <ul className="space-y-1.5">
+            {GENRES.filter((g) => FOOTER_GENRES.includes(g.slug)).map((g) => (
+              <li key={g.slug}>
+                <Link to={`/genres/${g.slug}`} className="text-muted-foreground hover:text-foreground">{g.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <nav aria-labelledby="footer-explore">
           <h2 id="footer-explore" className="text-xs uppercase tracking-wider text-muted-foreground mb-3">
             {t('footer.explore')}
@@ -30,6 +45,7 @@ export const SiteFooter = () => {
           <ul className="space-y-1.5">
             <li><Link to="/" className="text-muted-foreground hover:text-foreground">{t('nav.home')}</Link></li>
             <li><Link to="/countries" className="text-muted-foreground hover:text-foreground">{t('menu.countries')}</Link></li>
+            <li><Link to="/genres" className="text-muted-foreground hover:text-foreground">{t('menu.genres')}</Link></li>
             <li><Link to="/who-we-are" className="text-muted-foreground hover:text-foreground">{t('menu.whoWeAre')}</Link></li>
             <li><Link to="/terms" className="text-muted-foreground hover:text-foreground">{t('menu.terms')}</Link></li>
             <li><Link to="/privacy" className="text-muted-foreground hover:text-foreground">{t('menu.privacy')}</Link></li>

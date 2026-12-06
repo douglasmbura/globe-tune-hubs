@@ -11,6 +11,11 @@ export interface RadioStation {
   language?: string;
   favicon?: string;
   clickcount?: number;
+  /** All tags from Radio Browser, lower case. */
+  tags?: string[];
+  homepage?: string;
+  bitrate?: number;
+  codec?: string;
 }
 
 export const getCountries = (stations: RadioStation[]): string[] => {

@@ -2,24 +2,29 @@
 //
 //   1. vite build                 -> dist/ (client app + index.html template)
 //   2. vite build --ssr ...       -> dist-ssr/entry-server.js
-//   3. node scripts/prerender.mjs -> dist/<route>/index.html for every route
+//   3. node scripts/prerender.mjs -> dist/<route>/index.html + sitemaps
 //
-// Country pages are seeded with their most-listened stations from Radio Browser
-// so the HTML contains real station names. Set PRERENDER_FETCH=0 to skip the
-// network (pages still get their written content and head tags).
+// Country and genre pages are seeded with their most-listened stations from
+// Radio Browser, and the top stations get their own pages. Set PRERENDER_FETCH=0
+// to skip the network (static, country and genre pages still prerender).
 import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { getRoutes, root } from './routes.mjs';
+import { root } from './routes.mjs';
 
+const SITE_URL = 'https://cartofm.com';
 const DIST = path.join(root, 'dist');
 const SSR_ENTRY = path.join(root, 'dist-ssr', 'entry-server.js');
 const FETCH = process.env.PRERENDER_FETCH !== '0';
-const STATIONS_PER_COUNTRY = 60;
-const API_SERVERS = ['https://de1.api.radio-browser.info', 'https://nl1.api.radio-browser.info', 'https://at1.api.radio-browser.info'];
+const STATIONS_PER_LIST = 60;
+/** Station pages per country and per genre. Keeps the build to a few thousand pages. */
+const STATION_PAGES_PER_COUNTRY = Number(process.env.STATION_PAGES_PER_COUNTRY ?? 20);
+const STATION_PAGES_PER_GENRE = Number(process.env.STATION_PAGES_PER_GENRE ?? 30);
+const API_SERVERS = process.env.RADIO_BROWSER_API ? [process.env.RADIO_BROWSER_API] : ['https://de1.api.radio-browser.info', 'https://nl1.api.radio-browser.info', 'https://at1.api.radio-browser.info'];
+const STATIC_ROUTES = ['/', '/countries', '/genres', '/who-we-are', '/terms', '/privacy'];
 
-const escapeHtml = (s) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const escapeXml = escapeHtml;
 /** JSON that is safe inside <script>. */
 const safeJson = (v) => JSON.stringify(v).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 
@@ -36,25 +41,39 @@ const mapStation = (s) => ({
   language: s.language,
   favicon: /^https:\/\//.test(s.favicon || '') ? s.favicon : '',
   clickcount: s.clickcount,
+  tags: s.tags ? s.tags.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean).slice(0, 12) : [],
+  homepage: s.homepage || undefined,
+  bitrate: s.bitrate || undefined,
+  codec: s.codec || undefined,
 });
 
 let apiDown = !FETCH;
-const fetchCountryStations = async (code) => {
+const apiGet = async (pathAndQuery) => {
   if (apiDown) return [];
   for (const server of API_SERVERS) {
     try {
-      const res = await fetch(
-        `${server}/json/stations/bycountrycodeexact/${code}?hidebroken=true&order=clickcount&reverse=true&limit=${STATIONS_PER_COUNTRY}`,
-        { headers: { 'User-Agent': 'CartoFM-prerender/1.0' }, signal: AbortSignal.timeout(10000) },
-      );
-      if (!res.ok) continue;
-      const data = await res.json();
-      return data.filter((s) => String(s.name || '').trim()).map(mapStation);
+      const res = await fetch(`${server}${pathAndQuery}`, {
+        headers: { 'User-Agent': 'CartoFM-prerender/1.0' },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (res.ok) return await res.json();
     } catch {
       // try the next mirror
     }
   }
   return [];
+};
+
+const validStations = (list) => list.filter((s) => String(s.name || '').trim()).map(mapStation);
+const listQuery = `hidebroken=true&order=clickcount&reverse=true&limit=${STATIONS_PER_LIST}`;
+
+const fetchCountry = async (code) => validStations(await apiGet(`/json/stations/bycountrycodeexact/${code}?${listQuery}`));
+const fetchGenre = async (tags) => {
+  const lists = await Promise.all(tags.map((t) => apiGet(`/json/stations/bytagexact/${encodeURIComponent(t)}?${listQuery}`)));
+  const seen = new Set();
+  return validStations(
+    lists.flat().filter((s) => !seen.has(s.stationuuid) && seen.add(s.stationuuid)).sort((a, b) => b.clickcount - a.clickcount),
+  ).slice(0, STATIONS_PER_LIST);
 };
 
 const setTag = (html, pattern, replacement) => (pattern.test(html) ? html.replace(pattern, replacement) : html);
@@ -84,54 +103,110 @@ const applyHead = (template, head) => {
   return html;
 };
 
-const writePage = (routePath, html) => {
-  const file = routePath === '/' ? path.join(DIST, 'index.html') : path.join(DIST, routePath.slice(1), 'index.html');
-  mkdirSync(path.dirname(file), { recursive: true });
-  writeFileSync(file, html);
+const outFile = (routePath) =>
+  routePath === '/' ? path.join(DIST, 'index.html') : path.join(DIST, decodeURIComponent(routePath).slice(1), 'index.html');
+
+const writeSitemap = (name, paths, lastmod) => {
+  const body = paths
+    .map((p) => `  <url><loc>${escapeXml(SITE_URL + p)}</loc><lastmod>${lastmod}</lastmod></url>`)
+    .join('\n');
+  writeFileSync(
+    path.join(DIST, name),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`,
+  );
+};
+
+const pool = async (items, size, fn) => {
+  const queue = [...items];
+  await Promise.all(Array.from({ length: size }, async () => { while (queue.length) await fn(queue.shift()); }));
 };
 
 const main = async () => {
   const template = readFileSync(path.join(DIST, 'index.html'), 'utf8');
-  const { render } = await import(pathToFileURL(SSR_ENTRY).href);
-  const routes = getRoutes();
-  let seeded = 0;
+  const { render, COUNTRY_CODES, GENRES, stationPath } = await import(pathToFileURL(SSR_ENTRY).href);
 
-  // Probe the API once so an offline build does not wait on 195 timeouts.
-  if (!apiDown && (await fetchCountryStations('US')).length === 0) {
-    console.warn('prerender: Radio Browser unreachable, country pages will not list stations');
+  // Probe the API once so an offline build does not wait on hundreds of timeouts.
+  if (!apiDown && (await fetchCountry('US')).length === 0) {
+    console.warn('prerender: Radio Browser unreachable, pages will not list stations');
     apiDown = true;
   }
 
-  const renderOne = async ({ path: routePath }) => {
-    const code = routePath.match(/^\/countries\/([A-Z]{2})$/)?.[1];
-    const seed = code ? await fetchCountryStations(code) : [];
-    if (seed.length) seeded++;
+  const renderPage = async (routePath, seed = []) => {
     const { html: body, head } = await render(routePath, seed);
     let html = applyHead(template, head);
     html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
     if (seed.length) {
       html = html.replace('<div id="root">', `<script>window.__CARTOFM_SEED__=${safeJson(seed)}</script>\n    <div id="root">`);
     }
-    writePage(routePath, html);
+    const file = outFile(routePath);
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(file, html);
   };
 
-  // Small pool: polite to the public API, still quick.
-  const queue = [...routes];
-  await Promise.all(
-    Array.from({ length: 6 }, async () => {
-      while (queue.length) await renderOne(queue.shift());
-    }),
-  );
+  // 1. Gather station lists.
+  const byCountry = new Map();
+  const byGenre = new Map();
+  await pool(COUNTRY_CODES, 6, async (code) => byCountry.set(code, await fetchCountry(code)));
+  await pool(GENRES, 4, async (g) => byGenre.set(g.slug, await fetchGenre(g.tags)));
 
-  // 404 page for hosts that serve dist/404.html on unknown paths.
+  // 2. Static, country and genre pages.
+  const pagePaths = [...STATIC_ROUTES];
+  await pool(STATIC_ROUTES, 6, (p) => renderPage(p));
+  await pool(COUNTRY_CODES, 6, async (code) => {
+    pagePaths.push(`/countries/${code}`);
+    await renderPage(`/countries/${code}`, byCountry.get(code) ?? []);
+  });
+  await pool(GENRES, 6, async (g) => {
+    const seed = byGenre.get(g.slug) ?? [];
+    // Genres with no stations still render, but stay out of the sitemap until they have some.
+    if (seed.length || apiDown) pagePaths.push(`/genres/${g.slug}`);
+    await renderPage(`/genres/${g.slug}`, seed);
+  });
+
+  // 3. Station pages for the most-listened stations of each country and genre.
+  const stationPages = new Map();
+  for (const list of byCountry.values()) for (const s of list.slice(0, STATION_PAGES_PER_COUNTRY)) stationPages.set(s.id, s);
+  for (const list of byGenre.values()) for (const s of list.slice(0, STATION_PAGES_PER_GENRE)) stationPages.set(s.id, s);
+  const stationPaths = [];
+  await pool([...stationPages.values()], 8, async (station) => {
+    const p = stationPath(station);
+    if (!p) return;
+    stationPaths.push(p);
+    const related = (byCountry.get(station.countryCode?.toUpperCase()) ?? []).filter((s) => s.id !== station.id).slice(0, 12);
+    await renderPage(p, [station, ...related]);
+  });
+
+  // 4. 404 page for hosts that serve dist/404.html on unknown paths.
   const notFound = await render('/__not_found__');
   writeFileSync(
     path.join(DIST, '404.html'),
     applyHead(template, notFound.head).replace('<div id="root"></div>', `<div id="root">${notFound.html}</div>`),
   );
 
+  // 5. Sitemaps: an index pointing at one file per page type.
+  const lastmod = new Date().toISOString().slice(0, 10);
+  const encodePath = (p) => p.split('/').map(encodeURIComponent).join('/');
+  writeSitemap('sitemap-pages.xml', pagePaths.sort(), lastmod);
+  const sitemapFiles = ['sitemap-pages.xml'];
+  if (stationPaths.length) {
+    writeSitemap('sitemap-stations.xml', stationPaths.sort().map(encodePath), lastmod);
+    sitemapFiles.push('sitemap-stations.xml');
+  }
+  writeFileSync(
+    path.join(DIST, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapFiles
+      .map((f) => `  <sitemap><loc>${SITE_URL}/${f}</loc><lastmod>${lastmod}</lastmod></sitemap>`)
+      .join('\n')}\n</sitemapindex>\n`,
+  );
+
   rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true });
-  console.log(`prerender: ${routes.length} pages + 404.html (${seeded} country pages with station lists)`);
+  const seededCountries = [...byCountry.values()].filter((l) => l.length).length;
+  const emptyGenres = GENRES.filter((g) => !(byGenre.get(g.slug) ?? []).length).map((g) => g.slug);
+  console.log(
+    `prerender: ${pagePaths.length} pages, ${stationPaths.length} station pages, 404.html` +
+      ` (${seededCountries}/${COUNTRY_CODES.length} countries with stations` +
+      `${emptyGenres.length && !apiDown ? `; genres with no stations: ${emptyGenres.join(', ')}` : ''})`,
+  );
 };
 
 main().catch((err) => {

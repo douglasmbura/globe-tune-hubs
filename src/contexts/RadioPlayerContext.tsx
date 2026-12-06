@@ -33,6 +33,8 @@ interface RadioPlayerContextType {
   requestAllStations: () => void;
   /** Load one country's stations (country pages). Resolves when they are in `stations`. */
   requestCountryStations: (countryCode: string) => Promise<void>;
+  /** Merge stations fetched elsewhere (genre and station pages) into the shared list. */
+  addStations: (list: RadioStation[]) => void;
 }
 
 const RadioPlayerContext = createContext<RadioPlayerContextType | null>(null);
@@ -103,6 +105,10 @@ export const RadioPlayerProvider = ({ children, seedStations }: RadioPlayerProvi
       });
   }, []);
 
+  const addStations = useCallback((list: RadioStation[]) => {
+    setStations((prev) => mergeById(prev, list));
+  }, []);
+
   const countryRequests = useRef(new Map<string, Promise<void>>());
   const requestCountryStations = useCallback((countryCode: string) => {
     const code = countryCode.toUpperCase();
@@ -149,6 +155,7 @@ export const RadioPlayerProvider = ({ children, seedStations }: RadioPlayerProvi
       isBackgroundLoading,
       requestAllStations,
       requestCountryStations,
+      addStations,
     }}>
       {children}
     </RadioPlayerContext.Provider>

@@ -23,6 +23,9 @@ interface RadioBrowserStation {
   geo_long: number | null;
   favicon: string;
   clickcount: number;
+  homepage?: string;
+  bitrate?: number;
+  codec?: string;
 }
 
 const mapStation = (s: RadioBrowserStation): RadioStation => ({
@@ -38,6 +41,10 @@ const mapStation = (s: RadioBrowserStation): RadioStation => ({
   language: s.language,
   favicon: s.favicon,
   clickcount: s.clickcount,
+  tags: s.tags ? s.tags.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean).slice(0, 12) : [],
+  homepage: s.homepage || undefined,
+  bitrate: s.bitrate || undefined,
+  codec: s.codec || undefined,
 });
 
 const isValidStation = (s: RadioBrowserStation): boolean =>
@@ -76,6 +83,31 @@ export const fetchCountryStations = async (countryCode: string, limit = 1000): P
     `/json/stations/bycountrycodeexact/${encodeURIComponent(countryCode.toUpperCase())}?hidebroken=true&order=clickcount&reverse=true&limit=${limit}`,
   );
   return data.filter(isValidStation).map(mapStation);
+};
+
+/** Most-listened stations carrying any of the given tags (exact tag match), merged and de-duplicated. */
+export const fetchTagStations = async (tags: string[], limit = 300): Promise<RadioStation[]> => {
+  const lists = await Promise.all(
+    tags.map((tag) =>
+      fetchWithFallback<RadioBrowserStation[]>(
+        `/json/stations/bytagexact/${encodeURIComponent(tag)}?hidebroken=true&order=clickcount&reverse=true&limit=${limit}`,
+      ).catch(() => [] as RadioBrowserStation[]),
+    ),
+  );
+  const seen = new Set<string>();
+  return lists
+    .flat()
+    .filter((s) => isValidStation(s) && !seen.has(s.stationuuid) && seen.add(s.stationuuid))
+    .sort((a, b) => b.clickcount - a.clickcount)
+    .slice(0, limit)
+    .map(mapStation);
+};
+
+/** One station by its Radio Browser UUID, or null if it no longer exists. */
+export const fetchStationById = async (id: string): Promise<RadioStation | null> => {
+  const data = await fetchWithFallback<RadioBrowserStation[]>(`/json/stations/byuuid/${encodeURIComponent(id)}`);
+  const s = data.find(isValidStation);
+  return s ? mapStation(s) : null;
 };
 
 /** Station count per ISO country code, from one small request. */
