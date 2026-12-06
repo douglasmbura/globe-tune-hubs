@@ -1,8 +1,13 @@
-import { useState, useMemo, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useState, useMemo } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Radio, Play, Search, MapPin, Music, Globe, Loader2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Radio, Play, Search, MapPin, Music, Globe, Loader2 } from 'lucide-react';
+import { BackLink } from '@/components/BackLink';
+import { SiteFooter } from '@/components/SiteFooter';
+import NotFound from '@/pages/NotFound';
+import { COUNTRY_CODES, getCountryName, isKnownCountry } from '@/data/countries';
+import { breadcrumbLd, graph, webPageLd } from '@/lib/structuredData';
+import { absoluteUrl } from '@/config/site';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { PlayerControls } from '@/components/PlayerControls';
@@ -15,7 +20,10 @@ import { useTranslation } from 'react-i18next';
 const CountryFlag = ({ code, size = 'w-8 h-6' }: { code: string; size?: string }) => (
   <img
     src={`https://flagicons.lipis.dev/flags/4x3/${code.toLowerCase()}.svg`}
-    alt={code}
+    alt=""
+    width={40}
+    height={30}
+    loading="lazy"
     className={`${size} rounded-sm object-cover`}
     onError={(e) => {
       (e.target as HTMLImageElement).style.display = 'none';
@@ -24,7 +32,6 @@ const CountryFlag = ({ code, size = 'w-8 h-6' }: { code: string; size?: string }
 );
 
 const CountryListPage = () => {
-  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const { t } = useTranslation();
   const {
@@ -37,42 +44,50 @@ const CountryListPage = () => {
 
   const seo = getCountryListSEO();
 
+  const { i18n } = useTranslation();
+  const lang = i18n.resolvedLanguage || 'en';
+
+  // Every country gets a link immediately (from the static list), so the page is
+  // useful and crawlable before station data arrives. Counts fill in as it loads.
   const countries = useMemo(() => {
-    const map = new Map<string, { name: string; code: string; count: number }>();
+    const counts = new Map<string, number>();
     for (const s of stations) {
-      if (!s.country || !s.countryCode) continue;
-      const existing = map.get(s.countryCode);
-      if (existing) {
-        existing.count++;
-      } else {
-        map.set(s.countryCode, { name: s.country, code: s.countryCode, count: 1 });
-      }
+      if (!s.countryCode) continue;
+      const code = s.countryCode.toUpperCase();
+      counts.set(code, (counts.get(code) ?? 0) + 1);
     }
-    return Array.from(map.values())
-      .filter(c => !searchQuery || c.name.toLowerCase().includes(searchQuery.toLowerCase()))
-      .sort((a, b) => a.name.localeCompare(b.name));
-  }, [stations, searchQuery]);
+    const q = searchQuery.trim().toLowerCase();
+    return COUNTRY_CODES
+      .map((code) => ({ code, name: getCountryName(code, lang), count: counts.get(code) ?? 0 }))
+      .filter((c) => !q || c.name.toLowerCase().includes(q) || c.code.toLowerCase() === q)
+      .sort((a, b) => a.name.localeCompare(b.name, lang));
+  }, [stations, searchQuery, lang]);
 
   return (
     <div className="min-h-screen bg-background pb-24">
       <SEOHead
         title={seo.title}
         description={seo.description}
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "CollectionPage",
-          "name": "Listen by Country – CartoFM",
-          "description": seo.description,
-          "url": "https://globe-tune-hubs.lovable.app/countries",
-          "isPartOf": { "@type": "WebSite", "name": "CartoFM", "url": "https://globe-tune-hubs.lovable.app" }
-        }}
+        jsonLd={graph(
+          webPageLd('CollectionPage', { name: 'Listen to Radio by Country', description: seo.description, path: '/countries' }, {
+            mainEntity: {
+              '@type': 'ItemList',
+              numberOfItems: COUNTRY_CODES.length,
+              itemListElement: COUNTRY_CODES.map((code, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: `${getCountryName(code)} radio stations`,
+                url: absoluteUrl(`/countries/${code}`),
+              })),
+            },
+          }),
+          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Countries', path: '/countries' }]),
+        )}
       />
 
       <div className="glass border-b border-border/30 sticky top-0 z-40">
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center gap-3">
-          <Button variant="ghost" size="icon" onClick={() => navigate('/')}>
-            <ArrowLeft className="w-5 h-5" />
-          </Button>
+<BackLink to="/" />
           <Globe className="w-5 h-5 text-primary" />
           <h1 className="text-lg font-bold">
             <span className="text-gradient-primary">{t('country.listenBy')}</span>{' '}
@@ -101,32 +116,28 @@ const CountryListPage = () => {
           />
         </div>
 
-        {isLoadingStations ? (
-          <div className="flex items-center justify-center py-20">
-            <Loader2 className="w-8 h-8 animate-spin text-primary" />
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-3">
-            {countries.map((country, i) => (
-              <motion.button
-                key={country.code}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: Math.min(i * 0.02, 0.5) }}
-                onClick={() => navigate(`/countries/${country.code}`)}
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-3">
+          {countries.map((country) => (
+            <li key={country.code}>
+              <Link
+                to={`/countries/${country.code}`}
                 className="glass hover:bg-muted/50 rounded-xl p-3 md:p-4 flex items-center gap-3 text-left transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <CountryFlag code={country.code} size="w-10 h-7" />
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-foreground truncate text-sm">{country.name}</p>
-                  <p className="text-xs text-muted-foreground">{t('country.stations', { count: country.count })}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {country.count > 0 ? t('country.stations', { count: country.count }) : '\u00a0'}
+                  </p>
                 </div>
-                <Radio className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-              </motion.button>
-            ))}
-          </div>
-        )}
+                <Radio className="w-4 h-4 text-muted-foreground flex-shrink-0" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
+
+      <SiteFooter />
 
       <PlayerControls
         station={currentStation}
@@ -151,7 +162,6 @@ const CountryListPage = () => {
 
 const CountryDetailPage = () => {
   const { countryCode } = useParams<{ countryCode: string }>();
-  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const { t } = useTranslation();
   const {
@@ -170,29 +180,26 @@ const CountryDetailPage = () => {
     return searchStations(filtered, searchQuery);
   }, [stations, countryCode, searchQuery]);
 
-  const countryName = countryStations[0]?.country || countryCode || '';
+  const code = (countryCode || '').toUpperCase();
+  // Content is written in English, so the English name keeps title and body consistent.
+  const countryName = getCountryName(code, 'en');
   const content = useMemo(
-    () => getCountryContent(countryCode || '', countryName, countryStations.length),
-    [countryCode, countryName, countryStations.length]
+    () => getCountryContent(code, countryName, countryStations.length),
+    [code, countryName, countryStations.length]
   );
 
-  const jsonLd = useMemo(() => ({
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": content.headline,
-    "description": content.metaDescription,
-    "url": `https://globe-tune-hubs.lovable.app/countries/${countryCode}`,
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "CartoFM",
-      "url": "https://globe-tune-hubs.lovable.app"
-    },
-    "about": {
-      "@type": "Country",
-      "name": countryName
-    },
-    "numberOfItems": countryStations.length
-  }), [content, countryCode, countryName, countryStations.length]);
+  const path = `/countries/${code}`;
+  const jsonLd = useMemo(() => graph(
+    webPageLd('CollectionPage', { name: content.headline, description: content.metaDescription, path }, {
+      about: { '@type': 'Country', name: countryName },
+      ...(countryStations.length > 0 ? { numberOfItems: countryStations.length } : {}),
+    }),
+    breadcrumbLd([
+      { name: 'Home', path: '/' },
+      { name: 'Countries', path: '/countries' },
+      { name: countryName, path },
+    ]),
+  ), [content, countryName, path, countryStations.length]);
 
   return (
     <div className="min-h-screen bg-background pb-24">
@@ -200,14 +207,13 @@ const CountryDetailPage = () => {
         title={content.metaTitle}
         description={content.metaDescription}
         jsonLd={jsonLd}
+        canonicalPath={path}
       />
 
       <div className="glass border-b border-border/30 sticky top-0 z-40">
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center gap-3">
-          <Button variant="ghost" size="icon" onClick={() => navigate('/countries')}>
-            <ArrowLeft className="w-5 h-5" />
-          </Button>
-          <CountryFlag code={countryCode || ''} size="w-8 h-6" />
+<BackLink to="/countries" />
+          <CountryFlag code={code} size="w-8 h-6" />
           <div>
             <h1 className="text-base font-bold text-foreground">{content.headline}</h1>
             <p className="text-xs text-muted-foreground">{t('country.stations', { count: countryStations.length })}</p>
@@ -323,6 +329,8 @@ const CountryDetailPage = () => {
         )}
       </div>
 
+      <SiteFooter />
+
       <PlayerControls
         station={currentStation}
         isPlaying={isPlaying}
@@ -346,7 +354,10 @@ const CountryDetailPage = () => {
 
 const CountryPage = () => {
   const { countryCode } = useParams<{ countryCode: string }>();
-  if (countryCode) return <CountryDetailPage />;
+  if (countryCode) {
+    if (!isKnownCountry(countryCode)) return <NotFound />;
+    return <CountryDetailPage />;
+  }
   return <CountryListPage />;
 };
 

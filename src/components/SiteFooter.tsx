@@ -1,0 +1,42 @@
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { POPULAR_COUNTRIES, getCountryName } from '@/data/countries';
+
+export const SiteFooter = () => {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.resolvedLanguage || 'en';
+
+  return (
+    <footer className="border-t border-border/30 mt-10">
+      <div className="max-w-4xl mx-auto px-4 py-8 grid gap-8 sm:grid-cols-[2fr_1fr] text-sm">
+        <nav aria-labelledby="footer-popular">
+          <h2 id="footer-popular" className="text-xs uppercase tracking-wider text-muted-foreground mb-3">
+            {t('footer.popular')}
+          </h2>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1.5">
+            {POPULAR_COUNTRIES.map((code) => (
+              <li key={code}>
+                <Link to={`/countries/${code}`} className="text-muted-foreground hover:text-foreground transition-colors">
+                  {getCountryName(code, lang)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-explore">
+          <h2 id="footer-explore" className="text-xs uppercase tracking-wider text-muted-foreground mb-3">
+            {t('footer.explore')}
+          </h2>
+          <ul className="space-y-1.5">
+            <li><Link to="/" className="text-muted-foreground hover:text-foreground">{t('nav.home')}</Link></li>
+            <li><Link to="/countries" className="text-muted-foreground hover:text-foreground">{t('menu.countries')}</Link></li>
+            <li><Link to="/who-we-are" className="text-muted-foreground hover:text-foreground">{t('menu.whoWeAre')}</Link></li>
+            <li><Link to="/terms" className="text-muted-foreground hover:text-foreground">{t('menu.terms')}</Link></li>
+            <li><Link to="/privacy" className="text-muted-foreground hover:text-foreground">{t('menu.privacy')}</Link></li>
+          </ul>
+        </nav>
+      </div>
+      <p className="text-center text-xs text-muted-foreground/70 pb-6">© {new Date().getFullYear()} CartoFM</p>
+    </footer>
+  );
+};

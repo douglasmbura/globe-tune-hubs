@@ -1,47 +1,82 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  OG_IMAGE,
+  OG_LOCALES,
+  SITE_NAME,
+  TWITTER_HANDLE,
+  absoluteUrl,
+} from '@/config/site';
 
-const BASE_URL = 'https://cartofm.com';
-const OG_IMAGE = 'https://cartofm.com/og-image.png';
-
-const SUPPORTED_LANGS = ['en', 'fr', 'es', 'de', 'sw', 'zh', 'ru', 'hi', 'ar', 'pt', 'id'] as const;
-const LANG_HREFLANG_MAP: Record<string, string> = {
-  en: 'en', fr: 'fr', es: 'es', de: 'de', sw: 'sw',
-  zh: 'zh-Hans', ru: 'ru', hi: 'hi', ar: 'ar', pt: 'pt', id: 'id',
-};
+type JsonLd = Record<string, unknown>;
 
 interface SEOHeadProps {
   title: string;
   description: string;
-  jsonLd?: Record<string, unknown>;
+  /** One or more JSON-LD objects for this page. */
+  jsonLd?: JsonLd | JsonLd[];
   ogType?: string;
   ogImage?: string;
+  /** Overrides the canonical path (defaults to the current pathname). */
+  canonicalPath?: string;
+  /** Mark the page as not indexable (soft 404s, empty results). */
+  noindex?: boolean;
 }
 
-export const SEOHead = ({ title, description, jsonLd, ogType = 'website', ogImage = OG_IMAGE }: SEOHeadProps) => {
+const INDEXABLE = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+const NOT_INDEXABLE = 'noindex, follow';
+
+const setMeta = (attr: 'name' | 'property', key: string, content: string) => {
+  let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+};
+
+const setLink = (rel: string, href: string) => {
+  let el = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
+  if (!el) {
+    el = document.createElement('link');
+    el.rel = rel;
+    document.head.appendChild(el);
+  }
+  el.href = href;
+};
+
+/**
+ * Keeps document head tags in sync with the current route.
+ *
+ * hreflang is intentionally not emitted: every language currently shares the
+ * same URL, and pointing several hreflang values at one URL is invalid.
+ * Add it back once localized URLs (/fr/…, /es/…) exist.
+ */
+export const SEOHead = ({
+  title,
+  description,
+  jsonLd,
+  ogType = 'website',
+  ogImage = OG_IMAGE,
+  canonicalPath,
+  noindex = false,
+}: SEOHeadProps) => {
   const location = useLocation();
-  const canonicalUrl = `${BASE_URL}${location.pathname}`;
+  const { i18n } = useTranslation();
+  const canonicalUrl = absoluteUrl(canonicalPath ?? location.pathname);
+  const lang = (i18n.resolvedLanguage || 'en').split('-')[0];
+  const jsonLdText = jsonLd ? JSON.stringify(jsonLd) : '';
 
   useEffect(() => {
     document.title = title;
 
-    const setMeta = (attr: 'name' | 'property', key: string, content: string) => {
-      let el = document.querySelector(`meta[${attr}="${key}"]`);
-      if (el) {
-        el.setAttribute('content', content);
-      } else {
-        el = document.createElement('meta');
-        el.setAttribute(attr, key);
-        el.setAttribute('content', content);
-        document.head.appendChild(el);
-      }
-    };
-
-    // Core meta
     setMeta('name', 'description', description);
-    setMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1');
+    setMeta('name', 'robots', noindex ? NOT_INDEXABLE : INDEXABLE);
 
-    // Open Graph
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:url', canonicalUrl);
@@ -49,62 +84,32 @@ export const SEOHead = ({ title, description, jsonLd, ogType = 'website', ogImag
     setMeta('property', 'og:image', ogImage);
     setMeta('property', 'og:image:width', '1200');
     setMeta('property', 'og:image:height', '630');
-    setMeta('property', 'og:site_name', 'CartoFM');
-    setMeta('property', 'og:locale', 'en_US');
+    setMeta('property', 'og:site_name', SITE_NAME);
+    setMeta('property', 'og:locale', OG_LOCALES[lang] ?? 'en_US');
 
-    // Twitter
     setMeta('name', 'twitter:card', 'summary_large_image');
     setMeta('name', 'twitter:title', title);
     setMeta('name', 'twitter:description', description);
     setMeta('name', 'twitter:image', ogImage);
-    setMeta('name', 'twitter:site', '@CartoFM');
+    setMeta('name', 'twitter:site', TWITTER_HANDLE);
 
-    // Canonical link
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = canonicalUrl;
+    setLink('canonical', canonicalUrl);
 
-    // Hreflang alternate links
-    // Remove old hreflang links
-    document.querySelectorAll('link[data-hreflang]').forEach(el => el.remove());
-    for (const lang of SUPPORTED_LANGS) {
-      const link = document.createElement('link');
-      link.rel = 'alternate';
-      link.hreflang = LANG_HREFLANG_MAP[lang];
-      link.href = canonicalUrl; // same URL, language detected client-side
-      link.setAttribute('data-hreflang', 'true');
-      document.head.appendChild(link);
-    }
-    // x-default
-    const xDefault = document.createElement('link');
-    xDefault.rel = 'alternate';
-    xDefault.hreflang = 'x-default';
-    xDefault.href = canonicalUrl;
-    xDefault.setAttribute('data-hreflang', 'true');
-    document.head.appendChild(xDefault);
-
-    // JSON-LD
-    if (jsonLd) {
-      const existing = document.getElementById('page-jsonld');
-      if (existing) existing.remove();
+    document.getElementById('page-jsonld')?.remove();
+    if (jsonLdText) {
       const script = document.createElement('script');
       script.type = 'application/ld+json';
       script.id = 'page-jsonld';
-      script.textContent = JSON.stringify(jsonLd);
+      script.textContent = jsonLdText;
       document.head.appendChild(script);
     }
 
     return () => {
-      document.title = 'CartoFM – Stream Live Radio Stations Worldwide';
-      const jsonLdScript = document.getElementById('page-jsonld');
-      if (jsonLdScript) jsonLdScript.remove();
-      document.querySelectorAll('link[data-hreflang]').forEach(el => el.remove());
+      document.title = DEFAULT_TITLE;
+      setMeta('name', 'description', DEFAULT_DESCRIPTION);
+      document.getElementById('page-jsonld')?.remove();
     };
-  }, [title, description, canonicalUrl, jsonLd, ogType, ogImage]);
+  }, [title, description, canonicalUrl, jsonLdText, ogType, ogImage, noindex, lang]);
 
   return null;
 };

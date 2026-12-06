@@ -1,12 +1,12 @@
-import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Shield } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Shield } from 'lucide-react';
+import { BackLink } from '@/components/BackLink';
+import { SiteFooter } from '@/components/SiteFooter';
+import { breadcrumbLd, graph, webPageLd } from '@/lib/structuredData';
 import { SEOHead } from '@/components/SEOHead';
 import { useTranslation } from 'react-i18next';
 
 const PrivacyPolicy = () => {
-  const navigate = useNavigate();
   const { t } = useTranslation();
 
   const sections = [
@@ -23,20 +23,15 @@ const PrivacyPolicy = () => {
       <SEOHead
         title="Privacy Policy – CartoFM"
         description="CartoFM's Privacy Policy. Learn how we handle your data — no personal information collected, no tracking cookies."
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          "name": "Privacy Policy – CartoFM",
-          "url": "https://globe-tune-hubs.lovable.app/privacy",
-          "isPartOf": { "@type": "WebSite", "name": "CartoFM", "url": "https://globe-tune-hubs.lovable.app" }
-        }}
+        jsonLd={graph(
+          webPageLd('WebPage', { name: 'Privacy Policy – CartoFM', description: "CartoFM's Privacy Policy. Learn how we handle your data — no personal information collected, no tracking cookies.", path: '/privacy' }),
+          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: '/privacy' }]),
+        )}
       />
 
       <div className="glass border-b border-border/30 sticky top-0 z-40">
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center gap-3">
-          <Button variant="ghost" size="icon" onClick={() => navigate('/')}>
-            <ArrowLeft className="w-5 h-5" />
-          </Button>
+          <BackLink to="/" />
           <Shield className="w-5 h-5 text-primary" />
           <h1 className="text-lg font-bold text-foreground">{t('privacy.title')}</h1>
         </div>
@@ -53,6 +48,7 @@ const PrivacyPolicy = () => {
           <p className="text-xs text-muted-foreground/60 pt-4 border-t border-border/30">{t('privacy.lastUpdated')}</p>
         </motion.div>
       </div>
+      <SiteFooter />
     </div>
   );
 };

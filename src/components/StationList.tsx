@@ -3,7 +3,7 @@ import { X, Users, FileText, Shield, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { RadioStation } from '@/data/radioStations';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 interface StationListProps {
@@ -29,13 +29,7 @@ export const StationList = ({
   onToggleFavorite,
   favoriteIds,
 }: StationListProps) => {
-  const navigate = useNavigate();
   const { t } = useTranslation();
-
-  const handleNavigate = (path: string) => {
-    onClose();
-    navigate(path);
-  };
 
   return (
     <AnimatePresence>
@@ -81,34 +75,38 @@ export const StationList = ({
                       {t('menu.pages')}
                     </h3>
                     <div className="space-y-1">
-                      <button
-                        onClick={() => handleNavigate('/countries')}
+                      <Link
+                        to="/countries"
+                        onClick={onClose}
                         className="w-full flex items-center gap-3 p-3 rounded-lg text-left hover:bg-muted/50 transition-colors"
                       >
                         <Globe className="w-4 h-4 text-accent" />
                         <span className="text-sm text-foreground font-medium">{t('menu.countries')}</span>
-                      </button>
-                      <button
-                        onClick={() => handleNavigate('/who-we-are')}
+                      </Link>
+                      <Link
+                        to="/who-we-are"
+                        onClick={onClose}
                         className="w-full flex items-center gap-3 p-3 rounded-lg text-left hover:bg-muted/50 transition-colors"
                       >
                         <Users className="w-4 h-4 text-primary" />
                         <span className="text-sm text-foreground">{t('menu.whoWeAre')}</span>
-                      </button>
-                      <button
-                        onClick={() => handleNavigate('/terms')}
+                      </Link>
+                      <Link
+                        to="/terms"
+                        onClick={onClose}
                         className="w-full flex items-center gap-3 p-3 rounded-lg text-left hover:bg-muted/50 transition-colors"
                       >
                         <FileText className="w-4 h-4 text-primary" />
                         <span className="text-sm text-foreground">{t('menu.terms')}</span>
-                      </button>
-                      <button
-                        onClick={() => handleNavigate('/privacy')}
+                      </Link>
+                      <Link
+                        to="/privacy"
+                        onClick={onClose}
                         className="w-full flex items-center gap-3 p-3 rounded-lg text-left hover:bg-muted/50 transition-colors"
                       >
                         <Shield className="w-4 h-4 text-primary" />
                         <span className="text-sm text-foreground">{t('menu.privacy')}</span>
-                      </button>
+                      </Link>
                     </div>
                   </div>
 

@@ -10,6 +10,8 @@ import { SatelliteLoader } from '@/components/SatelliteLoader';
 import { SEOHead } from '@/components/SEOHead';
 import { useGlobalPlayer } from '@/contexts/RadioPlayerContext';
 import { RadioStation } from '@/data/radioStations';
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '@/config/site';
+import { graph, organizationLd, webApplicationLd, websiteLd } from '@/lib/structuredData';
 import { useTranslation } from 'react-i18next';
 
 const Index = () => {
@@ -46,22 +48,13 @@ const Index = () => {
     setIsStationListOpen(false);
   }, [handlePlay]);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "CartoFM",
-    "url": "https://globe-tune-hubs.lovable.app",
-    "description": "Stream thousands of live radio stations from around the world on an interactive 3D globe.",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-  };
+  const jsonLd = graph(websiteLd(), organizationLd(), webApplicationLd(DEFAULT_DESCRIPTION));
 
   return (
     <div className="min-h-screen overflow-hidden">
       <SEOHead
-        title="CartoFM – Stream Live Radio Stations Worldwide"
-        description="CartoFM lets you listen to thousands of live radio stations from around the world in one place. Discover music, news, talk shows, and local broadcasts from every country."
+        title={DEFAULT_TITLE}
+        description={DEFAULT_DESCRIPTION}
         jsonLd={jsonLd}
       />
 
@@ -80,6 +73,7 @@ const Index = () => {
       />
 
       <main className="h-[100dvh] pt-12 md:pt-14 pb-20 md:pb-24">
+        <h1 className="sr-only">CartoFM: listen to live radio stations from every country, free</h1>
         {isLoadingStations ? (
           <SatelliteLoader />
         ) : (
