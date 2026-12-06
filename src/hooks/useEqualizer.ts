@@ -23,7 +23,7 @@ export const useEqualizer = () => {
 
     // Clean up previous
     if (contextRef.current) {
-      try { contextRef.current.close(); } catch {}
+      contextRef.current.close().catch(() => { /* already closed */ });
     }
 
     const ctx = new AudioContext();
@@ -75,7 +75,7 @@ export const useEqualizer = () => {
   useEffect(() => {
     return () => {
       if (contextRef.current) {
-        try { contextRef.current.close(); } catch {}
+        contextRef.current.close().catch(() => { /* already closed */ });
       }
     };
   }, []);

@@ -1,40 +1,16 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { RadioPlayerProvider } from "@/contexts/RadioPlayerContext";
-import '@/i18n';
-import Index from "./pages/Index";
-import CountryPage from "./pages/CountryPage";
-import WhoWeAre from "./pages/WhoWeAre";
-import TermsOfService from "./pages/TermsOfService";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import NotFound from "./pages/NotFound";
+import { QueryClient } from '@tanstack/react-query';
+import { BrowserRouter } from 'react-router-dom';
+import { AppProviders } from './AppProviders';
+import { AppRoutes } from './AppRoutes';
 
 const queryClient = new QueryClient();
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <RadioPlayerProvider>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/countries" element={<CountryPage />} />
-            <Route path="/countries/:countryCode" element={<CountryPage />} />
-            <Route path="/who-we-are" element={<WhoWeAre />} />
-            <Route path="/terms" element={<TermsOfService />} />
-            <Route path="/privacy" element={<PrivacyPolicy />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </RadioPlayerProvider>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <BrowserRouter>
+    <AppProviders queryClient={queryClient}>
+      <AppRoutes />
+    </AppProviders>
+  </BrowserRouter>
 );
 
 export default App;

@@ -55,7 +55,7 @@ export const StationList = ({
               <div className="p-4 border-b border-border/50">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <img src="/favicon.png" alt="CartoFM" className="w-7 h-7 rounded-md" />
+                    <img src="/logo-128.png" alt="CartoFM" className="w-7 h-7 rounded-md" />
                     <h2 className="text-lg font-bold">
                       <span className="text-gradient-primary">Carto</span>
                       <span className="text-gradient-accent">FM</span>

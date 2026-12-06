@@ -1,6 +1,5 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Radio, Play, Search, MapPin, Music, Globe, Loader2 } from 'lucide-react';
 import { BackLink } from '@/components/BackLink';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -13,6 +12,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { PlayerControls } from '@/components/PlayerControls';
 import { SEOHead } from '@/components/SEOHead';
 import { searchStations } from '@/data/radioStations';
+import { fetchCountryCounts } from '@/services/radioBrowserApi';
 import { useGlobalPlayer } from '@/contexts/RadioPlayerContext';
 import { getCountryContent, getCountryListSEO } from '@/data/countryRadioContent';
 import { useTranslation } from 'react-i18next';
@@ -35,7 +35,7 @@ const CountryListPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const { t } = useTranslation();
   const {
-    stations, isLoadingStations,
+    stations,
     currentStation, isPlaying, isLoading: playerLoading, volume, error,
     play, pause, setVolume, stop,
     bands, activePreset, updateBands, applyPreset,
@@ -46,6 +46,14 @@ const CountryListPage = () => {
 
   const { i18n } = useTranslation();
   const lang = i18n.resolvedLanguage || 'en';
+
+  // One small request for per-country totals instead of downloading every station.
+  const [apiCounts, setApiCounts] = useState<Record<string, number> | null>(null);
+  useEffect(() => {
+    let active = true;
+    fetchCountryCounts().then((c) => active && setApiCounts(c)).catch(() => {});
+    return () => { active = false; };
+  }, []);
 
   // Every country gets a link immediately (from the static list), so the page is
   // useful and crawlable before station data arrives. Counts fill in as it loads.
@@ -58,10 +66,10 @@ const CountryListPage = () => {
     }
     const q = searchQuery.trim().toLowerCase();
     return COUNTRY_CODES
-      .map((code) => ({ code, name: getCountryName(code, lang), count: counts.get(code) ?? 0 }))
+      .map((code) => ({ code, name: getCountryName(code, lang), count: apiCounts?.[code] ?? counts.get(code) ?? 0 }))
       .filter((c) => !q || c.name.toLowerCase().includes(q) || c.code.toLowerCase() === q)
       .sort((a, b) => a.name.localeCompare(b.name, lang));
-  }, [stations, searchQuery, lang]);
+  }, [stations, searchQuery, lang, apiCounts]);
 
   return (
     <div className="min-h-screen bg-background pb-24">
@@ -165,7 +173,7 @@ const CountryDetailPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const { t } = useTranslation();
   const {
-    stations, isLoadingStations,
+    stations, requestCountryStations,
     currentStation, isPlaying, isLoading: playerLoading, volume, error,
     play, pause, setVolume, stop,
     bands, activePreset, updateBands, applyPreset,
@@ -181,6 +189,13 @@ const CountryDetailPage = () => {
   }, [stations, countryCode, searchQuery]);
 
   const code = (countryCode || '').toUpperCase();
+  const [isLoadingStations, setIsLoadingStations] = useState(true);
+  useEffect(() => {
+    let active = true;
+    setIsLoadingStations(true);
+    requestCountryStations(code).finally(() => active && setIsLoadingStations(false));
+    return () => { active = false; };
+  }, [code, requestCountryStations]);
   // Content is written in English, so the English name keeps title and body consistent.
   const countryName = getCountryName(code, 'en');
   const content = useMemo(
@@ -216,18 +231,16 @@ const CountryDetailPage = () => {
           <CountryFlag code={code} size="w-8 h-6" />
           <div>
             <h1 className="text-base font-bold text-foreground">{content.headline}</h1>
-            <p className="text-xs text-muted-foreground">{t('country.stations', { count: countryStations.length })}</p>
+            {countryStations.length > 0 && (
+              <p className="text-xs text-muted-foreground">{t('country.stations', { count: countryStations.length })}</p>
+            )}
           </div>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-3 md:px-4 py-3 md:py-4">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="mb-4 md:mb-6 glass rounded-xl p-3.5 md:p-5 border border-border/20"
-        >
+        {/* Not animated: this is the page's main content and LCP element, and must be visible in prerendered HTML. */}
+        <section className="mb-4 md:mb-6 glass rounded-xl p-3.5 md:p-5 border border-border/20">
           <p className="text-sm text-muted-foreground leading-relaxed mb-3">
             {content.intro}
           </p>
@@ -246,7 +259,7 @@ const CountryDetailPage = () => {
               </p>
             </div>
           )}
-        </motion.div>
+        </section>
 
         <div className="relative mb-4">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -258,7 +271,7 @@ const CountryDetailPage = () => {
           />
         </div>
 
-        {isLoadingStations ? (
+        {isLoadingStations && countryStations.length === 0 ? (
           <div className="flex items-center justify-center py-20">
             <Loader2 className="w-8 h-8 animate-spin text-primary" />
           </div>
