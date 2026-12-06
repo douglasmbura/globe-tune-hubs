@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { LocalizedLink as Link } from '@/components/LocalizedLink';
 import { ExternalLink, Loader2, Pause, Play, Radio } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { BackLink } from '@/components/BackLink';

@@ -3,7 +3,7 @@ import { X, Users, FileText, Shield, Globe, Music } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { RadioStation } from '@/data/radioStations';
-import { Link } from 'react-router-dom';
+import { LocalizedLink as Link } from '@/components/LocalizedLink';
 import { useTranslation } from 'react-i18next';
 
 interface StationListProps {

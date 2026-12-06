@@ -5,9 +5,14 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { breadcrumbLd, graph, webPageLd } from '@/lib/structuredData';
 import { SEOHead } from '@/components/SEOHead';
 import { useTranslation } from 'react-i18next';
+import { useUrlLang } from '@/components/LocalizedLink';
+import { seoCopy } from '@/i18n/seoContent';
+import { localizePath } from '@/i18n/locales';
 
 const PrivacyPolicy = () => {
   const { t } = useTranslation();
+  const lang = useUrlLang();
+  const copy = seoCopy(lang);
 
   const sections = [
     { title: t('privacy.collect'), text: t('privacy.collectText') },
@@ -21,11 +26,11 @@ const PrivacyPolicy = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Privacy Policy – CartoFM"
-        description="CartoFM's Privacy Policy. Learn how we handle your data — no personal information collected, no tracking cookies."
+        title={copy.privacyTitle}
+        description={copy.privacyDescription}
         jsonLd={graph(
-          webPageLd('WebPage', { name: 'Privacy Policy – CartoFM', description: "CartoFM's Privacy Policy. Learn how we handle your data — no personal information collected, no tracking cookies.", path: '/privacy' }),
-          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: '/privacy' }]),
+          webPageLd('WebPage', { name: copy.privacyTitle, description: copy.privacyDescription, path: localizePath('/privacy', lang) }),
+          breadcrumbLd([{ name: t('nav.home'), path: localizePath('/', lang) }, { name: t('menu.privacy'), path: localizePath('/privacy', lang) }]),
         )}
       />
 

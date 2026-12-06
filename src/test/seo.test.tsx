@@ -43,13 +43,30 @@ describe('SEOHead', () => {
     document.head.innerHTML = '';
   });
 
-  it('sets title, description, canonical and JSON-LD, and emits no hreflang', async () => {
+  it('sets title, description, canonical, JSON-LD and reciprocal hreflang', async () => {
     renderAt('/countries/KE/', <SEOHead title="Kenya radio" description="Listen live" jsonLd={{ '@type': 'WebPage' }} />);
     await waitFor(() => expect(document.title).toBe('Kenya radio'));
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe('Listen live');
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://cartofm.com/countries/KE');
     expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toMatch(/^index/);
     expect(document.getElementById('page-jsonld')?.textContent).toContain('WebPage');
+    const alternates = [...document.querySelectorAll('link[hreflang]')].map((l) => [l.getAttribute('hreflang'), l.getAttribute('href')]);
+    expect(alternates).toHaveLength(12);
+    expect(alternates).toContainEqual(['fr', 'https://cartofm.com/fr/countries/KE']);
+    expect(alternates).toContainEqual(['zh-Hans', 'https://cartofm.com/zh/countries/KE']);
+    expect(alternates).toContainEqual(['x-default', 'https://cartofm.com/countries/KE']);
+  });
+
+  it('uses the language prefix in the canonical URL', async () => {
+    renderAt('/fr/genres/jazz', <SEOHead title="Jazz" description="x" />);
+    await waitFor(() =>
+      expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://cartofm.com/fr/genres/jazz'),
+    );
+  });
+
+  it('emits no hreflang on English-only station pages', async () => {
+    renderAt('/stations/x-96062a7b-0601-11e8-ae97-52543be04c81', <SEOHead title="Station" description="x" />);
+    await waitFor(() => expect(document.title).toBe('Station'));
     expect(document.querySelectorAll('link[hreflang]').length).toBe(0);
   });
 
@@ -80,6 +97,18 @@ describe('country list page', () => {
     const countryLinks = screen.getAllByRole('link').filter((a) => /^\/countries\/[A-Z]{2}$/.test(a.getAttribute('href') ?? ''));
     expect(new Set(countryLinks.map((a) => a.getAttribute('href'))).size).toBe(COUNTRY_CODES.length);
     vi.unstubAllGlobals();
+  });
+});
+
+describe('language URLs', () => {
+  it('splits and builds language-prefixed paths', async () => {
+    const { splitLang, localizePath } = await import('@/i18n/locales');
+    expect(splitLang('/fr/countries/KE')).toEqual({ lang: 'fr', path: '/countries/KE' });
+    expect(splitLang('/fr')).toEqual({ lang: 'fr', path: '/' });
+    expect(splitLang('/countries/FR')).toEqual({ lang: 'en', path: '/countries/FR' });
+    expect(localizePath('/', 'de')).toBe('/de');
+    expect(localizePath('/genres/pop', 'en')).toBe('/genres/pop');
+    expect(localizePath('/stations/x-1', 'fr')).toBe('/stations/x-1');
   });
 });
 

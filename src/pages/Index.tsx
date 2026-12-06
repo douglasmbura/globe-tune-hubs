@@ -9,7 +9,8 @@ import { SatelliteLoader } from '@/components/SatelliteLoader';
 import { SEOHead } from '@/components/SEOHead';
 import { useGlobalPlayer } from '@/contexts/RadioPlayerContext';
 import { RadioStation } from '@/data/radioStations';
-import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '@/config/site';
+import { useUrlLang } from '@/components/LocalizedLink';
+import { seoCopy } from '@/i18n/seoContent';
 import { graph, organizationLd, webApplicationLd, websiteLd } from '@/lib/structuredData';
 import { useTranslation } from 'react-i18next';
 
@@ -21,6 +22,7 @@ const Index = () => {
   const [isStationListOpen, setIsStationListOpen] = useState(false);
   const [isInfoModalOpen, setIsInfoModalOpen] = useState(false);
   const { t } = useTranslation();
+  const copy = seoCopy(useUrlLang());
 
   const {
     stations, geoStations, isLoadingStations, isBackgroundLoading,
@@ -53,13 +55,13 @@ const Index = () => {
     setIsStationListOpen(false);
   }, [handlePlay]);
 
-  const jsonLd = graph(websiteLd(), organizationLd(), webApplicationLd(DEFAULT_DESCRIPTION));
+  const jsonLd = graph(websiteLd(), organizationLd(), webApplicationLd(copy.homeDescription));
 
   return (
     <div className="min-h-screen overflow-hidden">
       <SEOHead
-        title={DEFAULT_TITLE}
-        description={DEFAULT_DESCRIPTION}
+        title={copy.homeTitle}
+        description={copy.homeDescription}
         jsonLd={jsonLd}
       />
 
@@ -78,7 +80,7 @@ const Index = () => {
       />
 
       <main className="h-[100dvh] pt-12 md:pt-14 pb-20 md:pb-24">
-        <h1 className="sr-only">CartoFM: listen to live radio stations from every country, free</h1>
+        <h1 className="sr-only">{copy.homeH1}</h1>
         {isLoadingStations ? (
           <SatelliteLoader />
         ) : (

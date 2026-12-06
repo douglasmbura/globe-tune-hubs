@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { LocalizedLink as Link } from '@/components/LocalizedLink';
 import { Radio, Search, Globe, Loader2 } from 'lucide-react';
 import { BackLink } from '@/components/BackLink';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -7,6 +8,7 @@ import NotFound from '@/pages/NotFound';
 import { COUNTRY_CODES, getCountryName, isKnownCountry } from '@/data/countries';
 import { breadcrumbLd, graph, webPageLd } from '@/lib/structuredData';
 import { absoluteUrl } from '@/config/site';
+import { localizePath } from '@/i18n/locales';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { PlayerControls } from '@/components/PlayerControls';
@@ -15,7 +17,9 @@ import { SEOHead } from '@/components/SEOHead';
 import { searchStations } from '@/data/radioStations';
 import { fetchCountryCounts } from '@/services/radioBrowserApi';
 import { useGlobalPlayer } from '@/contexts/RadioPlayerContext';
-import { getCountryContent, getCountryListSEO } from '@/data/countryRadioContent';
+import { getCountryContent, type CountryRadioContent } from '@/data/countryRadioContent';
+import { useUrlLang } from '@/components/LocalizedLink';
+import { fill, seoCopy } from '@/i18n/seoContent';
 import { useTranslation } from 'react-i18next';
 
 const CountryFlag = ({ code, size = 'w-8 h-6' }: { code: string; size?: string }) => (
@@ -43,7 +47,9 @@ const CountryListPage = () => {
     isFavorite, toggleFavorite,
   } = useGlobalPlayer();
 
-  const seo = getCountryListSEO();
+  const urlLang = useUrlLang();
+  const copy = seoCopy(urlLang);
+  const seo = { title: copy.countriesTitle, description: copy.countriesDescription };
 
   const { i18n } = useTranslation();
   const lang = i18n.resolvedLanguage || 'en';
@@ -78,19 +84,19 @@ const CountryListPage = () => {
         title={seo.title}
         description={seo.description}
         jsonLd={graph(
-          webPageLd('CollectionPage', { name: 'Listen to Radio by Country', description: seo.description, path: '/countries' }, {
+          webPageLd('CollectionPage', { name: seo.title, description: seo.description, path: '/countries' }, {
             mainEntity: {
               '@type': 'ItemList',
               numberOfItems: COUNTRY_CODES.length,
               itemListElement: COUNTRY_CODES.map((code, i) => ({
                 '@type': 'ListItem',
                 position: i + 1,
-                name: `${getCountryName(code)} radio stations`,
-                url: absoluteUrl(`/countries/${code}`),
+                name: getCountryName(code, urlLang),
+                url: absoluteUrl(localizePath(`/countries/${code}`, urlLang)),
               })),
             },
           }),
-          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Countries', path: '/countries' }]),
+          breadcrumbLd([{ name: t('nav.home'), path: localizePath('/', urlLang) }, { name: t('menu.countries'), path: localizePath('/countries', urlLang) }]),
         )}
       />
 
@@ -197,25 +203,37 @@ const CountryDetailPage = () => {
     requestCountryStations(code).finally(() => active && setIsLoadingStations(false));
     return () => { active = false; };
   }, [code, requestCountryStations]);
-  // Content is written in English, so the English name keeps title and body consistent.
-  const countryName = getCountryName(code, 'en');
+  const urlLang = useUrlLang();
+  // Hand-written content exists in English; other languages use translated templates.
+  const countryName = getCountryName(code, urlLang);
   const content = useMemo(
-    () => getCountryContent(code, countryName, countryStations.length),
-    [code, countryName, countryStations.length]
+    (): CountryRadioContent => {
+      if (urlLang === 'en') return getCountryContent(code, countryName, countryStations.length);
+      const copy = seoCopy(urlLang);
+      const vars = { country: countryName };
+      return {
+        metaTitle: fill(copy.countryTitle, vars),
+        metaDescription: fill(copy.countryDescription, vars),
+        headline: fill(copy.countryHeadline, vars),
+        intro: fill(copy.countryIntro, vars),
+        landscape: fill(copy.countryLandscape, vars),
+      };
+    },
+    [code, countryName, countryStations.length, urlLang]
   );
 
   const path = `/countries/${code}`;
   const jsonLd = useMemo(() => graph(
-    webPageLd('CollectionPage', { name: content.headline, description: content.metaDescription, path }, {
+    webPageLd('CollectionPage', { name: content.headline, description: content.metaDescription, path: localizePath(path, urlLang) }, {
       about: { '@type': 'Country', name: countryName },
       ...(countryStations.length > 0 ? { numberOfItems: countryStations.length } : {}),
     }),
     breadcrumbLd([
-      { name: 'Home', path: '/' },
-      { name: 'Countries', path: '/countries' },
-      { name: countryName, path },
+      { name: t('nav.home'), path: localizePath('/', urlLang) },
+      { name: t('menu.countries'), path: localizePath('/countries', urlLang) },
+      { name: countryName, path: localizePath(path, urlLang) },
     ]),
-  ), [content, countryName, path, countryStations.length]);
+  ), [content, countryName, path, countryStations.length, urlLang, t]);
 
   return (
     <div className="min-h-screen bg-background pb-24">

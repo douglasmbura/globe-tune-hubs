@@ -1,13 +1,18 @@
-import { Link } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router-dom';
+import { LocalizedLink as Link, useBasePath } from '@/components/LocalizedLink';
+import { isLocalizable, localizePath } from '@/i18n/locales';
+import { languageNames } from '@/i18n/translations';
+import { chooseLanguage } from '@/lib/languageChoice';
 import { useTranslation } from 'react-i18next';
 import { POPULAR_COUNTRIES, getCountryName } from '@/data/countries';
-import { GENRES } from '@/data/genres';
+import { GENRES, genreName } from '@/data/genres';
 
 const FOOTER_GENRES = ['pop', 'rock', 'jazz', 'classical', 'hip-hop', 'afrobeats', 'latin', 'news', 'sports', 'k-pop'];
 
 export const SiteFooter = () => {
   const { t, i18n } = useTranslation();
   const lang = i18n.resolvedLanguage || 'en';
+  const basePath = useBasePath();
 
   return (
     <footer className="border-t border-border/30 mt-10">
@@ -33,7 +38,7 @@ export const SiteFooter = () => {
           <ul className="space-y-1.5">
             {GENRES.filter((g) => FOOTER_GENRES.includes(g.slug)).map((g) => (
               <li key={g.slug}>
-                <Link to={`/genres/${g.slug}`} className="text-muted-foreground hover:text-foreground">{g.name}</Link>
+                <Link to={`/genres/${g.slug}`} className="text-muted-foreground hover:text-foreground">{genreName(g, lang)}</Link>
               </li>
             ))}
           </ul>
@@ -52,6 +57,25 @@ export const SiteFooter = () => {
           </ul>
         </nav>
       </div>
+      {isLocalizable(basePath) && (
+        <nav aria-label={t('menu.language')} className="max-w-4xl mx-auto px-4 pb-6">
+          <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs">
+            {Object.entries(languageNames).map(([code, name]) => (
+              <li key={code}>
+                <RouterLink
+                  to={localizePath(basePath, code)}
+                  hrefLang={code}
+                  lang={code}
+                  onClick={() => chooseLanguage(code)}
+                  className={code === lang ? 'text-foreground font-medium' : 'text-muted-foreground hover:text-foreground'}
+                >
+                  {name}
+                </RouterLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       <p className="text-center text-xs text-muted-foreground/70 pb-6">© {new Date().getFullYear()} CartoFM</p>
     </footer>
   );

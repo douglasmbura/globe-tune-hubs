@@ -5,9 +5,14 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { breadcrumbLd, graph, webPageLd } from '@/lib/structuredData';
 import { SEOHead } from '@/components/SEOHead';
 import { useTranslation } from 'react-i18next';
+import { useUrlLang } from '@/components/LocalizedLink';
+import { seoCopy } from '@/i18n/seoContent';
+import { localizePath } from '@/i18n/locales';
 
 const TermsOfService = () => {
   const { t } = useTranslation();
+  const lang = useUrlLang();
+  const copy = seoCopy(lang);
 
   const sections = [
     { title: t('terms.acceptance'), text: t('terms.acceptanceText') },
@@ -22,11 +27,11 @@ const TermsOfService = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Terms of Service – CartoFM"
-        description="Read CartoFM's Terms of Service. Understand the rules and guidelines for using our free world radio streaming platform."
+        title={copy.termsTitle}
+        description={copy.termsDescription}
         jsonLd={graph(
-          webPageLd('WebPage', { name: 'Terms of Service – CartoFM', description: "Read CartoFM's Terms of Service. Understand the rules and guidelines for using our free world radio streaming platform.", path: '/terms' }),
-          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Terms of Service', path: '/terms' }]),
+          webPageLd('WebPage', { name: copy.termsTitle, description: copy.termsDescription, path: localizePath('/terms', lang) }),
+          breadcrumbLd([{ name: t('nav.home'), path: localizePath('/', lang) }, { name: t('menu.terms'), path: localizePath('/terms', lang) }]),
         )}
       />
 

@@ -4,7 +4,10 @@ import { Radio, Menu, Info, Globe2, Loader2, Signal, MapPin, Music, Heart, Langu
 import { Button } from '@/components/ui/button';
 import { RadioStation } from '@/data/radioStations';
 import { AudioVisualizer } from './AudioVisualizer';
-import { Link } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router-dom';
+import { LocalizedLink as Link, useBasePath } from '@/components/LocalizedLink';
+import { localizePath } from '@/i18n/locales';
+import { chooseLanguage } from '@/lib/languageChoice';
 import { useTranslation } from 'react-i18next';
 import { languageNames } from '@/i18n/translations';
 
@@ -28,6 +31,7 @@ export const Header = ({
   favoriteStations = [], onStationSelect, isFavorite, onToggleFavorite,
 }: HeaderProps) => {
   const { t, i18n } = useTranslation();
+  const basePath = useBasePath();
   const [showLangDropdown, setShowLangDropdown] = useState(false);
   const [showFavDropdown, setShowFavDropdown] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
@@ -174,9 +178,12 @@ export const Header = ({
                 >
                   <div className="p-2 grid grid-cols-2 gap-1 max-h-64 overflow-y-auto">
                     {Object.entries(languageNames).map(([code, name]) => (
-                      <button
+                      <RouterLink
                         key={code}
-                        onClick={() => { i18n.changeLanguage(code); setShowLangDropdown(false); }}
+                        to={localizePath(basePath, code)}
+                        hrefLang={code}
+                        lang={code}
+                        onClick={() => { chooseLanguage(code); setShowLangDropdown(false); }}
                         className={`p-2 rounded-lg text-xs text-left transition-colors ${
                           currentLang === code
                             ? 'bg-primary/20 text-primary border border-primary/30'
@@ -184,7 +191,7 @@ export const Header = ({
                         }`}
                       >
                         {name}
-                      </button>
+                      </RouterLink>
                     ))}
                   </div>
                 </motion.div>

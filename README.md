@@ -28,11 +28,15 @@ This runs four steps:
 3. `vite build --ssr src/entry-server.tsx` builds the server renderer.
 4. `node scripts/prerender.mjs` writes static HTML for every public route (`dist/countries/KE/index.html` and so on), `dist/404.html` and the sitemaps (`sitemap.xml` index, `sitemap-pages.xml`, `sitemap-stations.xml`). Country and genre pages list their most-listened stations, fetched from Radio Browser at build time, and the top stations get their own `/stations/{name}-{uuid}` pages.
 
-   Environment knobs: `PRERENDER_FETCH=0` skips the network; `STATION_PAGES_PER_COUNTRY` (default 20) and `STATION_PAGES_PER_GENRE` (default 30) control how many station pages are built; `RADIO_BROWSER_API` points at a different API mirror.
+   Environment knobs: `PRERENDER_FETCH=0` skips the network; `STATIONS_PER_LIST` (default 40) sets how many stations country and genre pages list in their HTML; `STATION_PAGES_PER_COUNTRY` (default 20) and `STATION_PAGES_PER_GENRE` (default 30) control how many station pages are built; `RADIO_BROWSER_API` points at a different API mirror.
 
 Deploy `dist/` to any static host that serves `dist/<path>/index.html` for `/<path>` and falls back to `index.html` for other paths. `public/_headers` sets cache and security headers on hosts that read it (Netlify, Cloudflare Pages).
 
 `npm run build:spa` produces the plain single-page build without prerendering.
+
+## Languages
+
+Every page except station pages exists in 11 languages. English lives at the root (`/countries/KE`); other languages use a prefix (`/fr/countries/KE`, `/ar/genres/news`). The URL decides the language, each page lists all its translations with `hreflang`, and the sitemap repeats them. Interface strings live in `src/i18n/translations.ts`; search-facing titles, descriptions and intros live in `src/i18n/seoContent.ts`. Non-English copy was machine-assisted, so have native speakers review it.
 
 ## Project layout
 
