@@ -29,7 +29,7 @@ export const InfoModal = ({ isOpen, onClose }: InfoModalProps) => {
             <div className="p-4 md:p-6">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                  <img src="/favicon.png" alt="CartoFM" className="w-10 h-10 rounded-xl" />
+                  <img src="/logo-128.png" alt="CartoFM" className="w-10 h-10 rounded-xl" />
                   <div>
                     <h2 className="text-xl font-bold">
                       <span className="text-gradient-primary">Carto</span>

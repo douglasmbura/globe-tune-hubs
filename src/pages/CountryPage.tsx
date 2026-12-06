@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Radio, Play, Search, MapPin, Music, Globe, Loader2 } from 'lucide-react';
 import { BackLink } from '@/components/BackLink';
@@ -12,6 +12,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { PlayerControls } from '@/components/PlayerControls';
 import { SEOHead } from '@/components/SEOHead';
 import { searchStations } from '@/data/radioStations';
+import { fetchCountryCounts } from '@/services/radioBrowserApi';
 import { useGlobalPlayer } from '@/contexts/RadioPlayerContext';
 import { getCountryContent, getCountryListSEO } from '@/data/countryRadioContent';
 import { useTranslation } from 'react-i18next';
@@ -34,7 +35,7 @@ const CountryListPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const { t } = useTranslation();
   const {
-    stations, isLoadingStations,
+    stations,
     currentStation, isPlaying, isLoading: playerLoading, volume, error,
     play, pause, setVolume, stop,
     bands, activePreset, updateBands, applyPreset,
@@ -45,6 +46,14 @@ const CountryListPage = () => {
 
   const { i18n } = useTranslation();
   const lang = i18n.resolvedLanguage || 'en';
+
+  // One small request for per-country totals instead of downloading every station.
+  const [apiCounts, setApiCounts] = useState<Record<string, number> | null>(null);
+  useEffect(() => {
+    let active = true;
+    fetchCountryCounts().then((c) => active && setApiCounts(c)).catch(() => {});
+    return () => { active = false; };
+  }, []);
 
   // Every country gets a link immediately (from the static list), so the page is
   // useful and crawlable before station data arrives. Counts fill in as it loads.
@@ -57,10 +66,10 @@ const CountryListPage = () => {
     }
     const q = searchQuery.trim().toLowerCase();
     return COUNTRY_CODES
-      .map((code) => ({ code, name: getCountryName(code, lang), count: counts.get(code) ?? 0 }))
+      .map((code) => ({ code, name: getCountryName(code, lang), count: apiCounts?.[code] ?? counts.get(code) ?? 0 }))
       .filter((c) => !q || c.name.toLowerCase().includes(q) || c.code.toLowerCase() === q)
       .sort((a, b) => a.name.localeCompare(b.name, lang));
-  }, [stations, searchQuery, lang]);
+  }, [stations, searchQuery, lang, apiCounts]);
 
   return (
     <div className="min-h-screen bg-background pb-24">
@@ -164,7 +173,7 @@ const CountryDetailPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const { t } = useTranslation();
   const {
-    stations, isLoadingStations,
+    stations, requestCountryStations,
     currentStation, isPlaying, isLoading: playerLoading, volume, error,
     play, pause, setVolume, stop,
     bands, activePreset, updateBands, applyPreset,
@@ -180,6 +189,13 @@ const CountryDetailPage = () => {
   }, [stations, countryCode, searchQuery]);
 
   const code = (countryCode || '').toUpperCase();
+  const [isLoadingStations, setIsLoadingStations] = useState(true);
+  useEffect(() => {
+    let active = true;
+    setIsLoadingStations(true);
+    requestCountryStations(code).finally(() => active && setIsLoadingStations(false));
+    return () => { active = false; };
+  }, [code, requestCountryStations]);
   // Content is written in English, so the English name keeps title and body consistent.
   const countryName = getCountryName(code, 'en');
   const content = useMemo(

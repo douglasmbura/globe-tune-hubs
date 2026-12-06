@@ -1,6 +1,5 @@
-import { useState, useEffect, useCallback, Suspense } from 'react';
+import { useState, useEffect, useCallback, Suspense, lazy } from 'react';
 import { motion } from 'framer-motion';
-import { Globe } from '@/components/Globe';
 import { Header } from '@/components/Header';
 import { PlayerControls } from '@/components/PlayerControls';
 import { StationList } from '@/components/StationList';
@@ -14,6 +13,9 @@ import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '@/config/site';
 import { graph, organizationLd, webApplicationLd, websiteLd } from '@/lib/structuredData';
 import { useTranslation } from 'react-i18next';
 
+// three.js and react-three-fiber are ~900 KB minified: load them only on the globe page.
+const Globe = lazy(() => import('@/components/Globe').then((m) => ({ default: m.Globe })));
+
 const Index = () => {
   const [focusedStation, setFocusedStation] = useState<RadioStation | null>(null);
   const [isStationListOpen, setIsStationListOpen] = useState(false);
@@ -26,7 +28,10 @@ const Index = () => {
     play, pause, setVolume, stop, audioElement,
     bands, activePreset, updateBands, applyPreset,
     toggleFavorite, isFavorite, favoriteIds,
+    requestAllStations,
   } = useGlobalPlayer();
+
+  useEffect(() => { requestAllStations(); }, [requestAllStations]);
 
   const handlePlay = useCallback((station: RadioStation) => {
     play(station);

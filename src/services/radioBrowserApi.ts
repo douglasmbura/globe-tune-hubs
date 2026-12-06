@@ -55,6 +55,39 @@ const fetchBatch = async (offset: number, limit: number, serverIndex = 0): Promi
   return response.json();
 };
 
+/** GET a JSON path from the first Radio Browser mirror that answers. */
+const fetchWithFallback = async <T,>(pathAndQuery: string): Promise<T> => {
+  let lastError: unknown;
+  for (let i = 0; i < API_SERVERS.length; i++) {
+    try {
+      const res = await fetch(`${getApiServer(i)}${pathAndQuery}`);
+      if (res.ok) return (await res.json()) as T;
+      lastError = new Error(`HTTP ${res.status}`);
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw lastError;
+};
+
+/** All stations for one country, most listened first. Used by country pages. */
+export const fetchCountryStations = async (countryCode: string, limit = 1000): Promise<RadioStation[]> => {
+  const data = await fetchWithFallback<RadioBrowserStation[]>(
+    `/json/stations/bycountrycodeexact/${encodeURIComponent(countryCode.toUpperCase())}?hidebroken=true&order=clickcount&reverse=true&limit=${limit}`,
+  );
+  return data.filter(isValidStation).map(mapStation);
+};
+
+/** Station count per ISO country code, from one small request. */
+export const fetchCountryCounts = async (): Promise<Record<string, number>> => {
+  const data = await fetchWithFallback<{ iso_3166_1: string; stationcount: number }[]>('/json/countries?hidebroken=true');
+  const counts: Record<string, number> = {};
+  for (const c of data) {
+    if (c.iso_3166_1) counts[c.iso_3166_1.toUpperCase()] = (counts[c.iso_3166_1.toUpperCase()] ?? 0) + c.stationcount;
+  }
+  return counts;
+};
+
 // ─── M3U Sources ─────────────────────────────────────────────────────
 
 const M3U_URLS = {

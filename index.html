@@ -40,20 +40,44 @@
     }
     </script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EH3Q4W2V01"></script>
+    <!-- Analytics and ads load after the page is interactive so they do not delay rendering. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-EH3Q4W2V01');
+      (function () {
+        var loaded = false;
+        function addScript(src, crossorigin) {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = src;
+          if (crossorigin) s.crossOrigin = 'anonymous';
+          document.head.appendChild(s);
+        }
+        function loadThirdParty() {
+          if (loaded) return;
+          loaded = true;
+          addScript('https://www.googletagmanager.com/gtag/js?id=G-EH3Q4W2V01');
+          addScript('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361', true);
+        }
+        function schedule() {
+          if ('requestIdleCallback' in window) requestIdleCallback(loadThirdParty, { timeout: 4000 });
+          else setTimeout(loadThirdParty, 2000);
+        }
+        if (document.readyState === 'complete') schedule();
+        else window.addEventListener('load', schedule, { once: true });
+        ['pointerdown', 'keydown', 'scroll'].forEach(function (e) {
+          window.addEventListener(e, loadThirdParty, { once: true, passive: true });
+        });
+      })();
     </script>
-    <!-- Google ADSENSE -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://de1.api.radio-browser.info" crossorigin />
+    <link rel="dns-prefetch" href="https://flagicons.lipis.dev" />
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
 
   <body>
