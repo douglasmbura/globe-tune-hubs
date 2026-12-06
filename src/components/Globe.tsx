@@ -1,6 +1,7 @@
 import { useRef, useMemo, useCallback, forwardRef } from 'react';
 import { Canvas, useFrame, useThree, useLoader } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
+import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
 import { Plus, Minus } from 'lucide-react';
 import { RadioStation } from '@/data/radioStations';
@@ -15,7 +16,7 @@ export interface GlobeProps {
 }
 
 interface GlobeSceneProps extends GlobeProps {
-  controlsRef: React.RefObject<any>;
+  controlsRef: React.RefObject<OrbitControlsImpl>;
 }
 
 const GLOBE_RADIUS = 2;
@@ -112,7 +113,7 @@ const FocusedMarker = ({ station }: { station: RadioStation }) => {
 /* ── Scene with Earth, points, raycasting ── */
 const RAYCAST_INTERVAL = 3; // only raycast every N frames
 
-const GlobeScene = forwardRef<any, GlobeSceneProps>(({ stations, focusedStation, isPlaying, onStationFocus, onGlobeClick, controlsRef }, _ref) => {
+const GlobeScene = forwardRef<unknown, GlobeSceneProps>(({ stations, focusedStation, isPlaying, onStationFocus, onGlobeClick, controlsRef }, _ref) => {
   const globeMeshRef = useRef<THREE.Mesh>(null);
   const focusedIdRef = useRef<string | null>(null);
   const frameCount = useRef(0);
@@ -206,7 +207,7 @@ const GlobeScene = forwardRef<any, GlobeSceneProps>(({ stations, focusedStation,
 GlobeScene.displayName = 'GlobeScene';
 
 export const Globe = (props: GlobeProps) => {
-  const controlsRef = useRef<any>(null);
+  const controlsRef = useRef<OrbitControlsImpl>(null);
 
   const handleZoom = useCallback((direction: 'in' | 'out') => {
     const controls = controlsRef.current;

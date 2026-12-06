@@ -1,6 +1,7 @@
 import { createContext, useContext, ReactNode, useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useRadioPlayer } from '@/hooks/useRadioPlayer';
 import { useEqualizer } from '@/hooks/useEqualizer';
+import type { EQPreset } from '@/components/Equalizer';
 import { useFavorites } from '@/hooks/useFavorites';
 import { RadioStation } from '@/data/radioStations';
 import { fetchCountryStations, fetchInitialStations, fetchRemainingStations, stationHasGeo } from '@/services/radioBrowserApi';
@@ -19,7 +20,7 @@ interface RadioPlayerContextType {
   bands: number[];
   activePreset: string;
   updateBands: (bands: number[]) => void;
-  applyPreset: (preset: any) => void;
+  applyPreset: (preset: EQPreset) => void;
   toggleFavorite: (id: string) => void;
   isFavorite: (id: string) => boolean;
   favoriteIds: Set<string>;

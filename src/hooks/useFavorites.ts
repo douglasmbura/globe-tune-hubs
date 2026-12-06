@@ -15,7 +15,9 @@ export const useFavorites = () => {
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify([...favoriteIds]));
-    } catch {}
+    } catch {
+      // storage full or blocked (private mode): favourites stay in memory
+    }
   }, [favoriteIds]);
 
   const toggleFavorite = useCallback((stationId: string) => {

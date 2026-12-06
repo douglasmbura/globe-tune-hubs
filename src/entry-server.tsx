@@ -5,7 +5,7 @@
  */
 import { PassThrough } from 'node:stream';
 import { renderToPipeableStream } from 'react-dom/server';
-import { StaticRouter } from 'react-router-dom/server';
+import { StaticRouter } from 'react-router-dom';
 import { QueryClient } from '@tanstack/react-query';
 import i18n from '@/i18n';
 import { AppProviders } from './AppProviders';
