@@ -6,6 +6,7 @@ import { chooseLanguage } from '@/lib/languageChoice';
 import { useTranslation } from 'react-i18next';
 import { POPULAR_COUNTRIES, getCountryName } from '@/data/countries';
 import { GENRES, genreName } from '@/data/genres';
+import { PrivacySettingsButton } from '@/components/PrivacySettingsButton';
 
 const FOOTER_GENRES = ['pop', 'rock', 'jazz', 'classical', 'hip-hop', 'afrobeats', 'latin', 'news', 'sports', 'k-pop'];
 
@@ -54,6 +55,7 @@ export const SiteFooter = () => {
             <li><Link to="/who-we-are" className="text-muted-foreground hover:text-foreground">{t('menu.whoWeAre')}</Link></li>
             <li><Link to="/terms" className="text-muted-foreground hover:text-foreground">{t('menu.terms')}</Link></li>
             <li><Link to="/privacy" className="text-muted-foreground hover:text-foreground">{t('menu.privacy')}</Link></li>
+            <li><PrivacySettingsButton className="text-muted-foreground hover:text-foreground text-left" /></li>
           </ul>
         </nav>
       </div>

@@ -8,6 +8,7 @@
     <meta name="author" content="CartoFM" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#070b13" />
+    <meta name="google-adsense-account" content="ca-pub-2116450199889361" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -44,6 +45,15 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      // Consent Mode v2: ads and analytics storage stay off for visitors in the EEA, UK and
+      // Switzerland until they answer Google's consent message (AdSense Privacy & messaging).
+      gtag('consent', 'default', {
+        ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+        wait_for_update: 500,
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+      gtag('set', 'ads_data_redaction', true);
       gtag('js', new Date());
       gtag('config', 'G-EH3Q4W2V01');
       (function () {

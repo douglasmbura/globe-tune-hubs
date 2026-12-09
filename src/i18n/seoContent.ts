@@ -54,7 +54,7 @@ export const SEO_COPY: Record<Lang, SeoCopy> = {
     termsTitle: 'Terms of Service – CartoFM',
     termsDescription: "Read CartoFM's Terms of Service. Understand the rules and guidelines for using our free world radio streaming platform.",
     privacyTitle: 'Privacy Policy – CartoFM',
-    privacyDescription: "CartoFM's Privacy Policy. Learn how we handle your data — no personal information collected, no tracking cookies.",
+    privacyDescription: "CartoFM's Privacy Policy: what data we and our partners collect, how Google ads and analytics use cookies, and how to manage your choices.",
   },
   fr: {
     homeTitle: 'CartoFM – Écoutez la radio en direct du monde entier, gratuitement',
