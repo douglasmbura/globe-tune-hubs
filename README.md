@@ -34,6 +34,15 @@ Deploy `dist/` to any static host that serves `dist/<path>/index.html` for `/<pa
 
 `npm run build:spa` produces the plain single-page build without prerendering.
 
+## Satellite imagery
+
+Zooming in drapes satellite tiles over the globe, down to street level (tile zoom 18, about 450 m above the ground). The default source is [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9); its credit shows next to the zoom buttons while tiles are on screen. Tiles load only once you zoom in, so the first page load is unchanged.
+
+Build-time settings (`.env` or the host's environment):
+
+- `VITE_ARCGIS_API_KEY`: an ArcGIS Location Platform key. Esri expects one for commercial sites; with it, tiles come from the keyed basemap service (the free tier covers 2M tiles a month).
+- `VITE_SATELLITE_TILE_URL`, `VITE_SATELLITE_ATTRIBUTION`, `VITE_SATELLITE_MAX_ZOOM`: use another XYZ raster source instead (`{z}`, `{x}`, `{y}` placeholders). The host must allow CORS.
+
 ## Station data
 
 [Radio Browser](https://www.radio-browser.info/) is the only station source. It is open, community-maintained and public domain, gives every station a stable UUID (used in station page URLs), and checks streams regularly; the app asks only for stations whose last check passed (`hidebroken=true`).
