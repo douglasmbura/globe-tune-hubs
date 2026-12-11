@@ -1,6 +1,6 @@
 /**
  * Language-prefixed URLs. English lives at the root (/countries/KE); every other
- * language gets a prefix (/fr/countries/KE). Station pages are English-only.
+ * language gets a prefix (/fr/countries/KE). Station and blog pages are English-only.
  */
 export const LANGS = ['en', 'fr', 'es', 'de', 'sw', 'zh', 'ru', 'hi', 'ar', 'pt', 'id'] as const;
 export type Lang = (typeof LANGS)[number];
@@ -13,7 +13,8 @@ export const HREFLANG: Record<Lang, string> = {
 export const isLang = (value: string | undefined): value is Lang => !!value && (LANGS as readonly string[]).includes(value);
 
 /** Paths that exist in every language. */
-export const isLocalizable = (path: string): boolean => !path.startsWith('/stations/');
+export const isLocalizable = (path: string): boolean =>
+  !path.startsWith('/stations/') && path !== '/blog' && !path.startsWith('/blog/');
 
 /** Split "/fr/countries/KE" into { lang: 'fr', path: '/countries/KE' }. */
 export const splitLang = (pathname: string): { lang: Lang; path: string } => {

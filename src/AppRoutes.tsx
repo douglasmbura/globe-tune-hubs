@@ -1,8 +1,8 @@
-import { Suspense, useEffect } from 'react';
+import { Suspense, useEffect, type ReactNode } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import i18n from '@/i18n';
 import { DEFAULT_LANG, LANGS, LANG_STORAGE_KEY, isLang, type Lang } from '@/i18n/locales';
-import { Index, CountryPage, GenrePage, StationPage, WhoWeAre, TermsOfService, PrivacyPolicy, NotFound } from './lazyPages';
+import { Index, CountryPage, GenrePage, StationPage, BlogPage, WhoWeAre, TermsOfService, PrivacyPolicy, NotFound } from './lazyPages';
 import { LanguageSuggestion } from '@/components/LanguageSuggestion';
 
 /**
@@ -41,8 +41,8 @@ const LanguageRoutes = ({ lang }: { lang: Lang }) => {
   );
 };
 
-/** Station pages are English URLs; the interface follows the visitor's saved language. */
-const StationRoute = () => {
+/** Station and blog pages are English URLs; the interface follows the visitor's saved language. */
+const useSavedLanguage = () => {
   useEffect(() => {
     try {
       const saved = localStorage.getItem(LANG_STORAGE_KEY);
@@ -51,7 +51,16 @@ const StationRoute = () => {
       // storage unavailable
     }
   }, []);
+};
+
+const StationRoute = () => {
+  useSavedLanguage();
   return <StationPage />;
+};
+
+const EnglishOnlyRoute = ({ children }: { children: ReactNode }) => {
+  useSavedLanguage();
+  return <>{children}</>;
 };
 
 /** Route table shared by the browser app and the build-time prerenderer. */
@@ -59,6 +68,8 @@ export const AppRoutes = () => (
   <Suspense fallback={<div className="min-h-screen" />}>
     <Routes>
       <Route path="/stations/:stationSlug" element={<StationRoute />} />
+      <Route path="/blog" element={<EnglishOnlyRoute><BlogPage /></EnglishOnlyRoute>} />
+      <Route path="/blog/:slug" element={<EnglishOnlyRoute><BlogPage /></EnglishOnlyRoute>} />
       {LANGS.filter((l) => l !== DEFAULT_LANG).map((l) => (
         <Route key={l} path={`/${l}/*`} element={<LanguageRoutes lang={l} />} />
       ))}
