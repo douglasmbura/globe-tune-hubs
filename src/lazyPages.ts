@@ -20,17 +20,19 @@ export const Index = Object.assign(IndexPage, { preload: () => Promise.resolve({
 export const CountryPage = page(() => import('./pages/CountryPage'));
 export const GenrePage = page(() => import('./pages/GenrePage'));
 export const StationPage = page(() => import('./pages/StationPage'));
+export const BlogPage = page(() => import('./pages/BlogPage'));
 export const WhoWeAre = page(() => import('./pages/WhoWeAre'));
 export const TermsOfService = page(() => import('./pages/TermsOfService'));
 export const PrivacyPolicy = page(() => import('./pages/PrivacyPolicy'));
 export const NotFound = page(() => import('./pages/NotFound'));
 
-const ALL = [Index, CountryPage, GenrePage, StationPage, WhoWeAre, TermsOfService, PrivacyPolicy, NotFound];
+const ALL = [Index, CountryPage, GenrePage, StationPage, BlogPage, WhoWeAre, TermsOfService, PrivacyPolicy, NotFound];
 
 /** The page component a URL renders, mirroring the route table in AppRoutes. */
 const pageFor = (pathname: string) => {
   const parts = pathname.split('/').filter(Boolean);
   if (parts[0] === 'stations' && parts.length === 2) return StationPage;
+  if (parts[0] === 'blog' && parts.length <= 2) return BlogPage;
   if (parts.length && parts[0] !== DEFAULT_LANG && (LANGS as readonly string[]).includes(parts[0])) parts.shift();
   const [first, ...rest] = parts;
   if (!first) return Index;

@@ -65,3 +65,40 @@ export const graph = (...nodes: Record<string, unknown>[]) => ({
   '@context': 'https://schema.org',
   '@graph': nodes,
 });
+
+/** A blog article, published by the site's organization. */
+export const blogPostingLd = ({
+  headline, description, path, datePublished, dateModified, keywords, section, wordCount, image,
+}: {
+  headline: string; description: string; path: string; datePublished: string; dateModified?: string;
+  keywords: string[]; section: string; wordCount: number; image: string;
+}) => ({
+  '@type': 'BlogPosting',
+  '@id': `${absoluteUrl(path)}#article`,
+  headline,
+  description,
+  url: absoluteUrl(path),
+  mainEntityOfPage: { '@id': `${absoluteUrl(path)}#webpage` },
+  datePublished,
+  dateModified: dateModified ?? datePublished,
+  inLanguage: 'en',
+  keywords: keywords.join(', '),
+  articleSection: section,
+  wordCount,
+  image,
+  author: { '@id': ORG_ID },
+  publisher: { '@id': ORG_ID },
+  isPartOf: { '@id': `${SITE_URL}/blog#blog` },
+});
+
+/** The blog itself, listing its posts. */
+export const blogLd = ({ name, description, posts }: { name: string; description: string; posts: { headline: string; path: string; datePublished: string }[] }) => ({
+  '@type': 'Blog',
+  '@id': `${SITE_URL}/blog#blog`,
+  name,
+  description,
+  url: absoluteUrl('/blog'),
+  inLanguage: 'en',
+  publisher: { '@id': ORG_ID },
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.headline, url: absoluteUrl(p.path), datePublished: p.datePublished })),
+});

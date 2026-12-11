@@ -91,7 +91,7 @@ export const InfoModal = ({ isOpen, onClose }: InfoModalProps) => {
               
               <div className="mt-6 pt-4 border-t border-border/50 text-center">
                 <p className="text-xs text-muted-foreground">
-                  Made with ❤️ • Inspired by Radio Garden
+                  Made with ❤️ By Geo-Appsmith
                 </p>
               </div>
             </div>

@@ -142,7 +142,7 @@ const pool = async (items, size, fn) => {
 
 const main = async () => {
   const template = readFileSync(path.join(DIST, 'index.html'), 'utf8');
-  const { render, COUNTRY_CODES, GENRES, stationPath, LANGS, HREFLANG, localizePath, dedupeStations, canonicalStationId } = await import(
+  const { render, COUNTRY_CODES, GENRES, BLOG_POSTS, stationPath, LANGS, HREFLANG, localizePath, dedupeStations, canonicalStationId } = await import(
     pathToFileURL(SSR_ENTRY).href
   );
 
@@ -195,6 +195,10 @@ const main = async () => {
   }
   await pool(jobs, 8, ([p, seed]) => renderPage(p, seed));
   const pagePaths = basePaths;
+
+  // 2b. Blog index and posts: English-only, one page each.
+  const blogPaths = ['/blog', ...BLOG_POSTS.map((p) => `/blog/${p.slug}`)];
+  await pool(blogPaths, 8, (p) => renderPage(p));
 
   // 3. Station pages for the most-listened stations of each country and genre.
   const stationPages = new Map();
@@ -251,6 +255,15 @@ const main = async () => {
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pageEntries.join('\n')}\n</urlset>\n`,
   );
   const sitemapFiles = ['sitemap-pages.xml'];
+  const blogModified = new Map(BLOG_POSTS.map((p) => [`/blog/${p.slug}`, p.dateModified ?? p.datePublished]));
+  const newestPost = [...blogModified.values()].sort().at(-1) ?? lastmod;
+  writeFileSync(
+    path.join(DIST, 'sitemap-blog.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${blogPaths
+      .map((p) => `  <url><loc>${escapeXml(SITE_URL + p)}</loc><lastmod>${blogModified.get(p) ?? newestPost}</lastmod></url>`)
+      .join('\n')}\n</urlset>\n`,
+  );
+  sitemapFiles.push('sitemap-blog.xml');
   if (stationPaths.length) {
     writeSitemap('sitemap-stations.xml', stationPaths.sort().map(encodePath), lastmod);
     sitemapFiles.push('sitemap-stations.xml');
@@ -266,7 +279,7 @@ const main = async () => {
   const seededCountries = [...byCountry.values()].filter((l) => l.length).length;
   const emptyGenres = GENRES.filter((g) => !(byGenre.get(g.slug) ?? []).length).map((g) => g.slug);
   console.log(
-    `prerender: ${pagePaths.length} pages x ${LANGS.length} languages, ${stationPaths.length} station pages, ${redirects} duplicate redirects, 404.html` +
+    `prerender: ${pagePaths.length} pages x ${LANGS.length} languages, ${blogPaths.length} blog pages, ${stationPaths.length} station pages, ${redirects} duplicate redirects, 404.html` +
       ` (${seededCountries}/${COUNTRY_CODES.length} countries with stations` +
       `${emptyGenres.length && !apiDown ? `; genres with no stations: ${emptyGenres.join(', ')}` : ''})`,
   );
