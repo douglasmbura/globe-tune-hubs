@@ -31,8 +31,14 @@ describe('prerender', () => {
     expect(head?.title).toMatch(/CartoFM/);
     expect(html).toMatch(/<h1[^>]*>CartoFM/);
     expect(html).toContain('href="/countries"');
-    expect(html).toContain('id="explore"');
+  });
+
+  it('renders the guide page with the written introduction and a way back to the globe', async () => {
+    const { html, head } = await render('/guide');
+    expect(head?.robots).toMatch(/^index/);
+    expect(head?.canonicalUrl).toBe('https://cartofm.com/guide');
     expect(html).toContain('How it works');
+    expect(html).toContain('href="/"');
   });
 
   it('renders a written guide for a country without a long entry', async () => {

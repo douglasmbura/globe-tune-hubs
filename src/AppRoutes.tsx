@@ -2,7 +2,7 @@ import { Suspense, useEffect, type ReactNode } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import i18n from '@/i18n';
 import { DEFAULT_LANG, LANGS, LANG_STORAGE_KEY, isLang, type Lang } from '@/i18n/locales';
-import { Index, CountryPage, GenrePage, StationPage, BlogPage, WhoWeAre, TermsOfService, PrivacyPolicy, FaqPage, ContactPage, NotFound } from './lazyPages';
+import { Index, CountryPage, GenrePage, StationPage, BlogPage, WhoWeAre, GuidePage, TermsOfService, PrivacyPolicy, FaqPage, ContactPage, NotFound } from './lazyPages';
 import { LanguageSuggestion } from '@/components/LanguageSuggestion';
 
 /**
@@ -24,6 +24,7 @@ const localizedRoutes = (
     <Route path="genres" element={<GenrePage />} />
     <Route path="genres/:genreSlug" element={<GenrePage />} />
     <Route path="who-we-are" element={<WhoWeAre />} />
+    <Route path="guide" element={<GuidePage />} />
     <Route path="terms" element={<TermsOfService />} />
     <Route path="privacy" element={<PrivacyPolicy />} />
     {/* ADD LOCALIZED ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
