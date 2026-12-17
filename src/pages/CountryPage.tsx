@@ -242,6 +242,7 @@ const CountryDetailPage = () => {
         description={content.metaDescription}
         jsonLd={jsonLd}
         canonicalPath={path}
+        englishOnlyContent
       />
 
       <div className="glass border-b border-border/30 sticky top-0 z-40">

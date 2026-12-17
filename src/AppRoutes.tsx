@@ -2,7 +2,7 @@ import { Suspense, useEffect, type ReactNode } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import i18n from '@/i18n';
 import { DEFAULT_LANG, LANGS, LANG_STORAGE_KEY, isLang, type Lang } from '@/i18n/locales';
-import { Index, CountryPage, GenrePage, StationPage, BlogPage, WhoWeAre, TermsOfService, PrivacyPolicy, NotFound } from './lazyPages';
+import { Index, CountryPage, GenrePage, StationPage, BlogPage, WhoWeAre, TermsOfService, PrivacyPolicy, FaqPage, ContactPage, NotFound } from './lazyPages';
 import { LanguageSuggestion } from '@/components/LanguageSuggestion';
 
 /**
@@ -70,6 +70,8 @@ export const AppRoutes = () => (
       <Route path="/stations/:stationSlug" element={<StationRoute />} />
       <Route path="/blog" element={<EnglishOnlyRoute><BlogPage /></EnglishOnlyRoute>} />
       <Route path="/blog/:slug" element={<EnglishOnlyRoute><BlogPage /></EnglishOnlyRoute>} />
+      <Route path="/faq" element={<EnglishOnlyRoute><FaqPage /></EnglishOnlyRoute>} />
+      <Route path="/contact" element={<EnglishOnlyRoute><ContactPage /></EnglishOnlyRoute>} />
       {LANGS.filter((l) => l !== DEFAULT_LANG).map((l) => (
         <Route key={l} path={`/${l}/*`} element={<LanguageRoutes lang={l} />} />
       ))}

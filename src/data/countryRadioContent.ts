@@ -1,3 +1,5 @@
+import { COUNTRY_RADIO_GUIDES } from './countryRadioGuides';
+
 export interface CountryRadioContent {
   metaTitle: string;
   metaDescription: string;
@@ -283,20 +285,39 @@ const countryContent: Record<string, CountryRadioContent> = {
 };
 
 /**
- * Get SEO content for a country, with a generated fallback for countries without custom content.
+ * Get the written content for a country: the full entry above, else the shorter guide in
+ * countryRadioGuides.ts, else a generic fallback (only for codes without a guide).
  */
 export const getCountryContent = (countryCode: string, countryName: string, stationCount: number): CountryRadioContent => {
-  const custom = countryContent[countryCode.toUpperCase()];
+  const code = countryCode.toUpperCase();
+  const custom = countryContent[code];
   if (custom) return custom;
 
-  // Generate a sensible fallback
+  const guide = COUNTRY_RADIO_GUIDES[code];
+  if (guide) {
+    return {
+      metaTitle: `${countryName} Radio Stations – Listen Live Online | CartoFM`,
+      metaDescription: `Listen to live radio from ${countryName} for free. Top stations plus our guide to ${countryName}'s broadcasters, languages and music on the radio.`,
+      headline: `${countryName} Radio Stations`,
+      intro: guide.intro,
+      landscape: guide.landscape,
+      funFact: guide.funFact,
+    };
+  }
+
   return {
     metaTitle: `${countryName} Radio Stations – Listen Live | CartoFM`,
     metaDescription: `Stream live radio stations from ${countryName}. Discover music, news, talk shows, and local broadcasts on CartoFM.`,
     headline: `${countryName} Radio Stations`,
     intro: `Explore ${stationCount.toLocaleString()} live radio stations from ${countryName}. From local music and culture to international hits, CartoFM brings you the best of ${countryName}'s radio landscape.`,
-    landscape: `${countryName}'s radio scene features a mix of public and commercial broadcasters serving listeners with diverse music, news, and cultural programming. Local stations reflect the country's unique musical traditions and languages, while internet radio has expanded access to audiences worldwide. Whether you're interested in popular music, news coverage, or cultural programming, ${countryName}'s radio stations offer a window into the country's vibrant audio culture.`,
+    landscape: `${countryName}'s radio scene features a mix of public and commercial broadcasters serving listeners with diverse music, news, and cultural programming. Local stations reflect the country's unique musical traditions and languages, while internet radio has expanded access to audiences worldwide.`,
   };
+};
+
+/** True when a country has written content (not the generic fallback). */
+export const hasCountryGuide = (countryCode: string): boolean => {
+  const code = countryCode.toUpperCase();
+  return code in countryContent || code in COUNTRY_RADIO_GUIDES;
 };
 
 /** Get meta content for the country listing page */

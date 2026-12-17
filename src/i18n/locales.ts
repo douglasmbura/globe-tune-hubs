@@ -12,9 +12,12 @@ export const HREFLANG: Record<Lang, string> = {
 
 export const isLang = (value: string | undefined): value is Lang => !!value && (LANGS as readonly string[]).includes(value);
 
+/** Help pages written in English only (like the blog). */
+export const ENGLISH_ONLY_PAGES = new Set(['/faq', '/contact']);
+
 /** Paths that exist in every language. */
 export const isLocalizable = (path: string): boolean =>
-  !path.startsWith('/stations/') && path !== '/blog' && !path.startsWith('/blog/');
+  !path.startsWith('/stations/') && path !== '/blog' && !path.startsWith('/blog/') && !ENGLISH_ONLY_PAGES.has(path);
 
 /** Split "/fr/countries/KE" into { lang: 'fr', path: '/countries/KE' }. */
 export const splitLang = (pathname: string): { lang: Lang; path: string } => {

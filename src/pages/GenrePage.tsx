@@ -17,6 +17,9 @@ import { fetchTagStations } from '@/services/radioBrowserApi';
 import { absoluteUrl } from '@/config/site';
 import { breadcrumbLd, graph, webPageLd } from '@/lib/structuredData';
 import NotFound from '@/pages/NotFound';
+import { RichText } from '@/components/RichText';
+import { GENRE_GUIDES } from '@/data/genreGuides';
+import { getCountryName, isKnownCountry } from '@/data/countries';
 
 const GenreListPage = () => {
   const { t } = useTranslation();
@@ -107,6 +110,8 @@ const GenreDetailPage = ({ genre }: { genre: Genre }) => {
   const intro = lang === 'en' ? genre.intro : fill(copy.genreIntro, { genre: name });
   const headline = fill(copy.genreHeadline, { genre: name });
   const others = GENRES.filter((g) => g.slug !== genre.slug).slice(0, 12);
+  const guide = GENRE_GUIDES[genre.slug];
+  const guideCountries = (guide?.countries ?? []).filter((c) => isKnownCountry(c));
 
   return (
     <div className="min-h-screen bg-background pb-24">
@@ -114,6 +119,7 @@ const GenreDetailPage = ({ genre }: { genre: Genre }) => {
         title={title}
         description={description}
         canonicalPath={path}
+        englishOnlyContent
         jsonLd={graph(
           webPageLd('CollectionPage', { name: headline, description, path: localizePath(path, lang) }, {
             ...(genreStations.length ? {
@@ -152,6 +158,34 @@ const GenreDetailPage = ({ genre }: { genre: Genre }) => {
               <StationRow key={s.id} station={s} isActive={currentStation?.id === s.id} isPlaying={isPlaying} onPlay={play} />
             ))}
           </ul>
+        )}
+
+        {lang === 'en' && guide && (
+          <section aria-labelledby="genre-guide" className="mt-8 glass rounded-xl p-4 md:p-6 border border-border/20 space-y-4">
+            <h2 id="genre-guide" className="text-lg font-semibold text-foreground">{`About ${genre.name.toLowerCase()} radio`}</h2>
+            <div>
+              <h3 className="text-sm font-semibold text-foreground mb-1">Where it comes from</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed"><RichText text={guide.origins} /></p>
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold text-foreground mb-1">What to expect on the radio</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed"><RichText text={guide.listening} /></p>
+            </div>
+            {guideCountries.length > 0 && (
+              <div>
+                <h3 className="text-sm font-semibold text-foreground mb-2">Good places to start</h3>
+                <ul className="flex flex-wrap gap-2">
+                  {guideCountries.map((code) => (
+                    <li key={code}>
+                      <Link to={`/countries/${code}`} className="text-sm px-3 py-1 rounded-full bg-muted/50 hover:bg-muted text-foreground">
+                        {getCountryName(code, 'en')}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
         )}
 
         <nav aria-labelledby="other-genres" className="mt-8">

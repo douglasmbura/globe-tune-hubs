@@ -50,6 +50,15 @@ Build-time settings (`.env` or the host's environment):
 - **Duplicates.** Radio Browser lists some stations more than once. `dedupeStations` treats two entries as one station when their stream URLs match (ignoring scheme, `www`, query and trailing `/` or `;`), or when their names match within the same country and region (ignoring case, accents and format words like "128k" or "AAC"). The most listened copy is kept. The prerenderer writes an instant redirect page for any duplicate that used to have a station page, and the station page itself moves outdated links (merged duplicate or renamed station) to the current URL.
 - **Globe placement.** About half of Radio Browser's stations have no coordinates. `placeStations` puts each one near a real station from the same region, else from the same country, else around the country's centre, and marks it `approxLocation: true`. When a station has no country, the country is guessed from its website's domain (vanity domains such as `.fm` are ignored). A placed station keeps its position for the session.
 
+## Indexing and ads
+
+AdSense rejects sites where most indexable pages are thin or templated, so only pages with written content are indexable:
+
+- Country and genre pages are indexable in English, where they carry the guides in `src/data/countryRadioContent.ts`, `src/data/countryRadioGuides.ts` and `src/data/genreGuides.ts`. Their other language versions show translated templates and are `noindex` (`englishOnlyContent` on `<SEOHead>`), with no hreflang and no sitemap entry.
+- Station pages are directory data and are always `noindex`, with no sitemap.
+- The AdSense script in `index.html` never loads on a `noindex` page, so ads only appear next to real content.
+- A test checks that every country and genre has a written guide; add one when you add a country or genre.
+
 ## Languages
 
 Every page except station pages exists in 11 languages. English lives at the root (`/countries/KE`); other languages use a prefix (`/fr/countries/KE`, `/ar/genres/news`). The URL decides the language, each page lists all its translations with `hreflang`, and the sitemap repeats them. Interface strings live in `src/i18n/translations.ts`; search-facing titles, descriptions and intros live in `src/i18n/seoContent.ts`. Non-English copy was machine-assisted, so have native speakers review it.
@@ -63,7 +72,9 @@ Every page except station pages exists in 11 languages. English lives at the roo
 | `src/config/site.ts` | Canonical site URL, default title and description |
 | `src/components/SEOHead.tsx` | Per-page title, meta, canonical and JSON-LD |
 | `src/data/countries.ts` | Countries with a page, and localized country names |
-| `src/data/countryRadioContent.ts` | Written country intros used on country pages |
+| `src/data/countryRadioContent.ts` | Long written guides for major countries, and the content lookup |
+| `src/data/countryRadioGuides.ts` | Written guides for every other country |
+| `src/data/genreGuides.ts` | Longer genre guides shown under each genre's station list |
 | `src/data/genres.ts` | Genre pages: slug, Radio Browser tags and intro text |
 | `src/lib/stationUrl.ts` | Station page URLs |
 | `src/services/radioBrowserApi.ts` | Station loading from Radio Browser (worldwide list, per-country, counts, mirror fallback) |

@@ -24,6 +24,8 @@ const API_SERVERS = process.env.RADIO_BROWSER_API
   ? [process.env.RADIO_BROWSER_API]
   : ['https://de1.api.radio-browser.info', 'https://nl1.api.radio-browser.info', 'https://at1.api.radio-browser.info', 'https://de2.api.radio-browser.info', 'https://fi1.api.radio-browser.info'];
 const STATIC_ROUTES = ['/', '/countries', '/genres', '/who-we-are', '/terms', '/privacy'];
+/** Pages written in English only, outside the blog. */
+const ENGLISH_ONLY_ROUTES = ['/faq', '/contact'];
 
 const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const escapeXml = escapeHtml;
@@ -199,6 +201,8 @@ const main = async () => {
   // 2b. Blog index and posts: English-only, one page each.
   const blogPaths = ['/blog', ...BLOG_POSTS.map((p) => `/blog/${p.slug}`)];
   await pool(blogPaths, 8, (p) => renderPage(p));
+  // 2c. Other English-only pages (help and contact).
+  await pool(ENGLISH_ONLY_ROUTES, 4, (p) => renderPage(p));
 
   // 3. Station pages for the most-listened stations of each country and genre.
   const stationPages = new Map();
@@ -239,10 +243,15 @@ const main = async () => {
 
   // 5. Sitemaps: an index pointing at one file per page type.
   const lastmod = new Date().toISOString().slice(0, 10);
-  const encodePath = (p) => p.split('/').map(encodeURIComponent).join('/');
-  // Every language version is listed with reciprocal hreflang alternates.
+  // Every language version is listed with reciprocal hreflang alternates, except country and
+  // genre pages: their written content is English, other languages are noindex templates.
   const pageEntries = [];
+  const englishOnly = (base) => /^\/(countries|genres)\/[^/]+$/.test(base);
   for (const base of pagePaths.sort()) {
+    if (englishOnly(base)) {
+      pageEntries.push(`  <url>\n    <loc>${escapeXml(SITE_URL + base)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`);
+      continue;
+    }
     const alternates = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${HREFLANG[l]}" href="${escapeXml(SITE_URL + localizePath(base, l))}"/>`)
       .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(SITE_URL + base)}"/>`)
       .join('\n');
@@ -264,10 +273,9 @@ const main = async () => {
       .join('\n')}\n</urlset>\n`,
   );
   sitemapFiles.push('sitemap-blog.xml');
-  if (stationPaths.length) {
-    writeSitemap('sitemap-stations.xml', stationPaths.sort().map(encodePath), lastmod);
-    sitemapFiles.push('sitemap-stations.xml');
-  }
+  writeSitemap('sitemap-info.xml', ENGLISH_ONLY_ROUTES, lastmod);
+  sitemapFiles.push('sitemap-info.xml');
+  // Station pages are noindex (directory data, little original text), so they get no sitemap.
   writeFileSync(
     path.join(DIST, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapFiles

@@ -68,6 +68,9 @@ const StationContent = ({ station }: { station: RadioStation }) => {
         title={title}
         description={description}
         canonicalPath={path}
+        // Station pages are mostly directory data (name, stream, tags), so they stay out of
+        // search results; country, genre and blog pages carry the site's written content.
+        noindex
         ogType="music.radio_station"
         jsonLd={graph(
           webPageLd('WebPage', { name: title, description, path }, { mainEntity: { '@id': `${absoluteUrl(path)}#station` } }),
@@ -232,7 +235,7 @@ const StationPage = () => {
         <StationContent station={known} />
       ) : (
         <>
-          <SEOHead title="Radio station – CartoFM" description="Listen to live radio stations from every country on CartoFM." noindex={status === 'missing'} />
+          <SEOHead title="Radio station – CartoFM" description="Listen to live radio stations from every country on CartoFM." noindex />
           <main className="max-w-3xl mx-auto px-4 py-24 text-center text-muted-foreground">
             {status === 'missing' ? (
               <>

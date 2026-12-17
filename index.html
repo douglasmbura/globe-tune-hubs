@@ -58,6 +58,7 @@
       gtag('config', 'G-EH3Q4W2V01');
       (function () {
         var loaded = false;
+        var adsLoaded = false;
         function addScript(src, crossorigin) {
           var s = document.createElement('script');
           s.async = true;
@@ -65,11 +66,22 @@
           if (crossorigin) s.crossOrigin = 'anonymous';
           document.head.appendChild(s);
         }
+        // Ads never load on pages marked noindex (404s, missing stations, thin template pages),
+        // so Google ads only appear next to real publisher content.
+        function adsAllowed() {
+          var robots = document.querySelector('meta[name="robots"]');
+          return !(robots && /noindex/i.test(robots.getAttribute('content') || ''));
+        }
+        window.cartofmMaybeLoadAds = function () {
+          if (!loaded || adsLoaded || !adsAllowed()) return;
+          adsLoaded = true;
+          addScript('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361', true);
+        };
         function loadThirdParty() {
           if (loaded) return;
           loaded = true;
           addScript('https://www.googletagmanager.com/gtag/js?id=G-EH3Q4W2V01');
-          addScript('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361', true);
+          window.cartofmMaybeLoadAds();
         }
         function schedule() {
           if ('requestIdleCallback' in window) requestIdleCallback(loadThirdParty, { timeout: 4000 });

@@ -25,6 +25,13 @@ interface SEOHeadProps {
   canonicalPath?: string;
   /** Mark the page as not indexable (soft 404s, empty results). */
   noindex?: boolean;
+  /**
+   * The page's written content exists in English only (other languages show translated
+   * templates). The English page is indexable without hreflang alternates; the other
+   * language versions stay usable but are marked noindex so they do not count as thin,
+   * near-duplicate pages.
+   */
+  englishOnlyContent?: boolean;
 }
 
 const INDEXABLE = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
@@ -63,7 +70,8 @@ export const SEOHead = ({
   ogType = 'website',
   ogImage = OG_IMAGE,
   canonicalPath,
-  noindex = false,
+  noindex: noindexProp = false,
+  englishOnlyContent = false,
 }: SEOHeadProps) => {
   const location = useLocation();
   const urlParts = splitLang(location.pathname);
@@ -71,8 +79,9 @@ export const SEOHead = ({
   const localized = isLocalizable(basePath);
   // Localized pages take their language from the URL; station pages are English documents.
   const lang = localized ? urlParts.lang : 'en';
+  const noindex = noindexProp || (englishOnlyContent && lang !== 'en');
   const canonicalUrl = absoluteUrl(localizePath(basePath, lang));
-  const alternates = localized && !noindex
+  const alternates = localized && !noindex && !englishOnlyContent
     ? [
         ...LANGS.map((l) => ({ hreflang: HREFLANG[l], href: absoluteUrl(localizePath(basePath, l)) })),
         { hreflang: 'x-default', href: absoluteUrl(basePath) },
@@ -112,6 +121,8 @@ export const SEOHead = ({
     setMeta('name', 'twitter:site', TWITTER_HANDLE);
 
     setLink('canonical', canonicalUrl);
+    // Ads load only on indexable pages with real content (see index.html).
+    (window as Window & { cartofmMaybeLoadAds?: () => void }).cartofmMaybeLoadAds?.();
 
     document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
     for (const a of alternates) {
