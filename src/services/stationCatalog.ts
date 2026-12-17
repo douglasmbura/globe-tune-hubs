@@ -3,12 +3,14 @@
  *
  * - dedupeStations() keeps one entry per real station. Radio Browser often lists the same
  *   station several times (resubmissions, a second bitrate, http and https copies).
- * - placeStations() gives every station a position on the globe. About half of Radio Browser's
- *   stations have no coordinates; those are placed near real stations of the same region or
- *   country (falling back to the country's centre), and marked `approxLocation`.
+ * - placeStations() gives every station a position on land in its own country. About half of
+ *   Radio Browser's stations have no coordinates, and some have coordinates in the sea or in
+ *   another country; those are placed near real stations of the same region or country, or in
+ *   one of the country's main cities, and marked `approxLocation`.
  */
 import type { RadioStation } from '@/data/radioStations';
 import { COUNTRY_GEO, ODD_CCTLDS, VANITY_CCTLDS } from '@/data/countryGeo';
+import { getWorldGeo, type City, type WorldGeo } from '@/lib/worldGeo';
 
 // ─── Deduplication ───────────────────────────────────────────────────
 
@@ -156,10 +158,91 @@ const scatter = (id: string, lat: number, lng: number, radius: number): [number,
 /** Positions already given out, so an approximate marker never jumps while more stations load. */
 const placements = new Map<string, [number, number]>();
 
-/** Spread around a real station: roughly the size of a city. */
+/** Station objects whose own coordinates were checked and are fine. */
+const verified = new WeakSet<RadioStation>();
+
+/** Spread around a real station or a city: roughly the size of a city. */
 const NEAR_STATION_RADIUS = 0.08;
 
+/**
+ * True when a point is on land and, when the country is known, inside that country.
+ * `strict` (for positions we make up) also keeps the point about one grid cell (5 km)
+ * away from any sea, lake or other country.
+ */
+export const isWellPlaced = (geo: WorldGeo, lat: number, lng: number, code: string | null, strict = false): boolean => {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return false;
+  const here = geo.countryAt(lat, lng);
+  if (here === '') return false;
+  const checkCountry = !!code && geo.hasCountry(code);
+  if (strict) {
+    const around = geo.countriesAround(lat, lng);
+    return checkCountry ? around.every((c) => c === code) : around.every((c) => c !== '');
+  }
+  if (!checkCountry || here === code) return true;
+  // Within a cell of the border: accept, the grid is only about 5 km fine.
+  return geo.countriesAround(lat, lng).includes(code!);
+};
+
+/**
+ * A point near the anchor that passes isWellPlaced (strict where possible), the same every
+ * time for the same id. Falls back to the anchor itself, which callers have checked.
+ */
+const scatterOnLand = (
+  geo: WorldGeo,
+  id: string,
+  code: string | null,
+  anchor: [number, number],
+  radius: number,
+): [number, number] => {
+  let fallback: [number, number] | null = null;
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const r = radius * (1 - attempt / 8);
+    const point = scatter(attempt ? `${id}:${attempt}` : id, anchor[0], anchor[1], r);
+    if (isWellPlaced(geo, point[0], point[1], code, true)) return point;
+    if (!fallback && isWellPlaced(geo, point[0], point[1], code)) fallback = point;
+  }
+  return fallback ?? anchor;
+};
+
+const distance2 = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
+  const dLng = Math.abs(lng1 - lng2) > 180 ? 360 - Math.abs(lng1 - lng2) : Math.abs(lng1 - lng2);
+  return (lat1 - lat2) ** 2 + (dLng * Math.cos(((lat1 + lat2) / 2) * (Math.PI / 180))) ** 2;
+};
+
+/**
+ * A city of the station's country: the one named in its region text, else the nearest to
+ * `near` (the station's own, wrong, coordinates), else one of the largest (capital most often).
+ */
+const pickCity = (geo: WorldGeo, s: RadioStation, code: string, near?: [number, number]): City | null => {
+  const cities = geo.cities(code);
+  if (!cities.length) return null;
+  const region = regionOf(s);
+  if (region) {
+    const byName = cities.find((c) => fold(c.name) === region);
+    if (byName) return byName;
+    const byRegion = cities.find((c) => c.region && fold(c.region) === region);
+    if (byRegion) return byRegion;
+  }
+  if (near) {
+    let best = cities[0];
+    let bestD = Infinity;
+    for (const c of cities) {
+      const d = distance2(near[0], near[1], c.lat, c.lng);
+      if (d < bestD) [best, bestD] = [c, d];
+    }
+    return best;
+  }
+  const [u] = hash2(`${s.id}:city`);
+  return cities[Math.floor(u * u * cities.length)];
+};
+
+const nearCity = (geo: WorldGeo, s: RadioStation, code: string, near?: [number, number]): [number, number] | null => {
+  const city = pickCity(geo, s, code, near);
+  return city ? scatterOnLand(geo, s.id, code, [city.lat, city.lng], NEAR_STATION_RADIUS / 2) : null;
+};
+
 const locate = (
+  geo: WorldGeo,
   s: RadioStation,
   byRegion: Map<string, [number, number][]>,
   byCountry: Map<string, [number, number][]>,
@@ -170,37 +253,57 @@ const locate = (
   const region = regionOf(s);
   const regionPool = region ? byRegion.get(`${code}|${region}`) : undefined;
   if (regionPool?.length) {
-    const [lat, lng] = regionPool[Math.floor(u * regionPool.length)];
-    return scatter(s.id, lat, lng, NEAR_STATION_RADIUS);
+    return scatterOnLand(geo, s.id, code, regionPool[Math.floor(u * regionPool.length)], NEAR_STATION_RADIUS);
   }
   const countryPool = byCountry.get(code);
   if (countryPool && countryPool.length >= 3) {
-    const [lat, lng] = countryPool[Math.floor(u * countryPool.length)];
-    return scatter(s.id, lat, lng, NEAR_STATION_RADIUS);
+    return scatterOnLand(geo, s.id, code, countryPool[Math.floor(u * countryPool.length)], NEAR_STATION_RADIUS);
   }
-  const geo = COUNTRY_GEO[code];
-  if (geo) {
-    // Spread over a quarter of the country's width, at most 2 degrees.
-    const radius = Math.min(2, (Math.sqrt(geo[2]) / 111) * 0.25);
-    return scatter(s.id, geo[0], geo[1], Math.max(0.05, radius));
-  }
+  const city = nearCity(geo, s, code);
+  if (city) return city;
   if (countryPool?.length) {
-    const [lat, lng] = countryPool[Math.floor(u * countryPool.length)];
-    return scatter(s.id, lat, lng, NEAR_STATION_RADIUS);
+    return scatterOnLand(geo, s.id, code, countryPool[Math.floor(u * countryPool.length)], NEAR_STATION_RADIUS);
+  }
+  const centre = COUNTRY_GEO[code];
+  if (centre && isWellPlaced(geo, centre[0], centre[1], code)) {
+    return scatterOnLand(geo, s.id, code, [centre[0], centre[1]], NEAR_STATION_RADIUS);
   }
   return null;
 };
 
+/** True when the station's own coordinates are real and on land in its country. */
+const ownCoordinatesFine = (geo: WorldGeo, s: RadioStation): boolean => {
+  if (verified.has(s)) return true;
+  if (!hasRealGeo(s) || !isWellPlaced(geo, s.latitude, s.longitude, stationCountry(s))) return false;
+  verified.add(s);
+  return true;
+};
+
+/** Same station with no position, so it is left off the globe. */
+const unplaced = (s: RadioStation): RadioStation =>
+  s.latitude === 0 && s.longitude === 0 && !s.approxLocation ? s : { ...s, latitude: 0, longitude: 0, approxLocation: false };
+
 /**
- * Fill in coordinates for stations that have none. Stations with real coordinates come back
- * unchanged. Placed stations get `approxLocation: true` and keep the same position for the
- * rest of the session. Stations with no usable country stay at 0,0 (not drawn).
+ * Give every station a position on land in its own country.
+ *
+ * - Real coordinates on land in the station's country come back unchanged.
+ * - Real coordinates in a sea, ocean or lake, or in another country, are moved to a city of
+ *   the station's country (the one its region names, else the nearest) and marked `approxLocation`.
+ * - Stations without coordinates are placed near real stations of the same region or country,
+ *   else in one of the country's main cities, and marked `approxLocation`.
+ *
+ * Positions keep for the rest of the session. Stations that cannot be placed get 0,0 (not drawn).
+ * Until loadWorldGeo() has finished nothing is checked or placed, so callers should wait for it
+ * before drawing (see RadioPlayerContext).
  */
 export const placeStations = (list: RadioStation[]): RadioStation[] => {
+  const geo = getWorldGeo();
+  if (!geo) return list;
+
   const byRegion = new Map<string, [number, number][]>();
   const byCountry = new Map<string, [number, number][]>();
   for (const s of list) {
-    if (!hasRealGeo(s)) continue;
+    if (!ownCoordinatesFine(geo, s)) continue;
     const code = (s.countryCode || '').toUpperCase();
     if (!code) continue;
     const point: [number, number] = [s.latitude, s.longitude];
@@ -213,17 +316,20 @@ export const placeStations = (list: RadioStation[]): RadioStation[] => {
   }
 
   return list.map((s) => {
-    if (hasRealGeo(s)) return s;
     const key = s.id.toLowerCase();
     let point = placements.get(key);
     if (!point) {
-      if (s.approxLocation && hasGlobePosition(s)) {
+      if (ownCoordinatesFine(geo, s)) return s;
+      const code = stationCountry(s);
+      if (hasRealGeo(s)) {
+        // Coordinates in the water or in the wrong country.
+        point = code ? nearCity(geo, s, code, [s.latitude, s.longitude]) ?? undefined : undefined;
+      } else if (s.approxLocation && hasGlobePosition(s) && isWellPlaced(geo, s.latitude, s.longitude, code)) {
         point = [s.latitude, s.longitude];
       } else {
-        const found = locate(s, byRegion, byCountry);
-        if (!found) return s;
-        point = found;
+        point = locate(geo, s, byRegion, byCountry) ?? undefined;
       }
+      if (!point) return unplaced(s);
       placements.set(key, point);
     }
     if (s.approxLocation && s.latitude === point[0] && s.longitude === point[1]) return s;

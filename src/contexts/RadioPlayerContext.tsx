@@ -5,7 +5,8 @@ import type { EQPreset } from '@/components/Equalizer';
 import { useFavorites } from '@/hooks/useFavorites';
 import { RadioStation } from '@/data/radioStations';
 import { fetchCountryStations, fetchInitialStations, fetchRemainingStations, stationHasGeo } from '@/services/radioBrowserApi';
-import { mergeStations } from '@/services/stationCatalog';
+import { mergeStations, placeStations } from '@/services/stationCatalog';
+import { getWorldGeo, loadWorldGeo } from '@/lib/worldGeo';
 
 interface RadioPlayerContextType {
   currentStation: RadioStation | null;
@@ -71,7 +72,22 @@ export const RadioPlayerProvider = ({ children, seedStations }: RadioPlayerProvi
   // mergeStations drops duplicates (keeping the most listened copy), keeps the list most listened
   // first and estimates a position for stations without coordinates, so nearly every station is
   // on the globe. Only stations with no known country are left out here.
-  const geoStations = useMemo(() => stations.filter(stationHasGeo), [stations]);
+  // Positions are only checked (kept off seas and lakes, inside their country) once the world
+  // data has loaded, so nothing is drawn before that.
+  const [geoReady, setGeoReady] = useState(() => getWorldGeo() !== null);
+  useEffect(() => {
+    if (geoReady) return;
+    let active = true;
+    loadWorldGeo()
+      .then(() => {
+        if (!active) return;
+        setStations((prev) => placeStations(prev));
+        setGeoReady(true);
+      })
+      .catch((err) => console.error('Failed to load map data:', err));
+    return () => { active = false; };
+  }, [geoReady]);
+  const geoStations = useMemo(() => (geoReady ? stations.filter(stationHasGeo) : []), [stations, geoReady]);
 
   // The worldwide list is large (tens of thousands of stations), so it only loads
   // when a page asks for it. Country pages load just their own country.
