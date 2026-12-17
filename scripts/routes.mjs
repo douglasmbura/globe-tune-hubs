@@ -24,7 +24,39 @@ export const readBlogSlugs = () => {
   return [...src.matchAll(/^    slug: '([a-z0-9-]+)'/gm)].map((m) => m[1]);
 };
 
-export const getRoutes = () => [
+/** Languages and their hreflang codes, read from src/i18n/locales.ts. English is first and unprefixed. */
+export const readLangs = () => {
+  const src = readFileSync(path.join(root, 'src/i18n/locales.ts'), 'utf8');
+  const langs = [...src.match(/LANGS = \[([^\]]+)\]/)[1].matchAll(/'([a-z]{2})'/g)].map((m) => m[1]);
+  const block = src.slice(src.indexOf('HREFLANG'), src.indexOf('};', src.indexOf('HREFLANG')));
+  const hreflang = Object.fromEntries([...block.matchAll(/([a-z]{2}): '([A-Za-z-]+)'/g)].map((m) => [m[1], m[2]]));
+  return langs.map((code) => ({ code, hreflang: hreflang[code] ?? code }));
+};
+
+/**
+ * Pages that are translated and indexable in every language. Country and genre guides are
+ * written in English only, so their other language versions are noindex and stay out.
+ */
+const TRANSLATED_PAGES = ['/', '/countries', '/genres', '/guide', '/who-we-are', '/terms', '/privacy'];
+
+/** "/countries" in "fr" -> "/fr/countries"; the home page is "/fr". Mirrors localizePath. */
+const localize = (p, lang) => (lang === 'en' ? p : p === '/' ? `/${lang}` : `/${lang}${p}`);
+
+/** hreflang alternates for a translated page, the same set the page's own head carries. */
+const alternatesFor = (p) => [
+  ...readLangs().map(({ code, hreflang }) => ({ hreflang, path: localize(p, code) })),
+  { hreflang: 'x-default', path: p },
+];
+
+/** English routes plus every other language version of the translated pages, with their alternates. */
+export const getRoutes = () =>
+  getEnglishRoutes().flatMap((route) => {
+    if (!TRANSLATED_PAGES.includes(route.path)) return [route];
+    const alternates = alternatesFor(route.path);
+    return readLangs().map(({ code }) => ({ ...route, path: localize(route.path, code), alternates }));
+  });
+
+const getEnglishRoutes = () => [
   { path: '/', changefreq: 'daily', priority: '1.0' },
   { path: '/countries', changefreq: 'daily', priority: '0.9' },
   ...readCountryCodes().map((code) => ({ path: `/countries/${code}`, changefreq: 'daily', priority: '0.8' })),
