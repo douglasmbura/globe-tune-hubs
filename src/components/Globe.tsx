@@ -545,8 +545,15 @@ export const Globe = (props: GlobeProps) => {
 
       {/* Imagery credit, required by the tile provider while its tiles are on screen. */}
       {imagery && SATELLITE_ATTRIBUTION && (
-        <div className="absolute right-3 md:right-4 top-[calc(50%+3.5rem)] z-20 max-w-[11rem] md:max-w-[16rem] text-right text-[10px] leading-tight text-foreground/60 pointer-events-none">
-          {SATELLITE_ATTRIBUTION}
+        <div
+          className={`absolute inset-x-0 z-20 flex justify-center px-4 pointer-events-none transition-[bottom] duration-300 ${
+            // While a station is loaded, the player bar covers the bottom of the screen: sit just above it.
+            props.centerStation ? 'bottom-[4.5rem] md:bottom-[5.25rem]' : 'bottom-[max(0.5rem,env(safe-area-inset-bottom))]'
+          }`}
+        >
+          <p className="max-w-full text-center text-[10px] leading-tight text-foreground/60">
+            {SATELLITE_ATTRIBUTION}
+          </p>
         </div>
       )}
     </div>

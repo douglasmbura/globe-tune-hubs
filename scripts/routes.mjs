@@ -32,6 +32,7 @@ export const getRoutes = () => [
   ...readGenreSlugs().map((slug) => ({ path: `/genres/${slug}`, changefreq: 'daily', priority: '0.7' })),
   { path: '/blog', changefreq: 'weekly', priority: '0.7' },
   ...readBlogSlugs().map((slug) => ({ path: `/blog/${slug}`, changefreq: 'monthly', priority: '0.6' })),
+  { path: '/guide', changefreq: 'monthly', priority: '0.6' },
   { path: '/who-we-are', changefreq: 'monthly', priority: '0.5' },
   { path: '/faq', changefreq: 'monthly', priority: '0.5' },
   { path: '/contact', changefreq: 'yearly', priority: '0.4' },

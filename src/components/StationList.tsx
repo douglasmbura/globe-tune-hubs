@@ -1,5 +1,5 @@
 import { m, AnimatePresence } from 'framer-motion';
-import { X, Users, FileText, Shield, Globe, Music, BookOpen } from 'lucide-react';
+import { X, Users, FileText, Shield, Globe, Music, BookOpen, Compass } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { RadioStation } from '@/data/radioStations';
@@ -75,6 +75,14 @@ export const StationList = ({
                       {t('menu.pages')}
                     </h3>
                     <div className="space-y-1">
+                      <Link
+                        to="/guide"
+                        onClick={onClose}
+                        className="w-full flex items-center gap-3 p-3 rounded-lg text-left hover:bg-muted/50 transition-colors"
+                      >
+                        <Compass className="w-4 h-4 text-accent" />
+                        <span className="text-sm text-foreground font-medium">{t('home.learnMore')}</span>
+                      </Link>
                       <Link
                         to="/countries"
                         onClick={onClose}

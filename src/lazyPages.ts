@@ -22,13 +22,14 @@ export const GenrePage = page(() => import('./pages/GenrePage'));
 export const StationPage = page(() => import('./pages/StationPage'));
 export const BlogPage = page(() => import('./pages/BlogPage'));
 export const WhoWeAre = page(() => import('./pages/WhoWeAre'));
+export const GuidePage = page(() => import('./pages/GuidePage'));
 export const TermsOfService = page(() => import('./pages/TermsOfService'));
 export const PrivacyPolicy = page(() => import('./pages/PrivacyPolicy'));
 export const NotFound = page(() => import('./pages/NotFound'));
 export const FaqPage = page(() => import('./pages/FaqPage'));
 export const ContactPage = page(() => import('./pages/ContactPage'));
 
-const ALL = [Index, CountryPage, GenrePage, StationPage, BlogPage, WhoWeAre, TermsOfService, PrivacyPolicy, FaqPage, ContactPage, NotFound];
+const ALL = [Index, CountryPage, GenrePage, StationPage, BlogPage, WhoWeAre, GuidePage, TermsOfService, PrivacyPolicy, FaqPage, ContactPage, NotFound];
 
 /** The page component a URL renders, mirroring the route table in AppRoutes. */
 const pageFor = (pathname: string) => {
@@ -43,6 +44,7 @@ const pageFor = (pathname: string) => {
   if (first === 'countries' && rest.length <= 1) return CountryPage;
   if (first === 'genres' && rest.length <= 1) return GenrePage;
   if (rest.length === 0 && first === 'who-we-are') return WhoWeAre;
+  if (rest.length === 0 && first === 'guide') return GuidePage;
   if (rest.length === 0 && first === 'terms') return TermsOfService;
   if (rest.length === 0 && first === 'privacy') return PrivacyPolicy;
   return NotFound;

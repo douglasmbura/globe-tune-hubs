@@ -23,7 +23,7 @@ const STATION_PAGES_PER_GENRE = Number(process.env.STATION_PAGES_PER_GENRE ?? 30
 const API_SERVERS = process.env.RADIO_BROWSER_API
   ? [process.env.RADIO_BROWSER_API]
   : ['https://de1.api.radio-browser.info', 'https://nl1.api.radio-browser.info', 'https://at1.api.radio-browser.info', 'https://de2.api.radio-browser.info', 'https://fi1.api.radio-browser.info'];
-const STATIC_ROUTES = ['/', '/countries', '/genres', '/who-we-are', '/terms', '/privacy'];
+const STATIC_ROUTES = ['/', '/countries', '/genres', '/guide', '/who-we-are', '/terms', '/privacy'];
 /** Pages written in English only, outside the blog. */
 const ENGLISH_ONLY_ROUTES = ['/faq', '/contact'];
 

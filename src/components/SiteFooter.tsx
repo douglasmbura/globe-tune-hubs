@@ -50,6 +50,7 @@ export const SiteFooter = () => {
           </h2>
           <ul className="space-y-1.5">
             <li><Link to="/" className="text-muted-foreground hover:text-foreground">{t('nav.home')}</Link></li>
+            <li><Link to="/guide" className="text-muted-foreground hover:text-foreground">{t('home.learnMore')}</Link></li>
             <li><Link to="/countries" className="text-muted-foreground hover:text-foreground">{t('menu.countries')}</Link></li>
             <li><Link to="/genres" className="text-muted-foreground hover:text-foreground">{t('menu.genres')}</Link></li>
             <li><Link to="/blog" className="text-muted-foreground hover:text-foreground">{t('menu.blog')}</Link></li>

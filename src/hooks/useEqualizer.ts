@@ -12,6 +12,9 @@ export const useEqualizer = () => {
   const connectedAudioRef = useRef<HTMLAudioElement | null>(null);
 
   const initEQ = useCallback((audioElement: HTMLAudioElement) => {
+    // No Web Audio (old browsers, jsdom): play without the equalizer instead of crashing the player.
+    if (typeof AudioContext === 'undefined') return;
+
     // Don't re-init for the same element
     if (connectedAudioRef.current === audioElement && contextRef.current) {
       // Resume if suspended (browser autoplay policy)

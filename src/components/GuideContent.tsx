@@ -2,7 +2,6 @@ import { Link as RouterLink } from 'react-router-dom';
 import { Compass, Headphones, Globe2, BookOpen, Radio, Heart } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LocalizedLink as Link, useUrlLang } from '@/components/LocalizedLink';
-import { SiteFooter } from '@/components/SiteFooter';
 import { POPULAR_COUNTRIES, getCountryName } from '@/data/countries';
 import { GENRES, genreName } from '@/data/genres';
 
@@ -37,7 +36,7 @@ const STEPS = [
   },
 ];
 
-/** English editorial section under the globe: what CartoFM is and where to start. */
+/** English editorial guide: what CartoFM is and where to start. */
 const EnglishGuide = () => {
   return (
     <>
@@ -171,16 +170,8 @@ const TranslatedGuide = () => {
   );
 };
 
-/** Written content below the globe, so the home page explains itself to readers and crawlers. */
-export const HomeGuide = () => {
+/** The written guide: what CartoFM is and where to start. Shown on the /guide page. */
+export const GuideContent = () => {
   const lang = useUrlLang();
-  return (
-    <div id="explore" className="relative z-10 bg-background scroll-mt-16">
-      <div className="max-w-4xl mx-auto px-4 py-12 md:py-16 space-y-10">
-        {lang === 'en' ? <EnglishGuide /> : <TranslatedGuide />}
-      </div>
-      <SiteFooter />
-      <div className="h-24" aria-hidden="true" />
-    </div>
-  );
+  return lang === 'en' ? <EnglishGuide /> : <TranslatedGuide />;
 };

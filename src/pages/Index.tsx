@@ -14,8 +14,6 @@ import { useUrlLang } from '@/components/LocalizedLink';
 import { seoCopy } from '@/i18n/seoContent';
 import { graph, organizationLd, webApplicationLd, websiteLd } from '@/lib/structuredData';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown } from 'lucide-react';
-import { HomeGuide } from '@/components/HomeGuide';
 
 if (typeof window !== 'undefined') void loadGlobe();
 const Globe = lazy(() => loadGlobe().then((mod) => ({ default: mod.Globe })));
@@ -148,17 +146,7 @@ const Index = () => {
           </m.div>
         )}
 
-        {/* The globe captures wheel and touch input, so the written guide below gets its own way in. */}
-        <a
-          href="#explore"
-          className="absolute left-3 md:left-4 bottom-24 md:bottom-28 z-20 glass rounded-full px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground flex items-center gap-1"
-        >
-          {t('home.learnMore')}
-          <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-        </a>
       </main>
-
-      <HomeGuide />
 
       <StationList
         stations={stations}
