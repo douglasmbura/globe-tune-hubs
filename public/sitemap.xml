@@ -1,13 +1,397 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://cartofm.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/de</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/sw</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/hi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/pt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/id</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://cartofm.com/countries</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/countries"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/countries"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/countries"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/countries"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/countries"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/countries"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/countries"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/countries"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/countries"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/countries"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/countries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/countries"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/fr/countries</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/countries"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/countries"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/countries"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/countries"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/countries"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/countries"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/countries"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/countries"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/countries"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/countries"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/countries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/countries"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/es/countries</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/countries"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/countries"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/countries"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/countries"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/countries"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/countries"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/countries"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/countries"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/countries"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/countries"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/countries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/countries"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/de/countries</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/countries"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/countries"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/countries"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/countries"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/countries"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/countries"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/countries"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/countries"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/countries"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/countries"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/countries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/countries"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/sw/countries</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/countries"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/countries"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/countries"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/countries"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/countries"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/countries"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/countries"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/countries"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/countries"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/countries"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/countries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/countries"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/zh/countries</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/countries"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/countries"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/countries"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/countries"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/countries"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/countries"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/countries"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/countries"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/countries"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/countries"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/countries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/countries"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/ru/countries</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/countries"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/countries"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/countries"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/countries"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/countries"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/countries"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/countries"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/countries"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/countries"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/countries"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/countries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/countries"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/hi/countries</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/countries"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/countries"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/countries"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/countries"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/countries"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/countries"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/countries"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/countries"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/countries"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/countries"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/countries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/countries"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/ar/countries</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/countries"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/countries"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/countries"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/countries"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/countries"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/countries"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/countries"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/countries"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/countries"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/countries"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/countries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/countries"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/pt/countries</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/countries"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/countries"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/countries"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/countries"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/countries"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/countries"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/countries"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/countries"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/countries"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/countries"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/countries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/countries"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/id/countries</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/countries"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/countries"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/countries"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/countries"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/countries"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/countries"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/countries"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/countries"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/countries"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/countries"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/countries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/countries"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -1184,6 +1568,198 @@
   </url>
   <url>
     <loc>https://cartofm.com/genres</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/genres"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/genres"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/genres"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/genres"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/genres"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/genres"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/genres"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/genres"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/genres"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/genres"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/genres"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/genres"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/fr/genres</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/genres"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/genres"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/genres"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/genres"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/genres"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/genres"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/genres"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/genres"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/genres"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/genres"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/genres"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/genres"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/es/genres</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/genres"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/genres"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/genres"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/genres"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/genres"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/genres"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/genres"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/genres"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/genres"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/genres"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/genres"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/genres"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/de/genres</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/genres"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/genres"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/genres"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/genres"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/genres"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/genres"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/genres"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/genres"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/genres"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/genres"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/genres"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/genres"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/sw/genres</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/genres"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/genres"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/genres"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/genres"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/genres"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/genres"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/genres"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/genres"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/genres"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/genres"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/genres"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/genres"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/zh/genres</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/genres"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/genres"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/genres"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/genres"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/genres"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/genres"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/genres"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/genres"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/genres"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/genres"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/genres"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/genres"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/ru/genres</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/genres"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/genres"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/genres"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/genres"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/genres"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/genres"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/genres"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/genres"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/genres"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/genres"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/genres"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/genres"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/hi/genres</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/genres"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/genres"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/genres"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/genres"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/genres"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/genres"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/genres"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/genres"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/genres"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/genres"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/genres"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/genres"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/ar/genres</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/genres"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/genres"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/genres"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/genres"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/genres"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/genres"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/genres"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/genres"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/genres"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/genres"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/genres"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/genres"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/pt/genres</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/genres"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/genres"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/genres"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/genres"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/genres"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/genres"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/genres"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/genres"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/genres"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/genres"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/genres"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/genres"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/id/genres</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/genres"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/genres"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/genres"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/genres"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/genres"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/genres"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/genres"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/genres"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/genres"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/genres"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/genres"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/genres"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -1508,12 +2084,396 @@
   </url>
   <url>
     <loc>https://cartofm.com/guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/guide"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/guide"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/guide"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/guide"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/guide"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/guide"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/guide"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/guide"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/guide"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/fr/guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/guide"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/guide"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/guide"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/guide"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/guide"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/guide"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/guide"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/guide"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/guide"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/es/guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/guide"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/guide"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/guide"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/guide"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/guide"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/guide"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/guide"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/guide"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/guide"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/de/guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/guide"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/guide"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/guide"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/guide"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/guide"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/guide"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/guide"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/guide"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/guide"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/sw/guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/guide"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/guide"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/guide"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/guide"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/guide"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/guide"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/guide"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/guide"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/guide"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/zh/guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/guide"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/guide"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/guide"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/guide"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/guide"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/guide"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/guide"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/guide"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/guide"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/ru/guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/guide"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/guide"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/guide"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/guide"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/guide"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/guide"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/guide"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/guide"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/guide"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/hi/guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/guide"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/guide"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/guide"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/guide"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/guide"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/guide"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/guide"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/guide"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/guide"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/ar/guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/guide"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/guide"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/guide"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/guide"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/guide"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/guide"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/guide"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/guide"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/guide"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/pt/guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/guide"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/guide"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/guide"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/guide"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/guide"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/guide"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/guide"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/guide"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/guide"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/id/guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/guide"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/guide"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/guide"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/guide"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/guide"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/guide"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/guide"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/guide"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/guide"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://cartofm.com/who-we-are</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/who-we-are"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/fr/who-we-are</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/who-we-are"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/es/who-we-are</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/who-we-are"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/de/who-we-are</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/who-we-are"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/sw/who-we-are</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/who-we-are"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/zh/who-we-are</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/who-we-are"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/ru/who-we-are</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/who-we-are"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/hi/who-we-are</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/who-we-are"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/ar/who-we-are</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/who-we-are"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/pt/who-we-are</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/who-we-are"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/id/who-we-are</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/who-we-are"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/who-we-are"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -1532,12 +2492,396 @@
   </url>
   <url>
     <loc>https://cartofm.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/terms"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/fr/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/terms"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/es/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/terms"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/de/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/terms"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/sw/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/terms"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/zh/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/terms"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/ru/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/terms"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/hi/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/terms"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/ar/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/terms"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/pt/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/terms"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/id/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/terms"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
     <loc>https://cartofm.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/privacy"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/fr/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/privacy"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/es/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/privacy"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/de/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/privacy"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/sw/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/privacy"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/zh/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/privacy"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/ru/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/privacy"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/hi/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/privacy"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/ar/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/privacy"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/pt/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/privacy"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://cartofm.com/id/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cartofm.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cartofm.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cartofm.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cartofm.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://cartofm.com/sw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cartofm.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cartofm.com/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cartofm.com/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cartofm.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cartofm.com/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://cartofm.com/id/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cartofm.com/privacy"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
