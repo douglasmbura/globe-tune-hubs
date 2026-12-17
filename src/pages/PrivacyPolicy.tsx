@@ -9,6 +9,7 @@ import { useUrlLang } from '@/components/LocalizedLink';
 import { seoCopy } from '@/i18n/seoContent';
 import { localizePath } from '@/i18n/locales';
 import { PrivacySettingsButton } from '@/components/PrivacySettingsButton';
+import { CONTACT_EMAIL } from '@/config/site';
 
 const AD_LINKS = [
   { href: 'https://adssettings.google.com/', label: 'Google Ads Settings (adssettings.google.com)' },
@@ -30,7 +31,7 @@ const PrivacyPolicy = () => {
     { title: t('privacy.ads'), text: t('privacy.adsText'), id: 'advertising' },
     { title: t('privacy.consent'), text: t('privacy.consentText'), id: 'your-choices' },
     { title: t('privacy.security'), text: t('privacy.securityText') },
-    { title: t('privacy.contact'), text: t('privacy.contactText') },
+    { title: t('privacy.contact'), text: t('privacy.contactText'), id: 'contact' },
   ];
 
   return (
@@ -69,6 +70,11 @@ const PrivacyPolicy = () => {
                     ))}
                   </ul>
                 </>
+              )}
+              {section.id === 'contact' && (
+                <p className="mt-2">
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline">{CONTACT_EMAIL}</a>
+                </p>
               )}
               {section.id === 'your-choices' && (
                 <PrivacySettingsButton className="mt-3 inline-flex items-center rounded-md border border-border/50 px-3 py-1.5 text-sm text-foreground hover:bg-muted/40" />

@@ -54,6 +54,8 @@ export const SiteFooter = () => {
             <li><Link to="/genres" className="text-muted-foreground hover:text-foreground">{t('menu.genres')}</Link></li>
             <li><Link to="/blog" className="text-muted-foreground hover:text-foreground">{t('menu.blog')}</Link></li>
             <li><Link to="/who-we-are" className="text-muted-foreground hover:text-foreground">{t('menu.whoWeAre')}</Link></li>
+            <li><RouterLink to="/faq" className="text-muted-foreground hover:text-foreground">{t('menu.faq')}</RouterLink></li>
+            <li><RouterLink to="/contact" className="text-muted-foreground hover:text-foreground">{t('menu.contact')}</RouterLink></li>
             <li><Link to="/terms" className="text-muted-foreground hover:text-foreground">{t('menu.terms')}</Link></li>
             <li><Link to="/privacy" className="text-muted-foreground hover:text-foreground">{t('menu.privacy')}</Link></li>
             <li><PrivacySettingsButton className="text-muted-foreground hover:text-foreground text-left" /></li>

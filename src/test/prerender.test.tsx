@@ -14,6 +14,7 @@ describe('prerender', () => {
     expect(head?.title).toMatch(/Kenya/);
     expect(head?.canonicalUrl).toBe('https://cartofm.com/countries/KE');
     expect(head?.robots).toMatch(/^index/);
+    expect(head?.alternates).toHaveLength(0);
     expect(html).toContain('<h1');
     expect(html).toContain('Capital FM Nairobi');
     expect(html).toContain('href="/countries"');
@@ -30,6 +31,23 @@ describe('prerender', () => {
     expect(head?.title).toMatch(/CartoFM/);
     expect(html).toMatch(/<h1[^>]*>CartoFM/);
     expect(html).toContain('href="/countries"');
+    expect(html).toContain('id="explore"');
+    expect(html).toContain('How it works');
+  });
+
+  it('renders a written guide for a country without a long entry', async () => {
+    const { html, head } = await render('/countries/NP', []);
+    expect(head?.description).toMatch(/Nepal/);
+    expect(html).toContain('Radio Sagarmatha');
+  });
+
+  it('renders the FAQ and contact pages as English-only, indexable pages', async () => {
+    const faq = await render('/faq');
+    expect(faq.head?.robots).toMatch(/^index/);
+    expect(faq.head?.alternates).toHaveLength(0);
+    expect(JSON.parse(faq.head!.jsonLd)['@graph'].some((n: { '@type': string }) => n['@type'] === 'FAQPage')).toBe(true);
+    const contact = await render('/contact');
+    expect(contact.html).toContain('mailto:');
   });
 });
 
@@ -60,6 +78,7 @@ describe('genre and station pages', () => {
     expect(html).toContain('href="/genres/pop"');
     expect(html).toContain('href="/countries/KE"');
     expect(html).toContain('rel="noopener noreferrer nofollow"');
+    expect(head?.robots).toBe('noindex, follow');
     const ld = JSON.parse(head!.jsonLd)['@graph'];
     expect(ld.find((n: { '@type': string }) => n['@type'] === 'RadioStation')).toMatchObject({ name: 'Capital FM Nairobi' });
   });
@@ -69,6 +88,8 @@ describe('genre and station pages', () => {
     expect(head?.title).toMatch(/^Pop Radio/);
     expect(html).toContain('Capital FM Nairobi');
     expect(html).toContain(`href="/stations/capital-fm-nairobi-${kenyan.id}"`);
+    expect(html).toContain('About pop radio');
+    expect(head?.robots).toMatch(/^index/);
   });
 
   it('404s unknown genres', async () => {
@@ -78,12 +99,13 @@ describe('genre and station pages', () => {
 });
 
 describe('localized pages', () => {
-  it('renders French country pages in French with French canonical and hreflang', async () => {
+  it('renders French country pages in French, kept out of the index (their copy is a template)', async () => {
     const { html, head } = await render('/fr/countries/DE', []);
     expect(head?.lang).toBe('fr');
     expect(head?.title).toBe('Radios Allemagne – Écouter en direct | CartoFM');
     expect(head?.canonicalUrl).toBe('https://cartofm.com/fr/countries/DE');
-    expect(head?.alternates).toHaveLength(12);
+    expect(head?.robots).toBe('noindex, follow');
+    expect(head?.alternates).toHaveLength(0);
     expect(html).toContain('Stations de radio : Allemagne');
     expect(html).toContain('href="/fr/countries"');
   });

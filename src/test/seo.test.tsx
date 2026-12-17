@@ -123,3 +123,14 @@ describe('station URLs', () => {
     expect(stationPath({ id: 'm3u-123', name: 'X' })).toBeNull();
   });
 });
+
+describe('written content coverage', () => {
+  it('has a written radio guide for every country page and every genre', async () => {
+    const { COUNTRY_CODES } = await import('@/data/countries');
+    const { hasCountryGuide } = await import('@/data/countryRadioContent');
+    const { GENRES } = await import('@/data/genres');
+    const { GENRE_GUIDES } = await import('@/data/genreGuides');
+    expect(COUNTRY_CODES.filter((c) => !hasCountryGuide(c))).toEqual([]);
+    expect(GENRES.filter((g) => !GENRE_GUIDES[g.slug]).map((g) => g.slug)).toEqual([]);
+  });
+});

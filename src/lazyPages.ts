@@ -25,14 +25,18 @@ export const WhoWeAre = page(() => import('./pages/WhoWeAre'));
 export const TermsOfService = page(() => import('./pages/TermsOfService'));
 export const PrivacyPolicy = page(() => import('./pages/PrivacyPolicy'));
 export const NotFound = page(() => import('./pages/NotFound'));
+export const FaqPage = page(() => import('./pages/FaqPage'));
+export const ContactPage = page(() => import('./pages/ContactPage'));
 
-const ALL = [Index, CountryPage, GenrePage, StationPage, BlogPage, WhoWeAre, TermsOfService, PrivacyPolicy, NotFound];
+const ALL = [Index, CountryPage, GenrePage, StationPage, BlogPage, WhoWeAre, TermsOfService, PrivacyPolicy, FaqPage, ContactPage, NotFound];
 
 /** The page component a URL renders, mirroring the route table in AppRoutes. */
 const pageFor = (pathname: string) => {
   const parts = pathname.split('/').filter(Boolean);
   if (parts[0] === 'stations' && parts.length === 2) return StationPage;
   if (parts[0] === 'blog' && parts.length <= 2) return BlogPage;
+  if (parts.length === 1 && parts[0] === 'faq') return FaqPage;
+  if (parts.length === 1 && parts[0] === 'contact') return ContactPage;
   if (parts.length && parts[0] !== DEFAULT_LANG && (LANGS as readonly string[]).includes(parts[0])) parts.shift();
   const [first, ...rest] = parts;
   if (!first) return Index;

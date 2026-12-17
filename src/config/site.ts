@@ -6,6 +6,8 @@ export const DEFAULT_DESCRIPTION =
   'Listen to thousands of live radio stations from every country for free. Spin the 3D globe to discover music, news, sports and talk radio from around the world.';
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 export const TWITTER_HANDLE = '@CartoFM';
+/** Public contact address shown on the contact, about and privacy pages. */
+export const CONTACT_EMAIL = 'hello@cartofm.com';
 
 /** Absolute URL for a site path. Strips trailing slashes except for the root. */
 export const absoluteUrl = (path: string): string => {

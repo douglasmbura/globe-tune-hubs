@@ -33,6 +33,8 @@ export const getRoutes = () => [
   { path: '/blog', changefreq: 'weekly', priority: '0.7' },
   ...readBlogSlugs().map((slug) => ({ path: `/blog/${slug}`, changefreq: 'monthly', priority: '0.6' })),
   { path: '/who-we-are', changefreq: 'monthly', priority: '0.5' },
+  { path: '/faq', changefreq: 'monthly', priority: '0.5' },
+  { path: '/contact', changefreq: 'yearly', priority: '0.4' },
   { path: '/terms', changefreq: 'yearly', priority: '0.2' },
   { path: '/privacy', changefreq: 'yearly', priority: '0.2' },
 ];

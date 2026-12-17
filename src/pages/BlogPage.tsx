@@ -74,12 +74,22 @@ const Block = ({ block }: { block: BlogBlock }) => {
   }
 };
 
-const PostMeta = ({ post }: { post: BlogPost }) => (
+const PostMeta = ({ post, byline = false }: { post: BlogPost; byline?: boolean }) => (
   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+    {byline && (
+      <span>
+        By <Link to="/who-we-are" className="hover:text-foreground underline underline-offset-2">CartoFM Editorial</Link>
+      </span>
+    )}
     <span className="flex items-center gap-1">
       <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
       <time dateTime={post.datePublished}>{formatDate(post.datePublished)}</time>
     </span>
+    {byline && post.dateModified && post.dateModified !== post.datePublished && (
+      <span>
+        Updated <time dateTime={post.dateModified}>{formatDate(post.dateModified)}</time>
+      </span>
+    )}
     <span className="flex items-center gap-1">
       <Clock className="w-3.5 h-3.5" aria-hidden="true" />
       {blogReadMinutes(post)} min read
@@ -220,7 +230,7 @@ const BlogArticle = ({ post }: { post: BlogPost }) => {
           <header className="mb-6">
             <h1 className="text-2xl md:text-4xl font-bold text-foreground leading-tight mb-3">{post.title}</h1>
             <p className="text-muted-foreground leading-relaxed mb-3">{post.description}</p>
-            <PostMeta post={post} />
+            <PostMeta post={post} byline />
           </header>
           {post.body.map((block, i) => <Block key={i} block={block} />)}
         </article>
