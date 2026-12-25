@@ -2,6 +2,8 @@
 export const SITE_URL = 'https://cartofm.com';
 /** Tip page shared by CartoFM and CartoTV. */
 export const KOFI_URL = 'https://ko-fi.com/cartotv';
+/** Passport and visa photo maker promoted over the globe. */
+export const PASIPOT_URL = 'https://pasipot.com/';
 /** Sister site for live TV. Every language, English included, has a prefix there. */
 export const cartoTvHomeUrl = (lang: string): string => `https://cartotv.com/${lang}`;
 export const SITE_NAME = 'CartoFM';
