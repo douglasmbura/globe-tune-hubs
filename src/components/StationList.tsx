@@ -1,9 +1,10 @@
 import { m, AnimatePresence } from 'framer-motion';
-import { X, Users, FileText, Shield, Globe, Music, BookOpen, Compass } from 'lucide-react';
+import { X, Users, FileText, Shield, Globe, Music, BookOpen, Compass, Coffee } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { RadioStation } from '@/data/radioStations';
 import { LocalizedLink as Link } from '@/components/LocalizedLink';
+import { KOFI_URL } from '@/config/site';
 import { useTranslation } from 'react-i18next';
 
 interface StationListProps {
@@ -131,6 +132,16 @@ export const StationList = ({
                         <Shield className="w-4 h-4 text-primary" />
                         <span className="text-sm text-foreground">{t('menu.privacy')}</span>
                       </Link>
+                      <a
+                        href={KOFI_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={onClose}
+                        className="w-full flex items-center gap-3 p-3 rounded-lg text-left hover:bg-muted/50 transition-colors"
+                      >
+                        <Coffee className="w-4 h-4 text-kofi" aria-hidden="true" />
+                        <span className="text-sm text-foreground">{t('support.kofi')}</span>
+                      </a>
                     </div>
                   </div>
 
