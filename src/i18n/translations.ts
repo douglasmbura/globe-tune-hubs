@@ -1,6 +1,10 @@
 export const translations = {
   en: {
     translation: {
+      // TV / radio switch
+      'siteSwitch.label': 'Switch between TV and radio',
+      'siteSwitch.tv': 'TV',
+      'siteSwitch.radio': 'Radio',
       // Header
       'header.liveStations': '{{count}} live stations',
       'header.loadingMore': 'stations · loading more…',
@@ -111,6 +115,10 @@ export const translations = {
   },
   fr: {
     translation: {
+      // TV / radio switch
+      'siteSwitch.label': 'Passer de la TV à la radio',
+      'siteSwitch.tv': 'TV',
+      'siteSwitch.radio': 'Radio',
       'header.liveStations': '{{count}} stations en direct',
       'header.loadingMore': 'stations · chargement…',
       'header.live': 'EN DIRECT',
@@ -214,6 +222,10 @@ export const translations = {
   },
   es: {
     translation: {
+      // TV / radio switch
+      'siteSwitch.label': 'Cambiar entre TV y radio',
+      'siteSwitch.tv': 'TV',
+      'siteSwitch.radio': 'Radio',
       'header.liveStations': '{{count}} estaciones en vivo',
       'header.loadingMore': 'estaciones · cargando más…',
       'header.live': 'EN VIVO',
@@ -317,6 +329,10 @@ export const translations = {
   },
   de: {
     translation: {
+      // TV / radio switch
+      'siteSwitch.label': 'Zwischen TV und Radio wechseln',
+      'siteSwitch.tv': 'TV',
+      'siteSwitch.radio': 'Radio',
       'header.liveStations': '{{count}} Live-Sender',
       'header.loadingMore': 'Sender · lade mehr…',
       'header.live': 'LIVE',
@@ -420,6 +436,10 @@ export const translations = {
   },
   sw: {
     translation: {
+      // TV / radio switch
+      'siteSwitch.label': 'Badilisha kati ya TV na redio',
+      'siteSwitch.tv': 'TV',
+      'siteSwitch.radio': 'Redio',
       'header.liveStations': 'Vituo {{count}} vya moja kwa moja',
       'header.loadingMore': 'vituo · inapakia zaidi…',
       'header.live': 'MOJA KWA MOJA',
@@ -523,6 +543,10 @@ export const translations = {
   },
   zh: {
     translation: {
+      // TV / radio switch
+      'siteSwitch.label': '切换电视和广播',
+      'siteSwitch.tv': '电视',
+      'siteSwitch.radio': '广播',
       'header.liveStations': '{{count}} 个直播电台',
       'header.loadingMore': '电台 · 正在加载更多…',
       'header.live': '直播',
@@ -626,6 +650,10 @@ export const translations = {
   },
   ru: {
     translation: {
+      // TV / radio switch
+      'siteSwitch.label': 'Переключение между ТВ и радио',
+      'siteSwitch.tv': 'ТВ',
+      'siteSwitch.radio': 'Радио',
       'header.liveStations': '{{count}} станций в эфире',
       'header.loadingMore': 'станций · загрузка…',
       'header.live': 'В ЭФИРЕ',
@@ -729,6 +757,10 @@ export const translations = {
   },
   hi: {
     translation: {
+      // TV / radio switch
+      'siteSwitch.label': 'टीवी और रेडियो के बीच बदलें',
+      'siteSwitch.tv': 'टीवी',
+      'siteSwitch.radio': 'रेडियो',
       'header.liveStations': '{{count}} लाइव स्टेशन',
       'header.loadingMore': 'स्टेशन · और लोड हो रहे हैं…',
       'header.live': 'लाइव',
@@ -832,6 +864,10 @@ export const translations = {
   },
   ar: {
     translation: {
+      // TV / radio switch
+      'siteSwitch.label': 'التبديل بين التلفزيون والراديو',
+      'siteSwitch.tv': 'تلفزيون',
+      'siteSwitch.radio': 'راديو',
       'header.liveStations': '{{count}} محطة مباشرة',
       'header.loadingMore': 'محطات · جاري التحميل…',
       'header.live': 'مباشر',
@@ -935,6 +971,10 @@ export const translations = {
   },
   pt: {
     translation: {
+      // TV / radio switch
+      'siteSwitch.label': 'Alternar entre TV e rádio',
+      'siteSwitch.tv': 'TV',
+      'siteSwitch.radio': 'Rádio',
       'header.liveStations': '{{count}} estações ao vivo',
       'header.loadingMore': 'estações · carregando mais…',
       'header.live': 'AO VIVO',
@@ -1038,6 +1078,10 @@ export const translations = {
   },
   id: {
     translation: {
+      // TV / radio switch
+      'siteSwitch.label': 'Beralih antara TV dan radio',
+      'siteSwitch.tv': 'TV',
+      'siteSwitch.radio': 'Radio',
       'header.liveStations': '{{count}} stasiun langsung',
       'header.loadingMore': 'stasiun · memuat lebih banyak…',
       'header.live': 'LANGSUNG',
