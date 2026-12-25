@@ -6,6 +6,7 @@ import { StationList } from '@/components/StationList';
 import { InfoModal } from '@/components/InfoModal';
 import { FocusCircle } from '@/components/FocusCircle';
 import { KofiButton } from '@/components/KofiButton';
+import { PasipotButton } from '@/components/PasipotButton';
 import { GlobeLoader } from '@/components/GlobeLoader';
 import { loadGlobe } from '@/lib/loadGlobe';
 import { SEOHead } from '@/components/SEOHead';
@@ -123,7 +124,11 @@ const Index = () => {
             />
           )}
 
-          <KofiButton />
+          {/* Just below the zoom controls (see Globe.tsx). Side by side on short screens, to clear the player bar. */}
+          <div className="absolute right-3 md:right-4 top-[calc(50%+3.75rem)] z-20 flex flex-col gap-2 [@media(max-height:480px)]:flex-row-reverse">
+            <KofiButton />
+            <PasipotButton />
+          </div>
 
           <GlobeLoader
             stage={!isGlobeReady ? 'globe' : isLoadingStations ? 'stations' : 'done'}

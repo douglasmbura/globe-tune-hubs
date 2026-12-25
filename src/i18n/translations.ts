@@ -4,6 +4,7 @@ export const translations = {
       // TV / radio switch
       'siteSwitch.label': 'Switch between TV and radio',
       'support.kofi': "Support us on Ko-fi",
+      'support.pasipot': "Pasipot: passport and visa photo maker",
       'siteSwitch.tv': 'TV',
       'siteSwitch.radio': 'Radio',
       // Header
@@ -119,6 +120,7 @@ export const translations = {
       // TV / radio switch
       'siteSwitch.label': 'Passer de la TV à la radio',
       'support.kofi': "Soutenez-nous sur Ko-fi",
+      'support.pasipot': "Pasipot : photos de passeport et de visa en ligne",
       'siteSwitch.tv': 'TV',
       'siteSwitch.radio': 'Radio',
       'header.liveStations': '{{count}} stations en direct',
@@ -227,6 +229,7 @@ export const translations = {
       // TV / radio switch
       'siteSwitch.label': 'Cambiar entre TV y radio',
       'support.kofi': "Apóyanos en Ko-fi",
+      'support.pasipot': "Pasipot: fotos de pasaporte y visa en línea",
       'siteSwitch.tv': 'TV',
       'siteSwitch.radio': 'Radio',
       'header.liveStations': '{{count}} estaciones en vivo',
@@ -335,6 +338,7 @@ export const translations = {
       // TV / radio switch
       'siteSwitch.label': 'Zwischen TV und Radio wechseln',
       'support.kofi': "Unterstütze uns auf Ko-fi",
+      'support.pasipot': "Pasipot: Pass- und Visumfotos online erstellen",
       'siteSwitch.tv': 'TV',
       'siteSwitch.radio': 'Radio',
       'header.liveStations': '{{count}} Live-Sender',
@@ -443,6 +447,7 @@ export const translations = {
       // TV / radio switch
       'siteSwitch.label': 'Badilisha kati ya TV na redio',
       'support.kofi': "Tuunge mkono kwenye Ko-fi",
+      'support.pasipot': "Pasipot: tengeneza picha za pasipoti na viza",
       'siteSwitch.tv': 'TV',
       'siteSwitch.radio': 'Redio',
       'header.liveStations': 'Vituo {{count}} vya moja kwa moja',
@@ -551,6 +556,7 @@ export const translations = {
       // TV / radio switch
       'siteSwitch.label': '切换电视和广播',
       'support.kofi': "在 Ko-fi 上支持我们",
+      'support.pasipot': "Pasipot：在线制作护照和签证照片",
       'siteSwitch.tv': '电视',
       'siteSwitch.radio': '广播',
       'header.liveStations': '{{count}} 个直播电台',
@@ -659,6 +665,7 @@ export const translations = {
       // TV / radio switch
       'siteSwitch.label': 'Переключение между ТВ и радио',
       'support.kofi': "Поддержите нас на Ko-fi",
+      'support.pasipot': "Pasipot: фото на паспорт и визу онлайн",
       'siteSwitch.tv': 'ТВ',
       'siteSwitch.radio': 'Радио',
       'header.liveStations': '{{count}} станций в эфире',
@@ -767,6 +774,7 @@ export const translations = {
       // TV / radio switch
       'siteSwitch.label': 'टीवी और रेडियो के बीच बदलें',
       'support.kofi': "Ko-fi पर हमारा साथ दें",
+      'support.pasipot': "Pasipot: पासपोर्ट और वीज़ा फ़ोटो ऑनलाइन बनाएं",
       'siteSwitch.tv': 'टीवी',
       'siteSwitch.radio': 'रेडियो',
       'header.liveStations': '{{count}} लाइव स्टेशन',
@@ -875,6 +883,7 @@ export const translations = {
       // TV / radio switch
       'siteSwitch.label': 'التبديل بين التلفزيون والراديو',
       'support.kofi': "ادعمنا على Ko-fi",
+      'support.pasipot': "Pasipot: صور الجواز والتأشيرة أونلاين",
       'siteSwitch.tv': 'تلفزيون',
       'siteSwitch.radio': 'راديو',
       'header.liveStations': '{{count}} محطة مباشرة',
@@ -983,6 +992,7 @@ export const translations = {
       // TV / radio switch
       'siteSwitch.label': 'Alternar entre TV e rádio',
       'support.kofi': "Apoie-nos no Ko-fi",
+      'support.pasipot': "Pasipot: fotos de passaporte e visto on-line",
       'siteSwitch.tv': 'TV',
       'siteSwitch.radio': 'Rádio',
       'header.liveStations': '{{count}} estações ao vivo',
@@ -1091,6 +1101,7 @@ export const translations = {
       // TV / radio switch
       'siteSwitch.label': 'Beralih antara TV dan radio',
       'support.kofi': "Dukung kami di Ko-fi",
+      'support.pasipot': "Pasipot: buat foto paspor dan visa online",
       'siteSwitch.tv': 'TV',
       'siteSwitch.radio': 'Radio',
       'header.liveStations': '{{count}} stasiun langsung',
