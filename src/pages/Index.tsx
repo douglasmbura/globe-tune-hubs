@@ -5,6 +5,7 @@ import { PlayerControls } from '@/components/PlayerControls';
 import { StationList } from '@/components/StationList';
 import { InfoModal } from '@/components/InfoModal';
 import { FocusCircle } from '@/components/FocusCircle';
+import { KofiButton } from '@/components/KofiButton';
 import { GlobeLoader } from '@/components/GlobeLoader';
 import { loadGlobe } from '@/lib/loadGlobe';
 import { SEOHead } from '@/components/SEOHead';
@@ -121,6 +122,8 @@ const Index = () => {
               onPlay={handleGlobeClick}
             />
           )}
+
+          <KofiButton />
 
           <GlobeLoader
             stage={!isGlobeReady ? 'globe' : isLoadingStations ? 'stations' : 'done'}

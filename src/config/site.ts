@@ -1,5 +1,7 @@
 /** Single source of truth for the public site URL and brand metadata. */
 export const SITE_URL = 'https://cartofm.com';
+/** Tip page shared by CartoFM and CartoTV. */
+export const KOFI_URL = 'https://ko-fi.com/cartotv';
 /** Sister site for live TV. Every language, English included, has a prefix there. */
 export const cartoTvHomeUrl = (lang: string): string => `https://cartotv.com/${lang}`;
 export const SITE_NAME = 'CartoFM';

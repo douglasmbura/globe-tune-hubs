@@ -1,8 +1,10 @@
+import { Coffee } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
 import { LocalizedLink as Link, useBasePath } from '@/components/LocalizedLink';
 import { isLocalizable, localizePath } from '@/i18n/locales';
 import { languageNames } from '@/i18n/translations';
 import { chooseLanguage } from '@/lib/languageChoice';
+import { KOFI_URL } from '@/config/site';
 import { useTranslation } from 'react-i18next';
 import { POPULAR_COUNTRIES, getCountryName } from '@/data/countries';
 import { GENRES, genreName } from '@/data/genres';
@@ -82,6 +84,17 @@ export const SiteFooter = () => {
           </ul>
         </nav>
       )}
+      <p className="flex justify-center px-4 pb-6">
+        <a
+          href={KOFI_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-lg border border-kofi/60 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-kofi/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kofi/60"
+        >
+          <Coffee className="h-4 w-4 text-kofi" aria-hidden="true" />
+          {t('support.kofi')}
+        </a>
+      </p>
       <p className="text-center text-xs text-muted-foreground/70 pb-6">© {new Date().getFullYear()} CartoFM</p>
     </footer>
   );
