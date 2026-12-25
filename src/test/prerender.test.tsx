@@ -33,6 +33,11 @@ describe('prerender', () => {
     expect(html).toContain('href="/countries"');
   });
 
+  it('links the home page to CartoTV in the same language', async () => {
+    expect((await render('/')).html).toContain('href="https://cartotv.com/en"');
+    expect((await render('/fr')).html).toContain('href="https://cartotv.com/fr"');
+  });
+
   it('renders the guide page with the written introduction and a way back to the globe', async () => {
     const { html, head } = await render('/guide');
     expect(head?.robots).toMatch(/^index/);

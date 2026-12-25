@@ -1,5 +1,7 @@
 /** Single source of truth for the public site URL and brand metadata. */
 export const SITE_URL = 'https://cartofm.com';
+/** Sister site for live TV. Every language, English included, has a prefix there. */
+export const cartoTvHomeUrl = (lang: string): string => `https://cartotv.com/${lang}`;
 export const SITE_NAME = 'CartoFM';
 export const DEFAULT_TITLE = 'CartoFM – Listen to Live Radio Stations Worldwide, Free';
 export const DEFAULT_DESCRIPTION =

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { RadioStation } from '@/data/radioStations';
 import { AudioVisualizer } from './AudioVisualizer';
 import { Link as RouterLink } from 'react-router-dom';
+import { TvRadioSwitch } from '@/components/TvRadioSwitch';
 import { LocalizedLink as Link, useBasePath } from '@/components/LocalizedLink';
 import { localizePath } from '@/i18n/locales';
 import { chooseLanguage } from '@/lib/languageChoice';
@@ -146,6 +147,7 @@ export const Header = ({
 
         {/* Right: Language + Favorites + Info */}
         <div className="flex items-center gap-1 flex-shrink-0">
+          <TvRadioSwitch />
           {currentStation && (
             <div className="hidden md:flex items-center gap-1.5 text-[10px] text-muted-foreground mr-2">
               {isBackgroundLoading ? (
