@@ -31,6 +31,8 @@ describe('prerender', () => {
     expect(head?.title).toMatch(/CartoFM/);
     expect(html).toMatch(/<h1[^>]*>CartoFM/);
     expect(html).toContain('href="/countries"');
+    // Reviewers and crawlers must reach the policy and content pages from the home page.
+    for (const href of ['/guide', '/blog', '/who-we-are', '/privacy', '/terms', '/contact']) expect(html).toContain(`href="${href}"`);
   });
 
   it('links the home page to CartoTV in the same language', async () => {

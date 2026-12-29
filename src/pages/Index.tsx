@@ -16,6 +16,7 @@ import { useUrlLang } from '@/components/LocalizedLink';
 import { seoCopy } from '@/i18n/seoContent';
 import { graph, organizationLd, webApplicationLd, websiteLd } from '@/lib/structuredData';
 import { useTranslation } from 'react-i18next';
+import { HomeFooter } from '@/components/HomeFooter';
 
 if (typeof window !== 'undefined') void loadGlobe();
 const Globe = lazy(() => loadGlobe().then((mod) => ({ default: mod.Globe })));
@@ -155,6 +156,9 @@ const Index = () => {
         )}
 
       </main>
+
+      {/* Below the fold: the globe fills the screen; this is where scrolling (or a crawler) finds the rest of the site. */}
+      <HomeFooter />
 
       <StationList
         stations={stations}
